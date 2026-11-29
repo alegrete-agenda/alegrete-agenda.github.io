@@ -1,0 +1,28 @@
+{
+  "name": "Agenda Alegrete: eventos em Alegrete",
+  "short_name": "Agenda Alegrete",
+  "description": "Calendário oficial de eventos de Alegrete (RS): cultura, música, tradicionalismo, esporte, feiras, educação e muito mais. Veja o que fazer hoje, neste fim de semana e no mês.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#0f3d2e",
+  "icons": [
+    {
+      "src": "assets/img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

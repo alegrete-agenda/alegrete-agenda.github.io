@@ -1,0 +1,12 @@
+# Agente: segredos, dados e setup com telefones reais nunca vão para o
+# repositório (ele é público, servido pelo GitHub Pages).
+agente/.env
+agente/secrets/
+agente/data/
+agente/config/setup.json
+agente/config/setup.json.bak
+agente/node_modules/
+*.part
+.remember/
+# Prévias locais
+/previa/

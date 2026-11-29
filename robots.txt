@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alegrete-agenda.github.io/sitemap.xml

@@ -1,0 +1,102 @@
+// Testes de unidade do agente (sem rede, sem WhatsApp, sem Claude).
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { analisarComando } from '../src/operador.js';
+import { mesmoNumero, formatar } from '../src/numeros.js';
+import { semTravessao, cartaoPedido, quando } from '../src/textos.js';
+import { Agrupador } from '../src/agrupador.js';
+import { Armazem } from '../src/armazem.js';
+import { argumentos, lerSaida, ErroClaude } from '../src/claude.js';
+import { acharPessoa } from '../src/cli.js';
+
+test('comandos: formatos aceitos, com acentos, negrito e motivos preservados', () => {
+  assert.deepEqual(analisarComando('aprovar 12'), { acao: 'aprovar', numero: 12 });
+  assert.deepEqual(analisarComando('*Aprovar* #7'), { acao: 'aprovar', numero: 7 });
+  assert.deepEqual(analisarComando('ok 3'), { acao: 'aprovar', numero: 3 });
+  const r = analisarComando('rejeitar 5 Não é aberto ao público');
+  assert.equal(r.acao, 'rejeitar');
+  assert.equal(r.motivo, 'Não é aberto ao público');
+  assert.deepEqual(analisarComando('editar 4 horário de início 20h30'), { acao: 'editar', numero: 4, instrucao: 'horário de início 20h30' });
+  assert.equal(analisarComando('cancelar evento 9 chuva forte').acao, 'cancelar_evento');
+  assert.equal(analisarComando('remover evento 9').acao, 'remover_evento');
+  assert.equal(analisarComando('site trocar o texto da página Divulgue').acao, 'modificar_site');
+  assert.equal(analisarComando('confirmar site 2').acao, 'confirmar_modificacao');
+  assert.equal(analisarComando('Pendentes').acao, 'pendentes');
+  assert.equal(analisarComando('pode publicar o 12'), null);
+  assert.equal(analisarComando('aprovar'), null);
+});
+
+test('números: aceita o número com e sem o nono dígito', () => {
+  assert.ok(mesmoNumero('5555999991234', '555599991234'));
+  assert.ok(mesmoNumero('(55) 99999-1234', '5555999991234'));
+  assert.ok(!mesmoNumero('5555999991234', '5555999991235'));
+  assert.equal(formatar('5555999991234'), '(55) 99999-1234');
+});
+
+test('textos: nunca saem com travessão; cartão traz os comandos do pedido', () => {
+  assert.equal(semTravessao('Show — às 20h'), 'Show, às 20h');
+  assert.deepEqual(semTravessao({ a: ['x — y'] }), { a: ['x, y'] });
+  const pedido = {
+    numero: 4,
+    tipo: 'novo',
+    origem: { autor: '5555999991234', autorNome: 'Ana', grupoNome: 'Divulga Alegrete' },
+    evento: { titulo: 'Sarau', data_inicio: '2026-12-05', hora_inicio: '19:00', local: { nome: 'Biblioteca' }, categoria: 'cultura', gratuito: true, contato: {} },
+    analise: { resumo_para_operadores: 'Tudo certo.', alertas: [] },
+  };
+  const texto = cartaoPedido(pedido, 'Cultura e arte');
+  assert.match(texto, /Pedido #4/);
+  assert.match(texto, /aprovar 4/);
+  assert.match(texto, /sáb 05\/12\/2026, 19h/);
+  assert.ok(!texto.includes('—'));
+  assert.equal(quando({ data_inicio: '2026-12-05', data_fim: '2026-12-06', hora_inicio: null }), 'sáb 05/12/2026 a dom 06/12/2026, horário não informado');
+});
+
+test('agrupador: junta mensagens da mesma pessoa e separa pessoas diferentes', async () => {
+  const pacotes = [];
+  const g = new Agrupador((m) => pacotes.push(m.map((x) => x.id)), 60);
+  g.adicionar({ id: 'a1', chat: 'g', autor: '1' });
+  g.adicionar({ id: 'b1', chat: 'g', autor: '2' });
+  await new Promise((r) => setTimeout(r, 30));
+  g.adicionar({ id: 'a2', chat: 'g', autor: '1' });
+  await new Promise((r) => setTimeout(r, 120));
+  assert.deepEqual(pacotes.sort(), [['a1', 'a2'], ['b1']].sort());
+  assert.equal(g.abertos(), 0);
+});
+
+test('armazém: grava de forma atômica, recupera do .bak e não duplica mensagens', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'armazem-'));
+  const arquivo = path.join(dir, 'estado.json');
+  const a = new Armazem(arquivo);
+  const p = a.novoPedido({ estado: 'aguardando_autor', origem: { chat: 'g', autor: '1' }, evento: {} });
+  assert.equal(p.numero, 1);
+  assert.equal(a.registrarEntrada({ id: 'm1', chat: 'g' }), true);
+  assert.equal(a.registrarEntrada({ id: 'm1', chat: 'g' }), false);
+  a.salvar();
+  fs.writeFileSync(arquivo, '{corrompido');
+  const b = new Armazem(arquivo);
+  assert.equal(b.pedidoAbertoDe('g', '1').numero, 1);
+  assert.equal(b.dados.proximoPedido, 2);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('claude: linha de comando isolada e leitura da saída estruturada', () => {
+  const args = argumentos({ sistema: 'x', esquema: { type: 'object' }, ferramentas: ['Read'], modelo: 'claude-opus-5-5', esforco: 'medium' });
+  for (const esperado of ['-p', '--no-session-persistence', '--strict-mcp-config', '--json-schema', '--tools']) assert.ok(args.includes(esperado), esperado);
+  assert.equal(args[args.indexOf('--tools') + 1], 'Read');
+  assert.throws(() => argumentos({ sistema: 'x', modelo: 'rm -rf /' }), ErroClaude);
+  assert.deepEqual(lerSaida(JSON.stringify({ structured_output: { ok: true }, total_cost_usd: 0.01 }), true).dados, { ok: true });
+  assert.throws(() => lerSaida(JSON.stringify({ result: 'texto' }), true), /fora do formato/);
+  assert.throws(() => lerSaida(JSON.stringify({ is_error: true, result: 'limite' }), true), /erro/);
+});
+
+test('setup: acha pessoa por número da lista, nome ou telefone e recusa nome ambíguo', () => {
+  const s = { operadores: [{ nome: 'Ana Souza', whatsapp: '5555999991111' }, { nome: 'Ana Lima', whatsapp: '5555999992222' }, { nome: 'Carlos', whatsapp: '5555999993333' }] };
+  assert.equal(acharPessoa(s, '3').nome, 'Carlos');
+  assert.equal(acharPessoa(s, '99999-2222').nome, 'Ana Lima');
+  assert.equal(acharPessoa(s, 'carl').nome, 'Carlos');
+  assert.throws(() => acharPessoa(s, 'ana'), /2 pessoas/);
+});

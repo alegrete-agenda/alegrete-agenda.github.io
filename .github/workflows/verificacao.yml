@@ -1,0 +1,30 @@
+# Confere o site a cada envio: dados válidos, testes do gerador e páginas
+# geradas em dia com os dados (ninguém editou HTML gerado à mão).
+name: Verificação do site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Dados válidos
+        run: node ferramentas/gerar.mjs --verificar
+      - name: Testes do gerador
+        run: node --test 'ferramentas/testes/*.test.mjs'
+      - name: Páginas geradas em dia
+        # O "hoje" do gerador muda à meia-noite; a conferência usa a data do
+        # último commit, a mesma em que o agente gerou as páginas.
+        run: |
+          node ferramentas/gerar.mjs --hoje "$(TZ=America/Sao_Paulo git log -1 --date=format-local:%Y-%m-%d --format=%cd)"
+          git diff --exit-code -- . ':(exclude)api/eventos.json' || { echo "Há páginas geradas desatualizadas ou editadas à mão: rode node ferramentas/gerar.mjs"; exit 1; }

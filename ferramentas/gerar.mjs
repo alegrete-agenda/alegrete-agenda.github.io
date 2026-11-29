@@ -1,0 +1,262 @@
+#!/usr/bin/env node
+// Gera o site estático da agenda a partir de dados/eventos.json.
+//
+// Uso:
+//   node ferramentas/gerar.mjs                 gera na raiz do repositório
+//   node ferramentas/gerar.mjs --verificar     só valida os dados (sai com 1 se houver erro)
+//   node ferramentas/gerar.mjs --exemplos --saida /tmp/previa
+//                                              prévia com eventos fictícios (nunca na raiz)
+//   --hoje AAAA-MM-DD                          fixa a data de referência (testes)
+//
+// Sem dependências externas: roda com o Node 20 ou mais novo.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import process from 'node:process';
+import { Buffer } from 'node:buffer';
+import { fileURLToPath } from 'node:url';
+import { hojeNoFuso, somarDias, diferencaDias, dataValida } from './lib/datas.mjs';
+import { validarLista, estaPorVir, comparar, ultimoDia } from './lib/eventos.mjs';
+import { paginaInicio, paginaEvento, paginaAnteriores, paginaDivulgue, pagina404 } from './lib/paginas.mjs';
+import { calendario } from './lib/ics.mjs';
+import { esc } from './lib/html.mjs';
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const MESES_ANTERIORES = 18;
+
+function argumentos(argv) {
+  const opcoes = { verificar: false, exemplos: false, saida: RAIZ, hoje: null, silencioso: false };
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--verificar') opcoes.verificar = true;
+    else if (a === '--exemplos') opcoes.exemplos = true;
+    else if (a === '--silencioso') opcoes.silencioso = true;
+    else if (a === '--saida') opcoes.saida = path.resolve(argv[(i += 1)]);
+    else if (a === '--hoje') opcoes.hoje = argv[(i += 1)];
+    else throw new Error(`opção desconhecida: ${a}`);
+  }
+  if (opcoes.hoje && !dataValida(opcoes.hoje)) throw new Error('--hoje deve ser AAAA-MM-DD');
+  if (opcoes.exemplos && opcoes.saida === RAIZ) throw new Error('--exemplos exige --saida fora do repositório');
+  return opcoes;
+}
+
+function lerJson(arquivo) {
+  return JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+}
+
+/** Grava só se mudou, de forma atômica (.part e rename): uma queda nunca deixa página pela metade. */
+function gravar(destino, conteudo, contagem) {
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  const novo = Buffer.isBuffer(conteudo) ? conteudo : Buffer.from(conteudo, 'utf8');
+  if (fs.existsSync(destino) && fs.readFileSync(destino).equals(novo)) return;
+  const parcial = `${destino}.part`;
+  fs.writeFileSync(parcial, novo);
+  fs.renameSync(parcial, destino);
+  contagem.gravados += 1;
+}
+
+function hash(arquivo) {
+  return crypto.createHash('sha256').update(fs.readFileSync(arquivo)).digest('hex').slice(0, 10);
+}
+
+/** Eventos fictícios da prévia: datas relativas a hoje, para a prévia nunca ficar vazia. */
+function eventosDeExemplo(hoje) {
+  const brutos = lerJson(path.join(RAIZ, 'dados', 'exemplos.json')).eventos;
+  return brutos.map((ev) => {
+    const copia = { ...ev };
+    copia.data_inicio = somarDias(hoje, ev.desloc_inicio);
+    copia.data_fim = ev.desloc_fim === undefined ? null : somarDias(hoje, ev.desloc_fim);
+    delete copia.desloc_inicio;
+    delete copia.desloc_fim;
+    return copia;
+  });
+}
+
+function relacionadosDe(ev, futuros) {
+  const outros = futuros.filter((o) => o.id !== ev.id && o.situacao !== 'cancelado');
+  const mesmos = outros.filter((o) => o.categoria === ev.categoria);
+  const resto = outros.filter((o) => o.categoria !== ev.categoria);
+  return [...mesmos, ...resto].slice(0, 3);
+}
+
+function rss(ctx, eventos) {
+  const { site } = ctx;
+  const itens = eventos
+    .slice()
+    .sort((a, b) => String(b.publicado_em || '').localeCompare(String(a.publicado_em || '')))
+    .slice(0, 40)
+    .map((ev) => {
+      const quando = new Date(ev.publicado_em || `${ev.data_inicio}T12:00:00${site.fuso}`);
+      return `  <item>
+    <title>${esc(ev.titulo)}</title>
+    <link>${site.url}/eventos/${ev.id}/</link>
+    <guid isPermaLink="true">${site.url}/eventos/${ev.id}/</guid>
+    <pubDate>${quando.toUTCString()}</pubDate>
+    <description>${esc(`${ev.data_inicio.split('-').reverse().join('/')}, ${ev.local.nome}. ${ev.resumo || ''}`)}</description>
+  </item>`;
+    })
+    .join('\n');
+  return `<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+  <title>${esc(site.nome)}</title>
+  <link>${site.url}/</link>
+  <description>${esc(site.descricao)}</description>
+  <language>pt-br</language>
+${itens}
+</channel>
+</rss>
+`;
+}
+
+function sitemap(ctx, eventos) {
+  const urls = ['', 'anteriores/', 'divulgue/', ...eventos.map((ev) => `eventos/${ev.id}/`)];
+  return `<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${ctx.site.url}/${u}</loc></url>`).join('\n')}
+</urlset>
+`;
+}
+
+function manifesto(site) {
+  return `${JSON.stringify(
+    {
+      name: `${site.nome}: eventos em ${site.cidade}`,
+      short_name: site.nome,
+      description: site.descricao,
+      lang: 'pt-BR',
+      start_url: './',
+      scope: './',
+      display: 'standalone',
+      background_color: '#fbf8f1',
+      theme_color: '#0f3d2e',
+      icons: [
+        { src: 'assets/img/icone-192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'assets/img/icone-512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'assets/img/icone.svg', sizes: 'any', type: 'image/svg+xml' },
+      ],
+    },
+    null,
+    2,
+  )}\n`;
+}
+
+function apiPublica(ctx, eventos) {
+  const limite = somarDias(ctx.hoje, -90);
+  const lista = eventos
+    .filter((ev) => diferencaDias(limite, ultimoDia(ev)) >= 0)
+    .map((ev) => ({
+      id: ev.id,
+      titulo: ev.titulo,
+      categoria: ev.categoria,
+      situacao: ev.situacao,
+      data_inicio: ev.data_inicio,
+      hora_inicio: ev.hora_inicio,
+      data_fim: ev.data_fim,
+      hora_fim: ev.hora_fim,
+      local: ev.local,
+      resumo: ev.resumo,
+      gratuito: ev.gratuito,
+      preco: ev.preco,
+      organizador: ev.organizador,
+      link: ev.link,
+      url: `${ctx.site.url}/eventos/${ev.id}/`,
+      imagem: ev.imagem ? `${ctx.site.url}/${ev.imagem}.jpg` : null,
+    }));
+  return `${JSON.stringify({ gerado_em: new Date().toISOString(), fonte: ctx.site.url, eventos: lista }, null, 2)}\n`;
+}
+
+/** Remove páginas de eventos que saíram da lista (só pastas que o gerador criou). */
+function limparOrfaos(saida, ids, contagem) {
+  const pasta = path.join(saida, 'eventos');
+  if (!fs.existsSync(pasta)) return;
+  for (const nome of fs.readdirSync(pasta)) {
+    const dir = path.join(pasta, nome);
+    if (ids.has(nome) || !fs.statSync(dir).isDirectory()) continue;
+    const indice = path.join(dir, 'index.html');
+    if (fs.existsSync(indice) && fs.readFileSync(indice, 'utf8').includes('class="pagina-evento"')) {
+      fs.rmSync(dir, { recursive: true, force: true });
+      contagem.removidos += 1;
+    }
+  }
+}
+
+function copiarRecursos(saida) {
+  for (const pasta of ['assets', 'img']) {
+    const origem = path.join(RAIZ, pasta);
+    if (fs.existsSync(origem)) fs.cpSync(origem, path.join(saida, pasta), { recursive: true });
+  }
+}
+
+export function gerar(opcoes) {
+  const site = lerJson(path.join(RAIZ, 'dados', 'site.json'));
+  const hoje = opcoes.hoje || hojeNoFuso(site.fuso);
+  if (opcoes.brutos && opcoes.saida === RAIZ) throw new Error('eventos injetados (testes) exigem --saida fora do repositório');
+  const brutos = opcoes.brutos || (opcoes.exemplos ? eventosDeExemplo(hoje) : lerJson(path.join(RAIZ, 'dados', 'eventos.json')).eventos);
+  const categorias = new Map(site.categorias.map((c) => [c.id, c]));
+  const { eventos, erros } = validarLista(brutos, [...categorias.keys()]);
+  if (erros.length) return { erros };
+  if (opcoes.verificar) return { erros: [], total: eventos.length };
+
+  const saida = opcoes.saida;
+  if (saida !== RAIZ) copiarRecursos(saida);
+  const contagem = { gravados: 0, removidos: 0 };
+  const versao = {
+    css: hash(path.join(RAIZ, 'assets', 'css', 'site.css')),
+    js: hash(path.join(RAIZ, 'assets', 'js', 'agenda.js')),
+  };
+  const futuros = eventos.filter((ev) => estaPorVir(ev, hoje)).sort(comparar);
+  const limiteAnteriores = somarDias(hoje, -31 * MESES_ANTERIORES);
+  const passados = eventos.filter((ev) => !estaPorVir(ev, hoje) && diferencaDias(limiteAnteriores, ultimoDia(ev)) >= 0);
+  const base = { site, hoje, categorias, versao };
+  const categoriasUsadas = new Set(futuros.map((ev) => ev.categoria));
+
+  gravar(path.join(saida, 'index.html'), paginaInicio({ ...base, raiz: '', categoriasUsadas }, futuros), contagem);
+  gravar(path.join(saida, 'anteriores', 'index.html'), paginaAnteriores({ ...base, raiz: '../' }, passados), contagem);
+  gravar(path.join(saida, 'divulgue', 'index.html'), paginaDivulgue({ ...base, raiz: '../' }), contagem);
+  gravar(path.join(saida, '404.html'), pagina404({ ...base, raiz: '/' }), contagem);
+  for (const ev of eventos) {
+    const ctx = { ...base, raiz: '../../' };
+    const dir = path.join(saida, 'eventos', ev.id);
+    gravar(path.join(dir, 'index.html'), paginaEvento(ctx, ev, relacionadosDe(ev, futuros)), contagem);
+    gravar(path.join(dir, 'evento.ics'), calendario([ev], site, ev.titulo, new Date(`${hoje}T00:00:00Z`)), contagem);
+  }
+  limparOrfaos(saida, new Set(eventos.map((ev) => ev.id)), contagem);
+  // O carimbo DTSTAMP usa o dia de referência, não a hora atual, para o
+  // arquivo só mudar quando os eventos mudam (commits limpos, sem ruído diário).
+  gravar(path.join(saida, 'agenda.ics'), calendario(futuros, site, `${site.nome}`, new Date(`${hoje}T00:00:00Z`)), contagem);
+  gravar(path.join(saida, 'feed.xml'), rss({ site }, futuros), contagem);
+  gravar(path.join(saida, 'sitemap.xml'), sitemap({ site }, eventos), contagem);
+  gravar(path.join(saida, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`, contagem);
+  gravar(path.join(saida, 'manifest.webmanifest'), manifesto(site), contagem);
+  gravar(path.join(saida, '.nojekyll'), '', contagem);
+  const api = apiPublica({ site, hoje }, eventos);
+  const apiArquivo = path.join(saida, 'api', 'eventos.json');
+  // Só regrava a API quando a lista muda (o campo gerado_em mudaria a cada execução).
+  const anterior = fs.existsSync(apiArquivo) ? JSON.parse(fs.readFileSync(apiArquivo, 'utf8')) : null;
+  if (!anterior || JSON.stringify(anterior.eventos) !== JSON.stringify(JSON.parse(api).eventos)) gravar(apiArquivo, api, contagem);
+  return { erros: [], total: eventos.length, futuros: futuros.length, passados: passados.length, ...contagem, saida };
+}
+
+function principal() {
+  let opcoes;
+  try {
+    opcoes = argumentos(process.argv.slice(2));
+  } catch (erro) {
+    console.error(`erro: ${erro.message}`);
+    process.exit(2);
+  }
+  const r = gerar(opcoes);
+  if (r.erros.length) {
+    console.error('Eventos com problema (o site não foi gerado):');
+    for (const e of r.erros) console.error(`- ${e.id}: ${e.problemas.join('; ')}`);
+    process.exit(1);
+  }
+  if (!opcoes.silencioso) {
+    if (opcoes.verificar) console.log(`OK: ${r.total} eventos válidos.`);
+    else console.log(`OK: ${r.total} eventos (${r.futuros} por vir, ${r.passados} anteriores); ${r.gravados} arquivos gravados, ${r.removidos} páginas removidas em ${r.saida}.`);
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) principal();

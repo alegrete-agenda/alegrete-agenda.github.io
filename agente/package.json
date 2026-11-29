@@ -1,0 +1,20 @@
+{
+  "name": "agenda-alegrete-agente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agente da Agenda Alegrete: recebe pedidos de divulgação pelo WhatsApp, prepara com o Claude e publica no site após aprovação dos operadores",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test testes/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "baileys": "7.0.0-rc14",
+    "pino": "10.4.0",
+    "qrcode-terminal": "0.12.0"
+  }
+}

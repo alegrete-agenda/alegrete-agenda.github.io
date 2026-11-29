@@ -1,0 +1,236 @@
+// Teste de ponta a ponta do fluxo, sem rede: WhatsApp falso, Claude falso
+// (script `claude` no PATH que devolve respostas fixas) e um repositório
+// bare local no lugar do GitHub. Precisa de git (roda dentro da imagem).
+
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ_REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'agenda-fluxo-'));
+const GRUPO = '120363000000000001@g.us';
+const OPERADOR = '5555999990000';
+const MEMBRO = '5555988887777';
+
+function sh(cmd, args, cwd) {
+  return execFileSync(cmd, args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' } });
+}
+
+/** "GitHub" local: repositório bare com uma cópia do site. */
+function prepararOrigem() {
+  const semente = path.join(TMP, 'semente');
+  fs.mkdirSync(semente);
+  for (const item of ['dados', 'ferramentas', 'assets']) fs.cpSync(path.join(RAIZ_REPO, item), path.join(semente, item), { recursive: true });
+  sh('git', ['init', '-q', '-b', 'main'], semente);
+  sh('git', ['add', '-A'], semente);
+  sh('git', ['commit', '-qm', 'inicial'], semente);
+  sh('git', ['clone', '-q', '--bare', semente, path.join(TMP, 'origem.git')], TMP);
+}
+
+/** Claude falso: responde conforme o tipo de pergunta (pelo prompt de sistema). */
+function prepararClaudeFalso() {
+  const bin = path.join(TMP, 'bin');
+  fs.mkdirSync(bin);
+  const respostas = path.join(TMP, 'respostas');
+  fs.mkdirSync(respostas);
+  fs.writeFileSync(
+    path.join(bin, 'claude'),
+    `#!/usr/bin/env node
+const fs = require('fs');
+const a = process.argv.slice(2);
+const sistema = a[a.indexOf('--system-prompt') + 1] || '';
+const tipo = sistema.includes('pedidos de divulgação') ? 'analise' : sistema.includes('Traduza-a para UMA ação') ? 'operador' : 'edicao';
+let entrada = '';
+process.stdin.on('data', (d) => (entrada += d));
+process.stdin.on('end', () => {
+  fs.appendFileSync(${JSON.stringify(path.join(TMP, 'chamadas.log'))}, tipo + '\\n');
+  const r = JSON.parse(fs.readFileSync(${JSON.stringify(respostas)} + '/' + tipo + '.json', 'utf8'));
+  process.stdout.write(JSON.stringify({ type: 'result', is_error: false, result: '', structured_output: r, total_cost_usd: 0 }));
+});
+`,
+    { mode: 0o755 },
+  );
+  return respostas;
+}
+
+const EVENTO = {
+  titulo: 'Festival de Inverno',
+  categoria: 'cultura',
+  data_inicio: '2099-07-10',
+  hora_inicio: '19:00',
+  data_fim: null,
+  hora_fim: '23:00',
+  local: { nome: 'Centro Cultural', endereco: 'Rua dos Andradas, 100', bairro: 'Centro' },
+  resumo: 'Música, dança e poesia.',
+  descricao: 'Programação com artistas locais.',
+  gratuito: true,
+  preco: null,
+  organizador: 'Secretaria de Cultura',
+  contato: { whatsapp: null, telefone: null, email: null, instagram: null, site: null },
+  link: null,
+  link_rotulo: null,
+  imagem_alt: null,
+  situacao: 'confirmado',
+  observacao: null,
+};
+
+class WhatsAppFalso extends EventEmitter {
+  constructor() {
+    super();
+    this.enviadas = [];
+  }
+
+  conectado() {
+    return true;
+  }
+
+  async enviarTexto(destino, texto) {
+    this.enviadas.push({ destino, texto });
+  }
+
+  async enviarImagem(destino, arquivo, texto) {
+    this.enviadas.push({ destino, texto, imagem: arquivo });
+  }
+}
+
+let mod;
+let respostas;
+
+before(async () => {
+  prepararOrigem();
+  respostas = prepararClaudeFalso();
+  const setup = path.join(TMP, 'setup.json');
+  fs.writeFileSync(setup, JSON.stringify({ grupos: [{ jid: GRUPO, nome: 'Divulga Alegrete' }], operadores: [{ nome: 'Operadora', whatsapp: OPERADOR }] }));
+  fs.writeFileSync(path.join(TMP, 'token'), 'sk-ant-api-falso');
+  Object.assign(process.env, {
+    PATH: `${path.join(TMP, 'bin')}:${process.env.PATH}`,
+    ALEGRETE_DADOS: path.join(TMP, 'dados'),
+    ALEGRETE_SETUP: setup,
+    ALEGRETE_REPO_URL: path.join(TMP, 'origem.git'),
+    ALEGRETE_MODO: 'real',
+    ALEGRETE_JANELA_SEGUNDOS: '1',
+    ALEGRETE_CLAUDE_ESPERA_MS: '10',
+    ALEGRETE_CLAUDE_TOKEN_ARQUIVO: path.join(TMP, 'token'),
+    ALEGRETE_GITHUB_TOKEN_ARQUIVO: path.join(TMP, 'sem-token'),
+  });
+  const { Armazem } = await import('../src/armazem.js');
+  const { Site } = await import('../src/site.js');
+  const { Agente } = await import('../src/fluxo.js');
+  const { ComandosOperador } = await import('../src/operador.js');
+  const { config } = await import('../src/config.js');
+  const armazem = new Armazem(config.arquivoEstado);
+  const site = new Site(armazem);
+  await site.preparar();
+  const wa = new WhatsAppFalso();
+  const agente = new Agente({ armazem, whatsapp: wa, site });
+  agente.operadorComandos = new ComandosOperador(agente);
+  agente.iniciar();
+  mod = { agente, wa, armazem, site, config };
+});
+
+after(() => fs.rmSync(TMP, { recursive: true, force: true }));
+
+function mensagem(campos) {
+  const id = `M${Math.random().toString(36).slice(2, 10)}`;
+  return { id, ts: Math.floor(Date.now() / 1000), tipo: 'texto', anexo: null, citado: null, citadoTexto: null, chave: { remoteJid: campos.chat, id }, ...campos };
+}
+
+async function esperarFila() {
+  await new Promise((r) => setTimeout(r, 1300));
+  await mod.agente.filaPedidos.cauda;
+}
+
+test('conversa comum do grupo é ignorada sem chamar o Claude', async () => {
+  mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: MEMBRO, autorNome: 'Ana', texto: 'Bom dia, pessoal!' }));
+  await esperarFila();
+  assert.equal(mod.armazem.dados.pedidos.length, 0);
+  assert.equal(mod.wa.enviadas.length, 0);
+  assert.ok(!fs.existsSync(path.join(TMP, 'chamadas.log')));
+});
+
+test('pedido incompleto: pergunta só a quem enviou, no grupo', async () => {
+  fs.writeFileSync(path.join(respostas, 'analise.json'), JSON.stringify({
+    tipo: 'novo_evento', evento: { ...EVENTO, data_inicio: null }, evento_existente_id: null, cartaz: null,
+    faltando: ['data'], pergunta_ao_autor: 'Qual é a data do festival?', resumo_para_operadores: 'Falta a data.', alertas: [],
+  }));
+  mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: MEMBRO, autorNome: 'Ana', texto: 'Vai ter Festival de Inverno no Centro Cultural, às 19h, gratuito!' }));
+  await esperarFila();
+  const [p] = mod.armazem.dados.pedidos;
+  assert.equal(p.estado, 'aguardando_autor');
+  assert.equal(mod.wa.enviadas.length, 1);
+  assert.equal(mod.wa.enviadas[0].destino, GRUPO);
+  assert.match(mod.wa.enviadas[0].texto, /Qual é a data/);
+});
+
+test('resposta de quem enviou completa o pedido e ele vai aos operadores', async () => {
+  fs.writeFileSync(path.join(respostas, 'analise.json'), JSON.stringify({
+    tipo: 'novo_evento', evento: EVENTO, evento_existente_id: null, cartaz: null,
+    faltando: [], pergunta_ao_autor: null, resumo_para_operadores: 'Pedido completo.', alertas: [],
+  }));
+  mod.wa.enviadas.length = 0;
+  mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: MEMBRO, autorNome: 'Ana', texto: 'É dia 10 de julho de 2099' }));
+  await esperarFila();
+  const [p] = mod.armazem.dados.pedidos;
+  assert.equal(p.estado, 'aguardando_aprovacao');
+  assert.equal(mod.armazem.dados.pedidos.length, 1, 'completou o mesmo pedido, sem criar outro');
+  const paraGrupo = mod.wa.enviadas.find((m) => m.destino === GRUPO);
+  const paraOperador = mod.wa.enviadas.find((m) => m.destino === OPERADOR);
+  assert.match(paraGrupo.texto, /pedido nº 1/);
+  assert.match(paraOperador.texto, /Pedido #1/);
+  assert.match(paraOperador.texto, /aprovar 1/);
+  assert.equal(mod.armazem.dados.entrada.length, 0, 'mensagens saem da entrada depois de processadas');
+});
+
+test('mensagem de quem não é operador, em conversa direta, é ignorada', async () => {
+  mod.wa.enviadas.length = 0;
+  mod.wa.emit('mensagem', mensagem({ chat: `${MEMBRO}@s.whatsapp.net`, grupo: false, autor: MEMBRO, texto: 'aprovar 1' }));
+  await esperarFila();
+  assert.equal(mod.armazem.pedido(1).estado, 'aguardando_aprovacao');
+  assert.equal(mod.wa.enviadas.length, 0);
+});
+
+test('aprovação do operador publica no site, envia ao "GitHub" e avisa todos', async () => {
+  mod.wa.enviadas.length = 0;
+  mod.wa.emit('mensagem', mensagem({ chat: `${OPERADOR}@s.whatsapp.net`, grupo: false, autor: OPERADOR, texto: '*aprovar 1*' }));
+  await mod.agente.filaPedidos.cauda;
+  await new Promise((r) => setTimeout(r, 50));
+  await mod.agente.filaPedidos.cauda;
+  const p = mod.armazem.pedido(1);
+  assert.equal(p.estado, 'publicado');
+  assert.equal(p.codigo, 1);
+  const eventos = mod.site.lerEventos();
+  assert.equal(eventos.length, 1);
+  assert.equal(eventos[0].id, 'festival-de-inverno-2099-07-10');
+  assert.ok(fs.existsSync(mod.site.caminho('eventos', 'festival-de-inverno-2099-07-10', 'index.html')));
+  const log = execFileSync('git', ['--git-dir', path.join(TMP, 'origem.git'), 'log', '--oneline', '-1'], { encoding: 'utf8' });
+  assert.match(log, /Publica evento: Festival de Inverno \(pedido #1, aprovado por Operadora\)/);
+  const aoAutor = mod.wa.enviadas.find((m) => m.destino === GRUPO);
+  assert.match(aoAutor.texto, /aprovado e já está na Agenda/);
+  assert.match(aoAutor.texto, /eventos\/festival-de-inverno-2099-07-10\//);
+  assert.ok(mod.wa.enviadas.some((m) => m.destino === OPERADOR && /aprovado por Operadora/.test(m.texto)));
+});
+
+test('cancelar evento publicado marca a situação e regera a página', async () => {
+  mod.wa.enviadas.length = 0;
+  await mod.agente.operadorComandos.executar({ nome: 'Operadora', whatsapp: OPERADOR }, { texto: 'cancelar evento 1 previsão de temporal' });
+  const [ev] = mod.site.lerEventos();
+  assert.equal(ev.situacao, 'cancelado');
+  assert.equal(ev.observacao, 'previsão de temporal');
+  const pagina = fs.readFileSync(mod.site.caminho('eventos', ev.id, 'index.html'), 'utf8');
+  assert.match(pagina, /Evento cancelado/);
+});
+
+test('falha passageira do Claude não perde as mensagens', async () => {
+  fs.writeFileSync(path.join(respostas, 'analise.json'), 'não é json');
+  const antes = mod.armazem.dados.pedidos.length;
+  mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: '5555977776666', autorNome: 'Beto', texto: 'Feira do livro sábado na praça, 9h às 18h, entrada franca' }));
+  await esperarFila();
+  assert.equal(mod.armazem.dados.pedidos.length, antes);
+  assert.equal(mod.armazem.dados.entrada.length, 1, 'mensagem continua guardada para nova tentativa');
+  assert.equal(mod.armazem.dados.entrada[0].tentativas, 1);
+});

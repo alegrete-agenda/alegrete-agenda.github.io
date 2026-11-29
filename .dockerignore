@@ -1,0 +1,8 @@
+# Lista de permissão: só entra na imagem o que o agente precisa.
+# Nunca entram .env, secrets/, data/ nem config/setup.json (telefones).
+*
+!ferramentas/
+!agente/package.json
+!agente/package-lock.json
+!agente/src/
+!agente/testes/

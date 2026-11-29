@@ -1,0 +1,9 @@
+{
+  "grupos": [
+    { "jid": "120363000000000000@g.us", "nome": "Divulgação de eventos de Alegrete" }
+  ],
+  "operadores": [
+    { "nome": "Fulana de Tal", "whatsapp": "5555999990000" },
+    { "nome": "Beltrano", "whatsapp": "5555999991111", "ativo": false }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "aviso": "Eventos FICTÍCIOS, usados só na prévia local (gerar.mjs --exemplos --saida PASTA). Nunca vão para o site publicado.",
+  "eventos": [
+    {
+      "id": "exemplo-noite-de-chamame",
+      "titulo": "Noite de Chamamé na Praça",
+      "categoria": "musica",
+      "desloc_inicio": 0,
+      "hora_inicio": "20:00",
+      "hora_fim": "23:30",
+      "local": { "nome": "Praça Getúlio Vargas", "endereco": "Centro", "bairro": "Centro" },
+      "resumo": "Grupos locais de chamamé e música missioneira em uma noite ao ar livre (exemplo fictício).",
+      "descricao": "Exemplo fictício para a prévia do site.\n\nTraga sua cadeira e o chimarrão.",
+      "gratuito": true,
+      "organizador": "Exemplo",
+      "destaque": true
+    },
+    {
+      "id": "exemplo-feira-do-produtor",
+      "titulo": "Feira do Produtor Rural",
+      "categoria": "feiras",
+      "desloc_inicio": 1,
+      "hora_inicio": "07:00",
+      "hora_fim": "12:00",
+      "local": { "nome": "Largo da Estação", "bairro": "Centro" },
+      "resumo": "Hortaliças, queijos, mel e pães da agricultura familiar (exemplo fictício).",
+      "gratuito": true,
+      "organizador": "Exemplo"
+    },
+    {
+      "id": "exemplo-rodeio-crioulo",
+      "titulo": "Rodeio Crioulo Interestadual",
+      "categoria": "tradicionalismo",
+      "desloc_inicio": 3,
+      "desloc_fim": 5,
+      "hora_inicio": "08:00",
+      "local": { "nome": "Parque de Exposições", "bairro": "Vila Nova" },
+      "resumo": "Provas campeiras, gineteada, fandango e gastronomia típica (exemplo fictício).",
+      "gratuito": false,
+      "preco": "R$ 20,00 por dia; crianças até 12 anos não pagam",
+      "organizador": "Exemplo",
+      "destaque": true
+    },
+    {
+      "id": "exemplo-sarau-quintana",
+      "titulo": "Sarau Mario Quintana",
+      "categoria": "cultura",
+      "desloc_inicio": 4,
+      "hora_inicio": "19:00",
+      "hora_fim": "21:00",
+      "local": { "nome": "Biblioteca Pública", "bairro": "Centro" },
+      "resumo": "Leitura de poemas do poeta alegretense, com microfone aberto (exemplo fictício).",
+      "gratuito": true,
+      "organizador": "Exemplo"
+    },
+    {
+      "id": "exemplo-corrida-ibirapuita",
+      "titulo": "Corrida Rústica Beira-Rio",
+      "categoria": "esporte",
+      "desloc_inicio": 6,
+      "hora_inicio": "08:30",
+      "local": { "nome": "Orla do Rio Ibirapuitã", "bairro": "Centro" },
+      "resumo": "Percursos de 5 e 10 km às margens do Ibirapuitã (exemplo fictício).",
+      "gratuito": false,
+      "preco": "R$ 40,00 com camiseta",
+      "link": "https://example.com/inscricoes",
+      "link_rotulo": "Fazer inscrição",
+      "organizador": "Exemplo"
+    },
+    {
+      "id": "exemplo-mostra-ciencias",
+      "titulo": "Mostra de Ciências das Escolas",
+      "categoria": "educacao",
+      "desloc_inicio": 9,
+      "hora_inicio": "09:00",
+      "hora_fim": "17:00",
+      "local": { "nome": "Ginásio Municipal", "bairro": "Centro" },
+      "resumo": "Projetos de estudantes da rede pública abertos à comunidade (exemplo fictício).",
+      "gratuito": true,
+      "organizador": "Exemplo"
+    },
+    {
+      "id": "exemplo-cinema-infantil",
+      "titulo": "Cinema na Praça para as crianças",
+      "categoria": "infantil",
+      "desloc_inicio": 10,
+      "hora_inicio": "18:30",
+      "local": { "nome": "Praça Nova", "bairro": "Centro" },
+      "resumo": "Sessão ao ar livre com pipoca (exemplo fictício).",
+      "gratuito": true,
+      "situacao": "adiado",
+      "observacao": "Adiado por previsão de chuva; nova data a confirmar.",
+      "organizador": "Exemplo"
+    },
+    {
+      "id": "exemplo-vacinacao",
+      "titulo": "Dia D de Vacinação",
+      "categoria": "saude",
+      "desloc_inicio": 13,
+      "hora_inicio": "08:00",
+      "hora_fim": "17:00",
+      "local": { "nome": "Unidades de saúde", "bairro": "Todos os bairros" },
+      "resumo": "Atualização da caderneta para todas as idades (exemplo fictício).",
+      "gratuito": true,
+      "organizador": "Exemplo"
+    },
+    {
+      "id": "exemplo-show-anterior",
+      "titulo": "Encontro de Corais",
+      "categoria": "musica",
+      "desloc_inicio": -12,
+      "hora_inicio": "19:30",
+      "local": { "nome": "Igreja Matriz", "bairro": "Centro" },
+      "resumo": "Exemplo fictício de evento que já aconteceu.",
+      "gratuito": true,
+      "organizador": "Exemplo"
+    }
+  ]
+}

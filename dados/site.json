@@ -1,0 +1,30 @@
+{
+  "nome": "Agenda Alegrete",
+  "slogan": "Tudo o que acontece em Alegrete, num só lugar",
+  "descricao": "Calendário oficial de eventos de Alegrete (RS): cultura, música, tradicionalismo, esporte, feiras, educação e muito mais. Veja o que fazer hoje, neste fim de semana e no mês.",
+  "url": "https://alegrete-agenda.github.io",
+  "cidade": "Alegrete",
+  "estado": "RS",
+  "fuso": "-03:00",
+  "idioma": "pt-BR",
+  "portal_municipio": "https://www.alegrete.rs.gov.br",
+  "divulgacao": {
+    "whatsapp": "",
+    "grupo_convite": "",
+    "email": ""
+  },
+  "categorias": [
+    { "id": "cultura", "nome": "Cultura e arte", "cor": "#7a3e9d" },
+    { "id": "musica", "nome": "Música e shows", "cor": "#c2410c" },
+    { "id": "tradicionalismo", "nome": "Tradicionalismo", "cor": "#8a5a12" },
+    { "id": "esporte", "nome": "Esporte e lazer", "cor": "#0f7a4a" },
+    { "id": "feiras", "nome": "Feiras e gastronomia", "cor": "#b45309" },
+    { "id": "educacao", "nome": "Educação e ciência", "cor": "#1d5fa8" },
+    { "id": "saude", "nome": "Saúde e bem-estar", "cor": "#0e7490" },
+    { "id": "infantil", "nome": "Infantil e família", "cor": "#be185d" },
+    { "id": "turismo", "nome": "Turismo e natureza", "cor": "#3f7d20" },
+    { "id": "religioso", "nome": "Religioso", "cor": "#4b5563" },
+    { "id": "comunidade", "nome": "Comunidade e serviços", "cor": "#0b5d6b" },
+    { "id": "outros", "nome": "Outros", "cor": "#475569" }
+  ]
+}
