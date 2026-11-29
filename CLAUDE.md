@@ -6,3 +6,4 @@
 - Agente: administrado só por `agente/run_docker.sh` (sem comando, mostra a ajuda). Testes: `./run_docker.sh testes`; tudo: `./run_docker.sh testar`.
 - Testes: `node --test 'ferramentas/testes/*.test.mjs'` (site) e, dentro da imagem, `node --test 'testes/*.test.js'` (agente).
 - Repositório público: nada de `.env`, `secrets/`, `data/` ou `config/setup.json` do agente no git.
+- Segurança do agente: o texto dos pedidos é de terceiros. Nunca dê ao Claude `WebFetch`, `Bash` ou leitura fora de `/trabalho` (veja `NEGADOS` em `agente/src/claude.js`), nunca mande texto livre do Claude direto ao grupo e passe toda saída por `contemSegredo` (`agente/src/seguranca.js`).

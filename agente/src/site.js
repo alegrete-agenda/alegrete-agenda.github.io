@@ -226,7 +226,8 @@ export class Site {
     });
     await git(['add', '-A', '--', '.'], dir);
     const tudo = await git(['diff', '--cached', '--shortstat'], dir);
-    return { fontes, tudo };
+    const patch = await git(['diff', '--cached'], dir);
+    return { fontes, tudo, patch };
   }
 
   aplicarCopia(dir, mensagem) {

@@ -10,6 +10,7 @@ import { estadoWhatsapp } from './whatsapp.js';
 import { interpretarOperador, editarEvento, modificarSite, novaPasta } from './interprete.js';
 import { AJUDA_OPERADOR, dataCurta, quando } from './textos.js';
 import { normalizar, problemas, estaPorVir, comparar } from '../../ferramentas/lib/eventos.mjs';
+import { contemSegredo } from './seguranca.js';
 import { hojeNoFuso } from '../../ferramentas/lib/datas.mjs';
 
 export function simplificar(texto) {
@@ -124,6 +125,7 @@ export class ComandosOperador {
       responder: () => this.responder(op, c.resposta || 'Não entendi. Mande *ajuda* para ver os comandos.'),
       nada: () => (c.resposta ? this.responder(op, c.resposta) : null),
     };
+    if (contemSegredo(c)) return this.responder(op, '⚠️ Resposta bloqueada: continha algo com formato de credencial.');
     const executar = acoes[c.acao];
     if (!executar) return this.responder(op, 'Não entendi. Mande *ajuda* para ver os comandos.');
     try {
@@ -181,6 +183,7 @@ export class ComandosOperador {
     if (!p) return null;
     if (!['aguardando_aprovacao', 'aguardando_autor'].includes(p.estado)) return this.responder(op, `O pedido nº ${numero} não está mais em aberto (${p.estado}).`);
     const r = await editarEvento({ evento: p.evento, instrucao, categorias: this.site.categorias(), pasta: novaPasta(`editar-${numero}`) });
+    if (contemSegredo(r)) throw new Error('a edição continha algo com formato de credencial e foi descartada');
     const evento = normalizar({ ...p.evento, ...r.evento, id: p.evento.id });
     const faltas = problemas(evento, this.site.categorias());
     this.armazem.atualizar(p, { evento, problemas: faltas, estado: 'aguardando_aprovacao' }, { quem: op.nome, acao: 'editado', detalhe: instrucao });
@@ -224,6 +227,7 @@ export class ComandosOperador {
   async alterarEvento(op, codigo, instrucao) {
     const r = await this.agente.mudarEvento(codigo, async (alvo, lista) => {
       const e = await editarEvento({ evento: alvo, instrucao, categorias: this.site.categorias(), pasta: novaPasta(`alterar-${codigo}`) });
+      if (contemSegredo(e)) throw new Error('a alteração continha algo com formato de credencial e foi descartada');
       const novo = normalizar({ ...alvo, ...e.evento, id: alvo.id, codigo: alvo.codigo, atualizado_em: new Date().toISOString() });
       const faltas = problemas(novo, this.site.categorias());
       if (faltas.length) throw new Error(`a alteração deixaria o evento inválido: ${faltas.join('; ')}`);
@@ -266,7 +270,8 @@ export class ComandosOperador {
     try {
       const dir = await this.site.novaCopia(m.numero);
       const explicacao = await modificarSite({ instrucao, pasta: dir });
-      const { fontes, tudo } = await this.site.conferirCopia(dir);
+      const { fontes, tudo, patch } = await this.site.conferirCopia(dir);
+      if (contemSegredo(patch) || contemSegredo(explicacao)) throw new Error('a mudança continha algo com formato de credencial e foi descartada');
       if (!tudo) {
         this.armazem.atualizar(m, { estado: 'descartada' });
         await this.site.descartarCopia(dir);

@@ -72,6 +72,8 @@ Credenciais:
 
 Resiliência: o contêiner sobe com reinício automático; cada mensagem é gravada em `data/estado.json` (gravação atômica, com cópia anterior) antes de ser processada, então uma queda não perde pedidos; falhas passageiras do Claude são repetidas; push recusado vira rebase e nova tentativa, e o que não sair é reenviado a cada 5 minutos. Uma rotina diária (após a meia-noite de Brasília) regera o site para "Hoje" mudar e os eventos que passaram irem para "Anteriores". Pedidos parados geram lembrete aos operadores.
 
+Segurança contra mensagens maliciosas: qualquer membro do grupo escreve o que quiser, e o texto chega ao Claude. Por isso o Claude só lê a pasta de trabalho do pedido (`/trabalho`; segredos, estado, código e sistema ficam negados por regras de permissão do CLI), não tem acesso à rede (os links são baixados pelo agente, só de endereços públicos), a pergunta a quem enviou é montada por modelo fixo (nunca texto livre do Claude) e qualquer saída com formato de credencial bloqueia o pedido e alerta os operadores. Nada é publicado sem aprovação humana.
+
 Dados que nunca vão para o repositório (ele é público): `agente/.env`, `agente/secrets/`, `agente/data/` e `agente/config/setup.json` (telefones dos operadores).
 
 ## Licença

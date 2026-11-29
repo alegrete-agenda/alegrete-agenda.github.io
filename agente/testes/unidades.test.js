@@ -100,3 +100,22 @@ test('setup: acha pessoa por número da lista, nome ou telefone e recusa nome am
   assert.equal(acharPessoa(s, 'carl').nome, 'Carlos');
   assert.throws(() => acharPessoa(s, 'ana'), /2 pessoas/);
 });
+
+test('segurança: endereços não públicos, credenciais e pergunta por modelo fixo', async () => {
+  const { enderecoProibido, contemSegredo, baixarPublico } = await import('../src/seguranca.js');
+  const { perguntaPadrao } = await import('../src/textos.js');
+  const { NEGADOS } = await import('../src/claude.js');
+  for (const ip of ['127.0.0.1', '10.1.2.3', '172.17.0.1', '192.168.0.10', '169.254.169.254', '100.64.1.1', '0.0.0.0', '::1', 'fd00::1', 'fe80::1', '::ffff:127.0.0.1']) {
+    assert.ok(enderecoProibido(ip), ip);
+  }
+  for (const ip of ['8.8.8.8', '200.160.2.3', '2001:4860:4860::8888']) assert.ok(!enderecoProibido(ip), ip);
+  await assert.rejects(baixarPublico('http://127.0.0.1/'), /não público/);
+  await assert.rejects(baixarPublico('http://localhost:8080/status'), /sem porta/);
+  await assert.rejects(baixarPublico('file:///etc/passwd'), /só links/);
+  assert.ok(contemSegredo({ a: 'xx sk-ant-oat01-abcdefghijklmnopqrstuv' }));
+  assert.ok(contemSegredo('ghp_abcdefghijklmnopqrstuvwxyz0123456789'));
+  assert.ok(contemSegredo('meu-token-conhecido-123', ['meu-token-conhecido-123']));
+  assert.ok(!contemSegredo('Festival de Inverno, 19h, gratuito'));
+  assert.equal(perguntaPadrao(['data', 'local']), 'Olá! Para divulgar o evento na Agenda Alegrete, falta informar a data e o local. Pode mandar aqui mesmo?');
+  for (const regra of ['WebFetch', 'Bash', 'Read(//run/**)', 'Read(//data/**)', 'Read(//tmp/**)', 'Read(//proc/**)']) assert.ok(NEGADOS.includes(regra), regra);
+});

@@ -13,7 +13,8 @@ import { prepararAnexos, converterCartaz } from './midia.js';
 import { analisarPedido, novaPasta } from './interprete.js';
 import { ErroClaude } from './claude.js';
 import { mesmoNumero } from './numeros.js';
-import { cartaoPedido, fichaEvento } from './textos.js';
+import { cartaoPedido, fichaEvento, perguntaPadrao } from './textos.js';
+import { contemSegredo } from './seguranca.js';
 import { normalizar, problemas, novoId, estaPorVir } from '../../ferramentas/lib/eventos.mjs';
 import { hojeNoFuso } from '../../ferramentas/lib/datas.mjs';
 
@@ -208,6 +209,12 @@ export class Agente {
       autorNome: base.autorNome,
     });
     log.info(`pacote de ${base.autorNome || base.autor}: ${analise.tipo}`);
+    if (contemSegredo(analise)) {
+      // Defesa em profundidade: o Claude não alcança os segredos, mas se algo
+      // com formato de credencial aparecer, o pedido para aqui (sem repetir o conteúdo).
+      await this.alertarErro(`mensagens de ${base.autorNome || base.autor}`, new Error('pedido bloqueado: a análise continha algo com formato de credencial (possível tentativa de manipulação). Nada foi enviado ao grupo.'));
+      return;
+    }
     if (analise.tipo === 'nao_e_pedido' || !analise.evento) {
       if (base.operador) await this.operadorComandos.executarLivre(this.operadorDe(base.autor), msgs);
       return;
@@ -225,8 +232,8 @@ export class Agente {
     const cartaz = this.guardarCartaz(analise.cartaz, anexos.candidatas, aberto);
     const dados = { evento: rascunho.evento, tipo: rascunho.tipo, analise, cartaz, problemas: rascunho.problemas };
     const faltaEssencial = analise.faltando.some((f) => f !== 'horario') && !base.operador;
-    if (faltaEssencial && analise.pergunta_ao_autor) {
-      await this.pedirComplemento(aberto, origem, dados, analise.pergunta_ao_autor, msgs);
+    if (faltaEssencial) {
+      await this.pedirComplemento(aberto, origem, dados, perguntaPadrao(analise.faltando), msgs);
       return;
     }
     await this.encaminharAprovacao(aberto, origem, dados, msgs);
@@ -273,7 +280,9 @@ export class Agente {
       : this.armazem.novoPedido({ estado: 'aguardando_aprovacao', origem, ...dados, historico: [registro] });
     const tipo = pedido.tipo === 'alteracao' ? 'a alteração do evento' : 'o seu evento';
     if (!this.operadorDe(origem.autor)) {
-      await this.responderAutor(origem, `Obrigado! Recebemos ${tipo} "${pedido.evento.titulo}" (pedido nº ${pedido.numero}). A equipe da Agenda vai conferir e avisamos aqui quando for publicado.`);
+      // Sem texto vindo do Claude (nem o título): antes da aprovação, só sai
+      // ao grupo texto fixo do agente.
+      await this.responderAutor(origem, `Obrigado! Recebemos ${tipo} (pedido nº ${pedido.numero}). A equipe da Agenda vai conferir e avisamos aqui quando for publicado.`);
     }
     await this.mostrarPedidoAosOperadores(pedido);
   }

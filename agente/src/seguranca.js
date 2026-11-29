@@ -36,12 +36,16 @@ for (const [ip, prefixo] of [
   ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12],
   ['192.0.0.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['224.0.0.0', 4], ['240.0.0.0', 4],
 ]) BLOQUEIO.addSubnet(ip, prefixo, 'ipv4');
-for (const [ip, prefixo] of [['::', 127], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8], ['::ffff:0:0', 96], ['64:ff9b::', 96]]) {
+// Sem ::ffff:0:0/96 aqui: o BlockList casaria todo IPv4 com ela. O endereço
+// IPv4 mapeado em IPv6 é convertido e conferido pelas regras de IPv4.
+for (const [ip, prefixo] of [['::', 127], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8], ['64:ff9b::', 96]]) {
   BLOQUEIO.addSubnet(ip, prefixo, 'ipv6');
 }
 
 /** Endereço privado, local, de metadados de nuvem ou reservado (não pode ser buscado). */
 export function enderecoProibido(endereco) {
+  const mapeado = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(endereco);
+  if (mapeado) return BLOQUEIO.check(mapeado[1], 'ipv4');
   return BLOQUEIO.check(endereco, net.isIPv6(endereco) ? 'ipv6' : 'ipv4');
 }
 
@@ -76,6 +80,12 @@ export function baixarPublico(endereco, restantes = 3) {
     }
     if (!['http:', 'https:'].includes(u.protocol) || !['', '80', '443'].includes(u.port) || u.username || u.password) {
       reject(new Error('só links http(s) públicos, sem porta nem usuário'));
+      return;
+    }
+    // Com IP literal na URL o Node conecta sem chamar o lookup: confere aqui.
+    const host = u.hostname.replace(/^\[|\]$/g, '');
+    if (net.isIP(host) && enderecoProibido(host)) {
+      reject(new Error(`endereço não público recusado: ${host}`));
       return;
     }
     const modulo = u.protocol === 'https:' ? https : http;
