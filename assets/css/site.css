@@ -1018,11 +1018,33 @@ p {
 
 @supports (display: grid) {
   @media (min-width: 64em) {
+    /* auto-fill, e não auto-fit: com auto-fit, o cartão sozinho no mês
+       esticava até ocupar a linha inteira. */
     .lista .cartoes {
-      grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
     }
 
-    .lista .dia {
+    /* Próximos eventos: dois dias por linha, na ordem cronológica. Quase
+       todo dia tem um evento só, e um dia por linha deixava um cartão de
+       900px com o texto num canto e a página muito comprida. */
+    .lista--dias {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* stylelint-disable-next-line property-no-deprecated -- Safari 10.1 a 11 (iOS 11) só conhece grid-gap */
+      grid-gap: 1.75rem 2rem;
+      gap: 1.75rem 2rem;
+      align-items: start;
+    }
+
+    .lista--dias .dia {
+      margin-top: 0;
+    }
+
+    .lista--dias .cartoes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lista:not(.lista--dias) .dia {
       display: grid;
       grid-template-columns: 12rem minmax(0, 1fr);
       /* stylelint-disable-next-line property-no-deprecated -- Safari 10.1 a 11 (iOS 11) só conhece grid-column-gap */
@@ -1032,17 +1054,25 @@ p {
     }
 
     .lista .dia__titulo {
-      flex-direction: column;
       border-bottom: 0;
       border-top: 3px solid var(--sol);
       padding-top: 0.6rem;
+    }
+
+    .lista:not(.lista--dias) .dia__titulo {
+      flex-direction: column;
       position: -webkit-sticky;
       position: sticky;
       top: 4.75rem;
     }
 
-    .lista .dia__titulo time {
+    .lista:not(.lista--dias) .dia__titulo time {
       margin: 0 0 0.2rem;
+    }
+
+    .lista--dias .dia__titulo {
+      padding-bottom: 0;
+      margin-bottom: 0.75rem;
     }
   }
 }

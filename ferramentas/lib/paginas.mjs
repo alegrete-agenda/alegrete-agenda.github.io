@@ -267,7 +267,7 @@ ${blocoDestaques}
     ${blocoFiltros(ctx)}
     <p class="agenda__resumo" data-resumo aria-live="polite">${esc(resumo)}</p>
     <div class="calendario" data-calendario hidden></div>
-    <div class="lista" data-lista>
+    <div class="lista lista--dias" data-lista>
 ${lista}
     </div>
     ${vazio}
