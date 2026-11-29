@@ -11,6 +11,7 @@ import { interpretarOperador, editarEvento, modificarSite, novaPasta } from './i
 import { AJUDA_OPERADOR, dataCurta, quando } from './textos.js';
 import { normalizar, problemas, estaPorVir, comparar } from '../../ferramentas/lib/eventos.mjs';
 import { contemSegredo } from './seguranca.js';
+import { comTraducoes, invalidarTraducoes } from './traducoes.js';
 import { hojeNoFuso } from '../../ferramentas/lib/datas.mjs';
 
 export function simplificar(texto) {
@@ -184,7 +185,7 @@ export class ComandosOperador {
     if (!['aguardando_aprovacao', 'aguardando_autor'].includes(p.estado)) return this.responder(op, `O pedido nº ${numero} não está mais em aberto (${p.estado}).`);
     const r = await editarEvento({ evento: p.evento, instrucao, categorias: this.site.categorias(), pasta: novaPasta(`editar-${numero}`) });
     if (contemSegredo(r)) throw new Error('a edição continha algo com formato de credencial e foi descartada');
-    const evento = normalizar({ ...p.evento, ...r.evento, id: p.evento.id });
+    const evento = comTraducoes(normalizar({ ...p.evento, ...r.evento, traducoes: r.evento.traducoes || null, id: p.evento.id }));
     const faltas = problemas(evento, this.site.categorias());
     this.armazem.atualizar(p, { evento, problemas: faltas, estado: 'aguardando_aprovacao' }, { quem: op.nome, acao: 'editado', detalhe: instrucao });
     await this.responder(op, `✏️ ${r.explicacao}`);
@@ -228,7 +229,7 @@ export class ComandosOperador {
     const r = await this.agente.mudarEvento(codigo, async (alvo, lista) => {
       const e = await editarEvento({ evento: alvo, instrucao, categorias: this.site.categorias(), pasta: novaPasta(`alterar-${codigo}`) });
       if (contemSegredo(e)) throw new Error('a alteração continha algo com formato de credencial e foi descartada');
-      const novo = normalizar({ ...alvo, ...e.evento, id: alvo.id, codigo: alvo.codigo, atualizado_em: new Date().toISOString() });
+      const novo = comTraducoes(normalizar({ ...alvo, ...e.evento, traducoes: e.evento.traducoes || null, id: alvo.id, codigo: alvo.codigo, atualizado_em: new Date().toISOString() }));
       const faltas = problemas(novo, this.site.categorias());
       if (faltas.length) throw new Error(`a alteração deixaria o evento inválido: ${faltas.join('; ')}`);
       return { lista: lista.map((x) => (x.id === alvo.id ? novo : x)), evento: novo, explicacao: e.explicacao };
@@ -238,7 +239,8 @@ export class ComandosOperador {
 
   async situacao(op, codigo, situacao, motivo) {
     const r = await this.agente.mudarEvento(codigo, async (alvo, lista) => {
-      const novo = { ...alvo, situacao, observacao: motivo || alvo.observacao || null, atualizado_em: new Date().toISOString() };
+      // O motivo entra em português: a tradução antiga da observação deixa de valer.
+      const novo = invalidarTraducoes(alvo, { ...alvo, situacao, observacao: motivo || alvo.observacao || null, atualizado_em: new Date().toISOString() });
       return { lista: lista.map((x) => (x.id === alvo.id ? novo : x)), evento: novo };
     }, `${situacao === 'cancelado' ? 'Cancela' : 'Adia'} evento ${codigo} (pedido de ${op.nome})`);
     await this.agente.avisarOperadores(`${situacao === 'cancelado' ? '🚫' : '⏳'} Evento ${codigo} ("${r.evento.titulo}") marcado como ${situacao} por ${op.nome}.\n${this.agente.urlEvento(r.evento.id)}`);

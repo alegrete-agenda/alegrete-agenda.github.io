@@ -36,6 +36,14 @@ function utc(data, hora, fuso) {
   return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 }
 
+// Prefixo do título de evento cancelado, no idioma do calendário.
+const PREFIXO_CANCELADO = { pt: 'CANCELADO: ', es: 'CANCELADO: ', en: 'CANCELLED: ' };
+
+/** Endereço da página do evento (no idioma dele, quando o gerador o informa). */
+function urlEvento(ev, site) {
+  return ev.url_pagina || `${site.url}/eventos/${ev.id}/`;
+}
+
 function compacta(data) {
   return data.replace(/-/g, '');
 }
@@ -57,10 +65,10 @@ export function linhasEvento(ev, site, agora) {
     linhas.push(`DTSTART;VALUE=DATE:${compacta(ev.data_inicio)}`);
     linhas.push(`DTEND;VALUE=DATE:${compacta(somarDias(ev.data_fim || ev.data_inicio, 1))}`);
   }
-  linhas.push(`SUMMARY:${escapar((ev.situacao === 'cancelado' ? 'CANCELADO: ' : '') + ev.titulo)}`);
+  linhas.push(`SUMMARY:${escapar((ev.situacao === 'cancelado' ? PREFIXO_CANCELADO[ev.idioma] || PREFIXO_CANCELADO.pt : '') + ev.titulo)}`);
   const lugar = [ev.local.nome, ev.local.endereco, ev.local.bairro, `${site.cidade} - ${site.estado}`].filter(Boolean).join(', ');
   linhas.push(`LOCATION:${escapar(lugar)}`);
-  const url = `${site.url}/eventos/${ev.id}/`;
+  const url = urlEvento(ev, site);
   const descricao = [ev.resumo || '', ev.preco ? `Valor: ${ev.preco}` : '', `Mais informações: ${url}`].filter(Boolean).join('\n');
   linhas.push(`DESCRIPTION:${escapar(descricao)}`);
   linhas.push(`URL:${url}`);
@@ -111,7 +119,7 @@ export function linkGoogle(ev, site) {
     text: ev.titulo,
     dates: datas,
     location: lugar,
-    details: `${ev.resumo || ''}\n${site.url}/eventos/${ev.id}/`.trim(),
+    details: `${ev.resumo || ''}\n${urlEvento(ev, site)}`.trim(),
     ctz: 'America/Sao_Paulo',
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;

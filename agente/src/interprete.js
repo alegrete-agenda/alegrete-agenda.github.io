@@ -8,6 +8,7 @@ import path from 'node:path';
 import { perguntarComRepeticao } from './claude.js';
 import { config } from './config.js';
 import { semTravessao } from './textos.js';
+import { esquemaTraducoes, regrasDeTraducao, comTraducoes } from './traducoes.js';
 
 const NULO_TEXTO = { type: ['string', 'null'] };
 
@@ -15,7 +16,7 @@ function esquemaEvento(categorias) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['titulo', 'categoria', 'data_inicio', 'hora_inicio', 'data_fim', 'hora_fim', 'local', 'resumo', 'descricao', 'gratuito', 'preco', 'organizador', 'contato', 'link', 'link_rotulo', 'imagem_alt', 'situacao', 'observacao'],
+    required: ['titulo', 'categoria', 'data_inicio', 'hora_inicio', 'data_fim', 'hora_fim', 'local', 'resumo', 'descricao', 'gratuito', 'preco', 'organizador', 'contato', 'link', 'link_rotulo', 'imagem_alt', 'situacao', 'observacao', 'traducoes'],
     properties: {
       titulo: NULO_TEXTO,
       categoria: { type: 'string', enum: categorias },
@@ -45,6 +46,7 @@ function esquemaEvento(categorias) {
       imagem_alt: NULO_TEXTO,
       situacao: { type: 'string', enum: ['confirmado', 'adiado', 'cancelado'] },
       observacao: NULO_TEXTO,
+      traducoes: esquemaTraducoes(),
     },
   };
 }
@@ -128,12 +130,21 @@ faltando: liste o que for essencial e não estiver claro: "nome", "data", "local
 resumo_para_operadores: uma ou duas frases para a equipe que vai aprovar, apontando dúvidas (ex.: data ambígua, evento fora de Alegrete, evento privado, cobrança alta, conteúdo político-partidário).
 alertas: liste riscos objetivos (data no passado, evento fora do município, possível golpe ou spam, conteúdo ofensivo, propaganda eleitoral). Lista vazia se não houver.
 
-${regrasDeEscrita()}`;
+${regrasDeEscrita()}
+
+${regrasDeTraducao()}`;
+}
+
+/** Evento sem as traduções, para o contexto do Claude ficar curto. */
+function semTraducoes(ev) {
+  const copia = { ...ev };
+  delete copia.traducoes;
+  return copia;
 }
 
 function blocoEventos(eventos) {
   if (!eventos.length) return 'Eventos já publicados (próximos): nenhum.';
-  const linhas = eventos.map((ev) => JSON.stringify(ev));
+  const linhas = eventos.map((ev) => JSON.stringify(semTraducoes(ev)));
   return `Eventos já publicados (próximos), um JSON por linha:\n${linhas.join('\n')}`;
 }
 
@@ -153,7 +164,7 @@ function blocoMensagens(mensagens, anexos) {
 export function montarAnalise({ mensagens, anexos, categorias, eventosProximos = [], anterior = null, autorNome = null }) {
   const partes = [contextoData(), `Quem enviou: ${autorNome || 'membro do grupo'}.`, blocoEventos(eventosProximos)];
   if (anterior) {
-    partes.push(`Esta pessoa já tinha mandado um pedido incompleto, e o rascunho era:\n${JSON.stringify(anterior)}\nAs mensagens abaixo completam ou corrigem esse rascunho: devolva o evento completo, juntando as duas partes.`);
+    partes.push(`Esta pessoa já tinha mandado um pedido incompleto, e o rascunho era:\n${JSON.stringify(semTraducoes(anterior))}\nAs mensagens abaixo completam ou corrigem esse rascunho: devolva o evento completo, juntando as duas partes.`);
   }
   partes.push(blocoMensagens(mensagens, anexos));
   return { entrada: partes.join('\n\n'), sistema: sistemaAnalise(categorias), esquema: esquemaAnalise(categorias) };
@@ -171,7 +182,7 @@ export async function analisarPedido(opcoes) {
 
 function limparAnalise(dados) {
   const r = { ...dados };
-  if (r.evento) r.evento = semTravessao(r.evento);
+  if (r.evento) r.evento = comTraducoes(semTravessao(r.evento));
   r.resumo_para_operadores = semTravessao(r.resumo_para_operadores || '');
   r.alertas = (r.alertas || []).map(semTravessao);
   return r;
@@ -217,8 +228,11 @@ export async function interpretarOperador(opcoes) {
 
 export async function editarEvento({ evento, instrucao, categorias, pasta }) {
   const sistema = `Você edita um evento da Agenda Alegrete conforme a instrução de um operador. Mude só o que a instrução pede e devolva o evento completo.
+Depois da edição, refaça as traduções (campo traducoes) a partir do evento já editado, para que digam o mesmo que o texto em português.
 ${contextoData()}
-${regrasDeEscrita()}`;
+${regrasDeEscrita()}
+
+${regrasDeTraducao()}`;
   const esquema = {
     type: 'object',
     additionalProperties: false,
@@ -227,7 +241,7 @@ ${regrasDeEscrita()}`;
   };
   const entrada = `Evento atual:\n${JSON.stringify(evento)}\n\nInstrução: ${instrucao}`;
   const { dados } = await perguntarComRepeticao(entrada, { sistema, esquema, ferramentas: [], cwd: pasta });
-  return { evento: semTravessao(dados.evento), explicacao: semTravessao(dados.explicacao) };
+  return { evento: comTraducoes(semTravessao(dados.evento)), explicacao: semTravessao(dados.explicacao) };
 }
 
 // ------------------------------------------------------------------ modificação do site

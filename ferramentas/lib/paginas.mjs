@@ -1,47 +1,136 @@
 // Modelos das páginas. Tudo é HTML completo, gerado no servidor: a agenda
 // funciona sem JavaScript (navegadores antigos, conexões ruins, leitores de
 // tela). O agenda.js só acrescenta filtros, busca e a visão de calendário.
+//
+// O site tem três idiomas (português na raiz, /es/ e /en/). Cada página
+// recebe no contexto:
+//   idioma  'pt', 'es' ou 'en';
+//   raiz    caminho relativo até a raiz do site (assets, imagens);
+//   inicio  caminho relativo até a página inicial do idioma (links internos).
+// Os eventos já chegam traduzidos (localizar(), em eventos.mjs); os que não
+// têm tradução vêm com `traduzido: false` e o texto original marcado em
+// lang="pt-BR", com um aviso na página do evento.
 
 import { esc, urlSegura, paragrafos, jsonEmScript } from './html.mjs';
 import {
-  MESES, MESES_CURTOS, paraDia, rotuloDia, dataPorExtenso, faixaHorario,
+  paraDia, rotuloDia, rotuloRelativo, dataPorExtenso, dataCurta, faixaHorario,
   periodoPorExtenso, isoLocal, diferencaDias,
 } from './datas.mjs';
 import { diaNaLista, ultimoDia } from './eventos.mjs';
 import { icone, marca } from './icones.mjs';
 import { linkGoogle } from './ics.mjs';
+import { IDIOMAS, PREFIXO, CODIGO, LOCALE_OG, t, calendarioDe, textosCliente } from './i18n.mjs';
+
+const COR_TEMA = '#0b2d4f';
 
 function semAcento(texto) {
   return String(texto || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+/** Texto da interface no idioma da página, com cidade e estado já preenchidos. */
+function tx(ctx, chave, valores = {}) {
+  return t(ctx.idioma, chave, { cidade: ctx.site.cidade, estado: ctx.site.estado, site: ctx.site.nome, ...valores });
+}
+
+/** Campo do site.json no idioma da página (slogan, descrição). */
+function textoSite(ctx, campo) {
+  const tr = ctx.site.traducoes && ctx.site.traducoes[ctx.idioma];
+  return (tr && tr[campo]) || ctx.site[campo];
 }
 
 function categoriaDe(ctx, id) {
   return ctx.categorias.get(id) || ctx.categorias.get('outros');
 }
 
+function nomeCategoria(ctx, cat) {
+  return (ctx.idioma !== 'pt' && cat[ctx.idioma]) || cat.nome;
+}
+
+/** Atributo lang para um campo do evento que ficou no original (sem tradução). */
+function langCampo(ctx, ev, campo) {
+  return ctx.idioma !== 'pt' && (ev.originais || []).includes(campo) ? ' lang="pt-BR"' : '';
+}
+
+function anoDe(ctx) {
+  return paraDia(ctx.hoje).getUTCFullYear();
+}
+
+/** Endereço absoluto de uma página neutra ("eventos/x/") num idioma. */
+export function urlPagina(site, idioma, caminho) {
+  return `${site.url}/${PREFIXO[idioma]}${caminho}`;
+}
+
 // ------------------------------------------------------------------ layout
 
+/**
+ * Primeira visita na versão em português: quem já escolheu outro idioma
+ * (ou chegou com ?lang=es, como nos links do alegrete.org) ou usa o
+ * navegador em espanhol ou inglês vai para a mesma página no seu idioma.
+ * Robôs de busca ficam no português, que é a versão principal.
+ */
+function scriptIdioma(ctx, caminho) {
+  return `<script>
+(function () {
+  try {
+    const pedido = /[?&]lang=(pt|es|en)\\b/.exec(window.location.search);
+    let idioma = pedido ? pedido[1] : window.localStorage.getItem('alegrete-lang');
+    if (pedido) window.localStorage.setItem('alegrete-lang', idioma);
+    if (!idioma && !/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) {
+      const nav = String(navigator.language || '').slice(0, 2).toLowerCase();
+      if (nav === 'es' || nav === 'en') idioma = nav;
+    }
+    if (idioma === 'es' || idioma === 'en') window.location.replace('${ctx.raiz}' + idioma + '/${caminho}' + window.location.hash);
+    // eslint-disable-next-line no-unused-vars -- "catch {" sem variável não existe no ES2015 (celulares antigos).
+  } catch (e) {
+    // Sem localStorage (navegação privada antiga): fica no português.
+  }
+})();
+</script>
+`;
+}
+
+function alternativas(ctx, pagina) {
+  if (pagina.semAlternativas) return '';
+  const links = IDIOMAS.map((i) => `<link rel="alternate" hreflang="${CODIGO[i]}" href="${esc(urlPagina(ctx.site, i, pagina.caminho))}">`);
+  links.push(`<link rel="alternate" hreflang="x-default" href="${esc(urlPagina(ctx.site, 'pt', pagina.caminho))}">`);
+  return `${links.join('\n')}\n`;
+}
+
+function seletorIdioma(ctx, pagina) {
+  const caminho = pagina.semAlternativas ? '' : pagina.caminho;
+  const itens = IDIOMAS.map((i) => {
+    const atual = i === ctx.idioma ? ' aria-current="true"' : '';
+    const href = `${ctx.raiz}${PREFIXO[i]}${caminho}` || './';
+    return `<a class="idiomas__item" href="${esc(href)}" hreflang="${CODIGO[i]}" lang="${CODIGO[i]}" title="${esc(t(i, 'nome_idioma'))}" data-idioma="${i}"${atual}>${i.toUpperCase()}</a>`;
+  });
+  return `<nav class="idiomas" aria-label="${esc(tx(ctx, 'menu_idioma'))}">${itens.join('')}</nav>`;
+}
+
 export function layout(ctx, pagina) {
-  const { site, raiz, versao } = ctx;
-  const titulo = pagina.titulo ? `${pagina.titulo} | ${site.nome}` : `${site.nome}: eventos em ${site.cidade} (${site.estado})`;
-  const canonica = `${site.url}/${pagina.caminho || ''}`;
+  const { site, raiz, inicio, versao, idioma } = ctx;
+  const titulo = pagina.titulo ? `${pagina.titulo} | ${site.nome}` : tx(ctx, 'titulo_padrao');
+  const descricao = pagina.descricao || textoSite(ctx, 'descricao');
+  const canonica = pagina.semAlternativas ? `${site.url}/${pagina.caminho}` : urlPagina(site, idioma, pagina.caminho);
   const imagemOg = pagina.imagem ? `${site.url}/${pagina.imagem}` : `${site.url}/assets/img/compartilhar.png`;
   const atual = (nome) => (pagina.menu === nome ? ' aria-current="page"' : '');
+  const outrosLocales = IDIOMAS.filter((i) => i !== idioma).map((i) => `<meta property="og:locale:alternate" content="${LOCALE_OG[i]}">`).join('\n');
+  const home = inicio || './';
   return `<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="${CODIGO[idioma]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
-<meta name="description" content="${esc(pagina.descricao || site.descricao)}">
+${idioma === 'pt' && !pagina.semAlternativas ? scriptIdioma(ctx, pagina.caminho) : ''}<meta name="description" content="${esc(descricao)}">
 <link rel="canonical" href="${esc(canonica)}">
-<meta name="theme-color" content="#0f3d2e">
+${alternativas(ctx, pagina)}<meta name="theme-color" content="${COR_TEMA}">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="${pagina.ogTipo || 'website'}">
 <meta property="og:site_name" content="${esc(site.nome)}">
-<meta property="og:locale" content="pt_BR">
+<meta property="og:locale" content="${LOCALE_OG[idioma]}">
+${outrosLocales}
 <meta property="og:title" content="${esc(pagina.titulo || site.nome)}">
-<meta property="og:description" content="${esc(pagina.descricao || site.descricao)}">
+<meta property="og:description" content="${esc(descricao)}">
 <meta property="og:url" content="${esc(canonica)}">
 <meta property="og:image" content="${esc(imagemOg)}">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,24 +138,27 @@ export function layout(ctx, pagina) {
 <link rel="icon" href="${raiz}assets/img/icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${raiz}assets/img/icone-180.png">
 <link rel="manifest" href="${raiz}manifest.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="${esc(site.nome)}" href="${raiz}feed.xml">
-<link rel="alternate" type="text/calendar" title="${esc(site.nome)}" href="${raiz}agenda.ics">
-<link rel="preload" href="${raiz}assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="${esc(site.nome)}" href="${inicio}feed.xml">
+<link rel="alternate" type="text/calendar" title="${esc(site.nome)}" href="${inicio}agenda.ics">
+<link rel="preload" href="${raiz}assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${raiz}assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${raiz}assets/css/site.css?v=${versao.css}">
 <script defer src="${raiz}assets/js/agenda.js?v=${versao.js}"></script>
+<script type="application/json" id="textos-agenda">${jsonEmScript(textosCliente(idioma))}</script>
 ${pagina.cabecaExtra || ''}</head>
 <body class="pagina-${pagina.tipo}">
-<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<a class="pular" href="#conteudo">${esc(tx(ctx, 'pular'))}</a>
 <header class="topo">
   <div class="faixa topo__barra">
-    <a class="marca" href="${raiz || './'}">${marca()}<span class="marca__nome">Agenda <strong>${esc(site.cidade)}</strong></span></a>
-    <nav class="menu" aria-label="Principal">
+    <a class="marca" href="${home}">${marca()}<span class="marca__nome">Agenda <strong>${esc(site.cidade)}</strong></span></a>
+    <nav class="menu" aria-label="${esc(tx(ctx, 'menu_principal'))}">
       <ul>
-        <li><a href="${raiz || './'}"${atual('inicio')}>Próximos</a></li>
-        <li><a href="${raiz}anteriores/"${atual('anteriores')}>Anteriores</a></li>
-        <li><a class="menu__destaque" href="${raiz}divulgue/"${atual('divulgue')}>Divulgue seu evento</a></li>
+        <li><a href="${home}"${atual('inicio')}>${esc(tx(ctx, 'menu_proximos'))}</a></li>
+        <li><a href="${inicio}anteriores/"${atual('anteriores')}>${esc(tx(ctx, 'menu_anteriores'))}</a></li>
+        <li><a class="menu__destaque" href="${inicio}divulgue/"${atual('divulgue')}>${esc(tx(ctx, 'menu_divulgue'))}</a></li>
       </ul>
     </nav>
+    ${seletorIdioma(ctx, pagina)}
   </div>
 </header>
 <main id="conteudo">
@@ -79,33 +171,37 @@ ${rodape(ctx)}
 }
 
 function rodape(ctx) {
-  const { site, raiz, hoje } = ctx;
+  const { site, inicio, hoje, idioma } = ctx;
+  const turismo = site.portal_turismo
+    ? `<li><a href="${esc(urlSegura(site.portal_turismo))}${idioma === 'pt' ? '' : `?lang=${idioma}`}" rel="noopener" target="_blank">${esc(tx(ctx, 'rodape_turismo'))}</a></li>`
+    : '';
   return `<footer class="rodape">
   <div class="faixa rodape__grade">
     <div class="rodape__marca">
       <p class="rodape__nome">${marca('rodape__simbolo')}<span>Agenda <strong>${esc(site.cidade)}</strong></span></p>
-      <p>Calendário de eventos de ${esc(site.cidade)} (${esc(site.estado)}): cultura, tradição, esporte, educação e tudo o que movimenta a cidade.</p>
+      <p>${esc(tx(ctx, 'rodape_texto'))}</p>
     </div>
-    <nav aria-label="Rodapé">
-      <h2 class="rodape__titulo">Navegue</h2>
+    <nav aria-label="${esc(tx(ctx, 'rodape_navegue'))}">
+      <h2 class="rodape__titulo">${esc(tx(ctx, 'rodape_navegue'))}</h2>
       <ul>
-        <li><a href="${raiz || './'}">Próximos eventos</a></li>
-        <li><a href="${raiz}anteriores/">Eventos anteriores</a></li>
-        <li><a href="${raiz}divulgue/">Divulgue seu evento</a></li>
-        <li><a href="${esc(site.portal_municipio)}" rel="noopener" target="_blank">Portal do município</a></li>
+        <li><a href="${inicio || './'}">${esc(tx(ctx, 'rodape_proximos'))}</a></li>
+        <li><a href="${inicio}anteriores/">${esc(tx(ctx, 'rodape_anteriores'))}</a></li>
+        <li><a href="${inicio}divulgue/">${esc(tx(ctx, 'menu_divulgue'))}</a></li>
+        ${turismo}
+        <li><a href="${esc(site.portal_municipio)}" rel="noopener" target="_blank">${esc(tx(ctx, 'rodape_portal'))}</a></li>
       </ul>
     </nav>
     <div>
-      <h2 class="rodape__titulo">Leve a agenda com você</h2>
+      <h2 class="rodape__titulo">${esc(tx(ctx, 'rodape_leve'))}</h2>
       <ul>
-        <li><a href="${raiz}divulgue/#assinar">${icone('calendario')} Assinar no celular</a></li>
-        <li><a href="${raiz}feed.xml">${icone('rss')} Novidades (RSS)</a></li>
-        <li><a href="${raiz}api/eventos.json">${icone('dados')} Dados abertos (JSON)</a></li>
+        <li><a href="${inicio}divulgue/#assinar">${icone('calendario')} ${esc(tx(ctx, 'rodape_assinar'))}</a></li>
+        <li><a href="${inicio}feed.xml">${icone('rss')} ${esc(tx(ctx, 'rodape_rss'))}</a></li>
+        <li><a href="${ctx.raiz}api/eventos.json">${icone('dados')} ${esc(tx(ctx, 'rodape_dados'))}</a></li>
       </ul>
     </div>
   </div>
   <div class="faixa rodape__base">
-    <p>Atualizado em ${esc(dataPorExtenso(hoje, { semana: false }))}. As informações de cada evento são de responsabilidade de quem o organiza.</p>
+    <p>${esc(tx(ctx, 'rodape_atualizado', { data: dataPorExtenso(hoje, { semana: false, idioma }) }))}</p>
   </div>
 </footer>`;
 }
@@ -115,7 +211,7 @@ function rodape(ctx) {
 function imagemEvento(ctx, ev, { classe, carregar = 'lazy', tamanhos = '(min-width: 48em) 22rem, 6rem' }) {
   const cat = categoriaDe(ctx, ev.categoria);
   if (!ev.imagem) {
-    return `<div class="${classe} ${classe}--vazia" aria-hidden="true"><span>${esc(cat.nome)}</span></div>`;
+    return `<div class="${classe} ${classe}--vazia" aria-hidden="true"><span>${esc(nomeCategoria(ctx, cat))}</span></div>`;
   }
   const largura = ev.imagem_largura || 1200;
   const altura = ev.imagem_altura || 1200;
@@ -125,25 +221,32 @@ function imagemEvento(ctx, ev, { classe, carregar = 'lazy', tamanhos = '(min-wid
 </picture>`;
 }
 
-function selos(ev, hoje) {
+function selos(ctx, ev) {
   const s = [];
-  if (ev.situacao === 'cancelado') s.push('<span class="selo selo--cancelado">Cancelado</span>');
-  if (ev.situacao === 'adiado') s.push('<span class="selo selo--adiado">Adiado</span>');
-  if (ev.gratuito === true) s.push('<span class="selo selo--gratis">Gratuito</span>');
-  if (ev.data_fim && diferencaDias(hoje, ev.data_inicio) < 0) s.push('<span class="selo selo--andamento">Em andamento</span>');
+  if (ev.situacao === 'cancelado') s.push(`<span class="selo selo--cancelado">${esc(tx(ctx, 'cancelado'))}</span>`);
+  if (ev.situacao === 'adiado') s.push(`<span class="selo selo--adiado">${esc(tx(ctx, 'adiado'))}</span>`);
+  if (ev.gratuito === true) s.push(`<span class="selo selo--gratis">${esc(tx(ctx, 'gratuito'))}</span>`);
+  if (ev.data_fim && diferencaDias(ctx.hoje, ev.data_inicio) < 0) s.push(`<span class="selo selo--andamento">${esc(tx(ctx, 'andamento'))}</span>`);
   return s.length ? `<p class="cartao__selos">${s.join(' ')}</p>` : '';
 }
 
 function textoBusca(ctx, ev) {
   const cat = categoriaDe(ctx, ev.categoria);
-  return semAcento([ev.titulo, ev.resumo, ev.local.nome, ev.local.bairro, ev.local.endereco, ev.organizador, cat.nome].filter(Boolean).join(' '));
+  const partes = [ev.titulo, ev.titulo_pt, ev.resumo, ev.local.nome, ev.local.bairro, ev.local.endereco, ev.organizador, nomeCategoria(ctx, cat), cat.nome];
+  return semAcento([...new Set(partes.filter(Boolean))].join(' '));
+}
+
+function linkEvento(ctx, ev) {
+  return `${ctx.inicio}eventos/${esc(ev.id)}/`;
 }
 
 /** Cartão de evento da lista. `nivel` é o nível de título dentro da seção. */
 export function cartao(ctx, ev, { nivel = 4, compacto = false } = {}) {
   const cat = categoriaDe(ctx, ev.categoria);
   const d = paraDia(ev.data_inicio);
-  const fim = ev.data_fim ? ` <span class="cartao__ate">até ${paraDia(ev.data_fim).getUTCDate()} de ${MESES_CURTOS[paraDia(ev.data_fim).getUTCMonth()]}</span>` : '';
+  const cal = calendarioDe(ctx.idioma);
+  const fim = ev.data_fim ? ` <span class="cartao__ate">${esc(tx(ctx, 'ate', { data: dataCurta(ev.data_fim, ctx.idioma) }))}</span>` : '';
+  const quando = compacto ? `${dataPorExtenso(ev.data_inicio, { semana: false, anoReferencia: anoDe(ctx), idioma: ctx.idioma })}, ` : '';
   const atributos = [
     'data-evento',
     `data-inicio="${ev.data_inicio}"`,
@@ -154,15 +257,15 @@ export function cartao(ctx, ev, { nivel = 4, compacto = false } = {}) {
     `data-titulo="${esc(ev.titulo)}"`,
   ].join(' ');
   return `<li class="cartao${compacto ? ' cartao--compacto' : ''}${ev.situacao === 'cancelado' ? ' cartao--cancelado' : ''}" ${atributos} style="--cor-cat:${esc(cat.cor)}">
-  <a class="cartao__link" href="${ctx.raiz}eventos/${esc(ev.id)}/">
+  <a class="cartao__link" href="${linkEvento(ctx, ev)}">
     ${imagemEvento(ctx, ev, { classe: 'cartao__img' })}
-    <span class="cartao__data" aria-hidden="true"><span class="cartao__dia">${d.getUTCDate()}</span><span class="cartao__mes">${MESES_CURTOS[d.getUTCMonth()]}</span></span>
+    <span class="cartao__data" aria-hidden="true"><span class="cartao__dia">${d.getUTCDate()}</span><span class="cartao__mes">${esc(cal.mesesCurtos[d.getUTCMonth()])}</span></span>
     <div class="cartao__corpo">
-      <span class="cartao__cat">${esc(cat.nome)}</span>
-      <h${nivel} class="cartao__titulo">${esc(ev.titulo)}</h${nivel}>
-      <span class="cartao__info">${icone('relogio')}<span>${compacto ? esc(dataPorExtenso(ev.data_inicio, { semana: false, anoReferencia: paraDia(ctx.hoje).getUTCFullYear() })) + ', ' : ''}${esc(faixaHorario(ev))}${fim}</span></span>
+      <span class="cartao__cat">${esc(nomeCategoria(ctx, cat))}</span>
+      <h${nivel} class="cartao__titulo"${langCampo(ctx, ev, 'titulo')}>${esc(ev.titulo)}</h${nivel}>
+      <span class="cartao__info">${icone('relogio')}<span>${esc(quando)}${esc(faixaHorario(ev, ctx.idioma))}${fim}</span></span>
       <span class="cartao__info">${icone('pino')}<span>${esc(ev.local.nome)}${ev.local.bairro ? `, ${esc(ev.local.bairro)}` : ''}</span></span>
-      ${selos(ev, ctx.hoje)}
+      ${selos(ctx, ev)}
     </div>
   </a>
 </li>`;
@@ -177,41 +280,42 @@ function horizonte() {
 function blocoFiltros(ctx) {
   const opcoes = [...ctx.categorias.values()]
     .filter((c) => ctx.categoriasUsadas.has(c.id))
-    .map((c) => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`)
+    .map((c) => `<option value="${esc(c.id)}">${esc(nomeCategoria(ctx, c))}</option>`)
     .join('');
+  const chip = (periodo, chave, ligado = false) => `<button type="button" class="chip" data-periodo="${periodo}" aria-pressed="${ligado}">${esc(tx(ctx, chave))}</button>`;
   return `<div class="filtros" data-filtros hidden>
-    <div class="filtros__periodos" role="group" aria-label="Período">
-      <button type="button" class="chip" data-periodo="todos" aria-pressed="true">Todos</button>
-      <button type="button" class="chip" data-periodo="hoje" aria-pressed="false">Hoje</button>
-      <button type="button" class="chip" data-periodo="fds" aria-pressed="false">Fim de semana</button>
-      <button type="button" class="chip" data-periodo="7" aria-pressed="false">Próximos 7 dias</button>
-      <button type="button" class="chip" data-periodo="mes" aria-pressed="false">Este mês</button>
+    <div class="filtros__periodos" role="group" aria-label="${esc(tx(ctx, 'periodo'))}">
+      ${chip('todos', 'todos', true)}
+      ${chip('hoje', 'hoje')}
+      ${chip('fds', 'fds')}
+      ${chip('7', 'sete_dias')}
+      ${chip('mes', 'este_mes')}
     </div>
     <div class="filtros__linha">
       <label class="campo">
-        <span class="campo__rotulo">Categoria</span>
-        <select data-filtro-categoria><option value="">Todas as categorias</option>${opcoes}</select>
+        <span class="campo__rotulo">${esc(tx(ctx, 'categoria'))}</span>
+        <select data-filtro-categoria><option value="">${esc(tx(ctx, 'todas_categorias'))}</option>${opcoes}</select>
       </label>
-      <label class="alternar"><input type="checkbox" data-filtro-gratuito> <span>Só gratuitos</span></label>
-      <button type="button" class="botao-texto" data-limpar hidden>Limpar filtros</button>
+      <label class="alternar"><input type="checkbox" data-filtro-gratuito> <span>${esc(tx(ctx, 'so_gratuitos'))}</span></label>
+      <button type="button" class="botao-texto" data-limpar hidden>${esc(tx(ctx, 'limpar'))}</button>
     </div>
   </div>`;
 }
 
-export function paginaInicio(ctx, futuros) {
-  const { site, hoje } = ctx;
+function listaPorDia(ctx, futuros) {
+  const { hoje, idioma } = ctx;
   const porDia = new Map();
   for (const ev of futuros) {
     const dia = diaNaLista(ev, hoje);
     if (!porDia.has(dia)) porDia.set(dia, []);
     porDia.get(dia).push(ev);
   }
-  const dias = [...porDia.keys()].sort();
-  const lista = dias
+  return [...porDia.keys()]
+    .sort()
     .map((dia) => {
-      const extenso = dataPorExtenso(dia, { anoReferencia: paraDia(hoje).getUTCFullYear() });
-      const rotulo = rotuloDia(dia, hoje);
-      const sub = rotulo === 'Hoje' || rotulo === 'Amanhã' ? `<span class="dia__sub">${esc(extenso)}</span>` : '';
+      const extenso = dataPorExtenso(dia, { anoReferencia: anoDe(ctx), idioma });
+      const rotulo = rotuloDia(dia, hoje, idioma);
+      const sub = rotuloRelativo(rotulo) ? `<span class="dia__sub">${esc(extenso)}</span>` : '';
       return `<section class="dia" data-dia="${dia}" aria-labelledby="dia-${dia}">
   <h3 class="dia__titulo" id="dia-${dia}"><time datetime="${dia}">${esc(rotulo)}</time>${sub}</h3>
   <ul class="cartoes">
@@ -220,57 +324,63 @@ ${porDia.get(dia).map((ev) => cartao(ctx, ev)).join('\n')}
 </section>`;
     })
     .join('\n');
+}
 
+function blocoDestaques(ctx, futuros) {
   const destaques = futuros.filter((ev) => ev.destaque && ev.situacao !== 'cancelado').slice(0, 8);
-  const blocoDestaques = destaques.length
-    ? `<section class="destaques" aria-labelledby="t-destaques">
+  if (!destaques.length) return '';
+  return `<section class="destaques" aria-labelledby="t-destaques">
   <div class="faixa">
-    <h2 id="t-destaques" class="secao__titulo">Em destaque</h2>
+    <h2 id="t-destaques" class="secao__titulo">${esc(tx(ctx, 'destaques'))}</h2>
     <ul class="destaques__trilho">
 ${destaques.map((ev) => cartao(ctx, ev, { nivel: 3, compacto: true })).join('\n')}
     </ul>
   </div>
-</section>`
-    : '';
+</section>`;
+}
 
-  const total = futuros.length;
-  const resumo = total === 0 ? 'Nenhum evento agendado no momento.' : total === 1 ? '1 evento agendado.' : `${total} eventos agendados.`;
-  const vazio = `<div class="vazio" data-vazio${total ? ' hidden' : ''}>
-    <p class="vazio__titulo">${total ? 'Nenhum evento encontrado com esses filtros.' : 'Ainda não há eventos agendados.'}</p>
-    <p>${total ? 'Tente outro período ou outra categoria.' : 'Vai realizar um evento em Alegrete? Divulgue aqui, é gratuito.'}</p>
-    <p><a class="botao" href="${ctx.raiz}divulgue/">Divulgue seu evento</a></p>
+function blocoVazio(ctx, total) {
+  return `<div class="vazio" data-vazio${total ? ' hidden' : ''}>
+    <p class="vazio__titulo">${esc(tx(ctx, total ? 'vazio_filtro' : 'vazio'))}</p>
+    <p>${esc(tx(ctx, total ? 'vazio_filtro_dica' : 'vazio_dica'))}</p>
+    <p><a class="botao" href="${ctx.inicio}divulgue/">${esc(tx(ctx, 'menu_divulgue'))}</a></p>
   </div>`;
+}
 
+export function paginaInicio(ctx, futuros) {
+  const { site } = ctx;
+  const total = futuros.length;
+  const resumo = total === 0 ? tx(ctx, 'resumo_zero') : total === 1 ? tx(ctx, 'resumo_um') : tx(ctx, 'resumo_n', { n: total });
   const corpo = `<section class="capa" aria-labelledby="titulo-capa">
   <div class="faixa capa__interno">
-    <p class="capa__sobretitulo">${esc(site.cidade)} · Rio Grande do Sul</p>
-    <h1 id="titulo-capa" class="capa__titulo">O que fazer em <span>${esc(site.cidade)}</span></h1>
-    <p class="capa__texto">${esc(site.slogan)}. Shows, feiras, rodeios, cultura, esporte e educação, com data, horário e local.</p>
+    <p class="capa__sobretitulo">${esc(tx(ctx, 'sobretitulo'))}</p>
+    <h1 id="titulo-capa" class="capa__titulo">${esc(tx(ctx, 'capa_titulo', { cidade: '\u0000' })).replace('\u0000', `<span>${esc(site.cidade)}</span>`)}</h1>
+    <p class="capa__texto">${esc(tx(ctx, 'capa_texto', { slogan: textoSite(ctx, 'slogan') }))}</p>
     <form class="busca" role="search" action="./" method="get" data-busca-form>
-      <label class="sr" for="q">Buscar evento</label>
-      <span class="busca__campo">${icone('busca')}<input id="q" name="q" type="search" placeholder="Evento, local ou atração" autocomplete="off" data-filtro-busca></span>
-      <button type="submit" class="botao botao--sol">Buscar</button>
+      <label class="sr" for="q">${esc(tx(ctx, 'buscar_rotulo'))}</label>
+      <span class="busca__campo">${icone('busca')}<input id="q" name="q" type="search" placeholder="${esc(tx(ctx, 'buscar_dica'))}" autocomplete="off" data-filtro-busca></span>
+      <button type="submit" class="botao botao--sol">${esc(tx(ctx, 'buscar'))}</button>
     </form>
   </div>
   ${horizonte()}
 </section>
-${blocoDestaques}
+${blocoDestaques(ctx, futuros)}
 <section class="agenda" aria-labelledby="t-agenda">
   <div class="faixa">
     <div class="agenda__cabeca">
-      <h2 id="t-agenda" class="secao__titulo">Próximos eventos</h2>
-      <div class="visoes" role="group" aria-label="Forma de exibir" data-visoes hidden>
-        <button type="button" class="visoes__botao" data-visao="lista" aria-pressed="true">${icone('lista')}<span>Lista</span></button>
-        <button type="button" class="visoes__botao" data-visao="calendario" aria-pressed="false">${icone('calendario')}<span>Calendário</span></button>
+      <h2 id="t-agenda" class="secao__titulo">${esc(tx(ctx, 'proximos'))}</h2>
+      <div class="visoes" role="group" aria-label="${esc(tx(ctx, 'visoes'))}" data-visoes hidden>
+        <button type="button" class="visoes__botao" data-visao="lista" aria-pressed="true">${icone('lista')}<span>${esc(tx(ctx, 'lista'))}</span></button>
+        <button type="button" class="visoes__botao" data-visao="calendario" aria-pressed="false">${icone('calendario')}<span>${esc(tx(ctx, 'calendario'))}</span></button>
       </div>
     </div>
     ${blocoFiltros(ctx)}
     <p class="agenda__resumo" data-resumo aria-live="polite">${esc(resumo)}</p>
     <div class="calendario" data-calendario hidden></div>
     <div class="lista lista--dias" data-lista>
-${lista}
+${listaPorDia(ctx, futuros)}
     </div>
-    ${vazio}
+    ${blocoVazio(ctx, total)}
   </div>
 </section>
 ${chamada(ctx)}`;
@@ -278,7 +388,7 @@ ${chamada(ctx)}`;
   const listaLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: futuros.slice(0, 30).map((ev, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/eventos/${ev.id}/` })),
+    itemListElement: futuros.slice(0, 30).map((ev, i) => ({ '@type': 'ListItem', position: i + 1, url: urlPagina(site, ctx.idioma, `eventos/${ev.id}/`) })),
   };
   return layout(ctx, {
     tipo: 'inicio',
@@ -293,10 +403,10 @@ function chamada(ctx) {
   return `<section class="chamada" aria-labelledby="t-chamada">
   <div class="faixa chamada__grade">
     <div>
-      <h2 id="t-chamada" class="chamada__titulo">Vai realizar um evento em ${esc(ctx.site.cidade)}?</h2>
-      <p>Mande as informações pelo WhatsApp do jeito que for mais fácil: texto, áudio, vídeo, cartaz, PDF ou link. A equipe confere e publica, sem custo.</p>
+      <h2 id="t-chamada" class="chamada__titulo">${esc(tx(ctx, 'chamada_titulo'))}</h2>
+      <p>${esc(tx(ctx, 'chamada_texto'))}</p>
     </div>
-    <p class="chamada__acoes"><a class="botao botao--sol" href="${ctx.raiz}divulgue/">Como divulgar ${icone('seta')}</a></p>
+    <p class="chamada__acoes"><a class="botao botao--sol" href="${ctx.inicio}divulgue/">${esc(tx(ctx, 'como_divulgar'))} ${icone('seta')}</a></p>
   </div>
 </section>`;
 }
@@ -332,6 +442,7 @@ function eventoLd(ctx, ev) {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: ev.titulo,
+    inLanguage: ev.traduzido === false ? CODIGO.pt : CODIGO[ctx.idioma],
     startDate: isoLocal(ev.data_inicio, ev.hora_inicio, site.fuso),
     eventStatus: `https://schema.org/${situacao}`,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -346,7 +457,7 @@ function eventoLd(ctx, ev) {
         addressCountry: 'BR',
       },
     },
-    url: `${site.url}/eventos/${ev.id}/`,
+    url: urlPagina(site, ctx.idioma, `eventos/${ev.id}/`),
   };
   if (ev.data_fim || ev.hora_fim) ld.endDate = isoLocal(ev.data_fim || ev.data_inicio, ev.hora_fim, site.fuso);
   if (ev.resumo || ev.descricao) ld.description = ev.resumo || ev.descricao.slice(0, 300);
@@ -356,13 +467,15 @@ function eventoLd(ctx, ev) {
   return ld;
 }
 
-function avisosEvento(ev, passado) {
+function avisosEvento(ctx, ev, passado) {
   const avisos = [];
-  const obs = ev.observacao ? ` ${esc(ev.observacao)}` : '';
-  if (ev.situacao === 'cancelado') avisos.push(`<p class="aviso aviso--cancelado" role="note"><strong>Evento cancelado.</strong>${obs}</p>`);
-  else if (ev.situacao === 'adiado') avisos.push(`<p class="aviso aviso--adiado" role="note"><strong>Evento adiado.</strong>${obs || ' Aguarde a nova data.'}</p>`);
-  else if (ev.observacao) avisos.push(`<p class="aviso" role="note">${esc(ev.observacao)}</p>`);
-  if (passado) avisos.push('<p class="aviso aviso--passado" role="note">Este evento já aconteceu.</p>');
+  const lang = langCampo(ctx, ev, 'observacao');
+  const obs = ev.observacao ? ` <span${lang}>${esc(ev.observacao)}</span>` : '';
+  if (ctx.idioma !== 'pt' && ev.traduzido === false) avisos.push(`<p class="aviso aviso--idioma" role="note">${esc(tx(ctx, 'so_portugues'))}</p>`);
+  if (ev.situacao === 'cancelado') avisos.push(`<p class="aviso aviso--cancelado" role="note"><strong>${esc(tx(ctx, 'ev_cancelado'))}</strong>${obs}</p>`);
+  else if (ev.situacao === 'adiado') avisos.push(`<p class="aviso aviso--adiado" role="note"><strong>${esc(tx(ctx, 'ev_adiado'))}</strong>${obs || ` ${esc(tx(ctx, 'aguarde_data'))}`}</p>`);
+  else if (ev.observacao) avisos.push(`<p class="aviso" role="note"${lang}>${esc(ev.observacao)}</p>`);
+  if (passado) avisos.push(`<p class="aviso aviso--passado" role="note">${esc(tx(ctx, 'ja_aconteceu'))}</p>`);
   return avisos;
 }
 
@@ -371,40 +484,43 @@ function linkMapa(site, ev, lugar) {
   return urlSegura(ev.local.mapa) || `https://www.google.com/maps/search/?api=1&query=${busca}`;
 }
 
-function fichaDoEvento(ctx, ev, anoHoje) {
-  const { site } = ctx;
-  const lugar = [ev.local.nome, ev.local.endereco, ev.local.bairro].filter(Boolean);
+function fichaDoEvento(ctx, ev) {
+  const { site, idioma } = ctx;
+  // Sem repetir: "Centro" no endereço e no bairro aparece uma vez só.
+  const lugar = [...new Set([ev.local.nome, ev.local.endereco, ev.local.bairro].filter(Boolean))];
   const ficha = [
-    linhaFicha('Quando', 'calendario', `<time datetime="${isoLocal(ev.data_inicio, ev.hora_inicio, site.fuso)}">${esc(periodoPorExtenso(ev, anoHoje))}</time><br>${esc(faixaHorario(ev))}`),
-    linhaFicha('Onde', 'pino', `${lugar.map(esc).join('<br>')}<br><a href="${esc(linkMapa(site, ev, lugar))}" rel="noopener" target="_blank">Como chegar</a>`),
+    linhaFicha(tx(ctx, 'quando'), 'calendario', `<time datetime="${isoLocal(ev.data_inicio, ev.hora_inicio, site.fuso)}">${esc(periodoPorExtenso(ev, anoDe(ctx), idioma))}</time><br>${esc(faixaHorario(ev, idioma))}`),
+    linhaFicha(tx(ctx, 'onde'), 'pino', `${lugar.map(esc).join('<br>')}<br><a href="${esc(linkMapa(site, ev, lugar))}" rel="noopener" target="_blank">${esc(tx(ctx, 'como_chegar'))}</a>`),
   ];
   if (ev.preco || ev.gratuito !== null) {
-    ficha.push(linhaFicha('Valor', 'moeda', esc(ev.preco || (ev.gratuito ? 'Gratuito' : 'Pago (consulte a organização)'))));
+    const valor = ev.preco ? `<span${langCampo(ctx, ev, 'preco')}>${esc(ev.preco)}</span>` : esc(tx(ctx, ev.gratuito ? 'gratuito' : 'pago'));
+    ficha.push(linhaFicha(tx(ctx, 'valor'), 'moeda', valor));
   }
-  if (ev.organizador) ficha.push(linhaFicha('Organização', 'pessoas', esc(ev.organizador)));
+  if (ev.organizador) ficha.push(linhaFicha(tx(ctx, 'organizacao'), 'pessoas', esc(ev.organizador)));
   const ctt = contatos(ev);
-  if (ctt) ficha.push(linhaFicha('Contato', 'telefone', ctt));
+  if (ctt) ficha.push(linhaFicha(tx(ctx, 'contato'), 'telefone', ctt));
   return ficha;
 }
 
-function acoesEvento(ctx, ev, anoHoje) {
-  const { site } = ctx;
-  const url = `${site.url}/eventos/${ev.id}/`;
-  const textoCompartilhar = `${ev.titulo}, ${periodoPorExtenso(ev, anoHoje)} em ${site.cidade}: ${url}`;
+function acoesEvento(ctx, ev) {
+  const { site, idioma } = ctx;
+  const url = urlPagina(site, idioma, `eventos/${ev.id}/`);
+  const textoCompartilhar = tx(ctx, 'compartilhar_texto', { titulo: ev.titulo, quando: periodoPorExtenso(ev, anoDe(ctx), idioma), url });
+  const rotuloLink = ev.link_rotulo || tx(ctx, 'link_padrao');
   const acaoPrincipal = ev.link && urlSegura(ev.link)
-    ? `<a class="botao botao--sol botao--largo" href="${esc(urlSegura(ev.link))}" rel="noopener" target="_blank">${icone('ingresso')} ${esc(ev.link_rotulo || 'Inscrições e mais informações')}</a>`
+    ? `<a class="botao botao--sol botao--largo" href="${esc(urlSegura(ev.link))}" rel="noopener" target="_blank">${icone('ingresso')} ${esc(rotuloLink)}</a>`
     : '';
   return `<div class="acoes">
       ${acaoPrincipal}
-      <p class="acoes__titulo">Adicionar à agenda</p>
+      <p class="acoes__titulo">${esc(tx(ctx, 'adicionar'))}</p>
       <div class="acoes__grupo">
-        <a class="botao botao--contorno" href="${esc(linkGoogle(ev, site))}" rel="noopener" target="_blank">${icone('calendario')} Google Agenda</a>
-        <a class="botao botao--contorno" href="evento.ics" download="${esc(ev.id)}.ics">${icone('baixar')} iPhone e outros</a>
+        <a class="botao botao--contorno" href="${esc(linkGoogle(ev, site))}" rel="noopener" target="_blank">${icone('calendario')} ${esc(tx(ctx, 'google_agenda'))}</a>
+        <a class="botao botao--contorno" href="evento.ics" download="${esc(ev.id)}.ics">${icone('baixar')} ${esc(tx(ctx, 'iphone'))}</a>
       </div>
-      <p class="acoes__titulo">Compartilhar</p>
+      <p class="acoes__titulo">${esc(tx(ctx, 'compartilhar'))}</p>
       <div class="acoes__grupo">
-        <a class="botao botao--whatsapp" href="https://wa.me/?text=${encodeURIComponent(textoCompartilhar)}" rel="noopener" target="_blank" data-compartilhar data-titulo="${esc(ev.titulo)}" data-texto="${esc(textoCompartilhar)}" data-url="${esc(url)}">${icone('compartilhar')} Enviar pelo WhatsApp</a>
-        <button type="button" class="botao botao--contorno" data-copiar="${esc(url)}" hidden>${icone('link')} Copiar link</button>
+        <a class="botao botao--whatsapp" href="https://wa.me/?text=${encodeURIComponent(textoCompartilhar)}" rel="noopener" target="_blank" data-compartilhar data-titulo="${esc(ev.titulo)}" data-texto="${esc(textoCompartilhar)}" data-url="${esc(url)}">${icone('compartilhar')} ${esc(tx(ctx, 'enviar_whatsapp'))}</a>
+        <button type="button" class="botao botao--contorno" data-copiar="${esc(url)}" hidden>${icone('link')} ${esc(tx(ctx, 'copiar_link'))}</button>
       </div>
     </div>`;
 }
@@ -413,7 +529,7 @@ function blocoRelacionados(ctx, relacionados) {
   if (!relacionados.length) return '';
   return `<section class="relacionados" aria-labelledby="t-relacionados">
   <div class="faixa">
-    <h2 id="t-relacionados" class="secao__titulo">Veja também</h2>
+    <h2 id="t-relacionados" class="secao__titulo">${esc(tx(ctx, 'veja_tambem'))}</h2>
     <ul class="cartoes">
 ${relacionados.map((r) => cartao(ctx, r, { nivel: 3, compacto: true })).join('\n')}
     </ul>
@@ -422,49 +538,47 @@ ${relacionados.map((r) => cartao(ctx, r, { nivel: 3, compacto: true })).join('\n
 }
 
 export function paginaEvento(ctx, ev, relacionados) {
-  const { raiz, hoje } = ctx;
+  const { inicio, idioma } = ctx;
   const cat = categoriaDe(ctx, ev.categoria);
-  const anoHoje = paraDia(hoje).getUTCFullYear();
-  const passado = diferencaDias(hoje, ultimoDia(ev)) < 0;
-  const avisos = avisosEvento(ev, passado);
-  const ficha = fichaDoEvento(ctx, ev, anoHoje);
-  const acoes = passado ? '' : acoesEvento(ctx, ev, anoHoje);
-  const outros = blocoRelacionados(ctx, relacionados);
+  const passado = diferencaDias(ctx.hoje, ultimoDia(ev)) < 0;
+  const lang = (campo) => langCampo(ctx, ev, campo);
+  const periodo = periodoPorExtenso(ev, anoDe(ctx), idioma);
+  const horario = faixaHorario(ev, idioma);
 
   const corpo = `<article class="evento" style="--cor-cat:${esc(cat.cor)}">
   <div class="evento__topo">
     <div class="faixa">
-      <nav class="migalhas" aria-label="Você está em">
-        <ol><li><a href="${raiz}">${icone('voltar')} Agenda</a></li><li><span>${esc(cat.nome)}</span></li></ol>
+      <nav class="migalhas" aria-label="${esc(tx(ctx, 'voce_esta'))}">
+        <ol><li><a href="${inicio || './'}">${icone('voltar')} ${esc(tx(ctx, 'agenda'))}</a></li><li><span>${esc(nomeCategoria(ctx, cat))}</span></li></ol>
       </nav>
-      <p class="evento__cat">${esc(cat.nome)}</p>
-      <h1 class="evento__titulo">${esc(ev.titulo)}</h1>
-      ${ev.resumo ? `<p class="evento__resumo">${esc(ev.resumo)}</p>` : ''}
-      <p class="evento__quando">${icone('calendario')}<span>${esc(periodoPorExtenso(ev, anoHoje))} · ${esc(faixaHorario(ev))}</span></p>
+      <p class="evento__cat">${esc(nomeCategoria(ctx, cat))}</p>
+      <h1 class="evento__titulo"${lang('titulo')}>${esc(ev.titulo)}</h1>
+      ${ev.resumo ? `<p class="evento__resumo"${lang('resumo')}>${esc(ev.resumo)}</p>` : ''}
+      <p class="evento__quando">${icone('calendario')}<span>${esc(periodo)} · ${esc(horario)}</span></p>
     </div>
   </div>
   <div class="faixa evento__grade">
     <div class="evento__principal">
-      ${avisos.join('\n      ')}
+      ${avisosEvento(ctx, ev, passado).join('\n      ')}
       <figure class="evento__figura${ev.imagem ? '' : ' evento__figura--vazia'}">${imagemEvento(ctx, ev, { classe: 'evento__img', carregar: 'eager', tamanhos: '(min-width: 64em) 40rem, 100vw' })}</figure>
     </div>
-    <aside class="evento__lado" aria-label="Informações do evento">
+    <aside class="evento__lado" aria-label="${esc(tx(ctx, 'info_evento'))}">
       <dl class="ficha">
-        ${ficha.join('\n        ')}
+        ${fichaDoEvento(ctx, ev).join('\n        ')}
       </dl>
-      ${acoes}
+      ${passado ? '' : acoesEvento(ctx, ev)}
     </aside>
-    ${ev.descricao ? `<div class="evento__texto">${paragrafos(ev.descricao)}</div>` : ''}
+    ${ev.descricao ? `<div class="evento__texto"${lang('descricao')}>${paragrafos(ev.descricao)}</div>` : ''}
   </div>
 </article>
-${outros}`;
+${blocoRelacionados(ctx, relacionados)}`;
 
   return layout(ctx, {
     tipo: 'evento',
     menu: passado ? 'anteriores' : 'inicio',
     caminho: `eventos/${ev.id}/`,
     titulo: ev.titulo,
-    descricao: `${periodoPorExtenso(ev, anoHoje)}, ${faixaHorario(ev)}, ${ev.local.nome}. ${ev.resumo || ''}`.trim().slice(0, 300),
+    descricao: `${periodo}, ${horario}, ${ev.local.nome}. ${ev.resumo || ''}`.trim().slice(0, 300),
     imagem: ev.imagem ? `${ev.imagem}.jpg` : null,
     ogTipo: 'article',
     corpo,
@@ -475,17 +589,21 @@ ${outros}`;
 // ------------------------------------------------------------------ anteriores
 
 export function paginaAnteriores(ctx, passados) {
+  const cal = calendarioDe(ctx.idioma);
   const porMes = new Map();
   for (const ev of passados) {
     const chave = ultimoDia(ev).slice(0, 7);
     if (!porMes.has(chave)) porMes.set(chave, []);
     porMes.get(chave).push(ev);
   }
-  const meses = [...porMes.keys()].sort().reverse();
-  const blocos = meses
+  const blocos = [...porMes.keys()]
+    .sort()
+    .reverse()
     .map((m) => {
       const [a, mm] = m.split('-').map(Number);
-      const nome = `${MESES[mm - 1].charAt(0).toUpperCase()}${MESES[mm - 1].slice(1)} de ${a}`;
+      const mes = cal.meses[mm - 1];
+      const capital = `${mes.charAt(0).toUpperCase()}${mes.slice(1)}`;
+      const nome = ctx.idioma === 'en' ? `${capital} ${a}` : `${capital} de ${a}`;
       const evs = porMes.get(m).slice().reverse();
       return `<section class="dia" aria-labelledby="mes-${m}">
   <h2 class="dia__titulo" id="mes-${m}">${esc(nome)}</h2>
@@ -497,91 +615,98 @@ ${evs.map((ev) => cartao(ctx, ev, { nivel: 3, compacto: true })).join('\n')}
     .join('\n');
   const corpo = `<div class="cabeca-pagina">
   <div class="faixa">
-    <h1 class="cabeca-pagina__titulo">Eventos anteriores</h1>
-    <p>O que já aconteceu em ${esc(ctx.site.cidade)} nos últimos meses.</p>
+    <h1 class="cabeca-pagina__titulo">${esc(tx(ctx, 'anteriores_titulo'))}</h1>
+    <p>${esc(tx(ctx, 'anteriores_texto'))}</p>
   </div>
 </div>
 <div class="faixa lista lista--anteriores">
-${blocos || '<p class="vazio__titulo">Ainda não há eventos anteriores registrados.</p>'}
+${blocos || `<p class="vazio__titulo">${esc(tx(ctx, 'anteriores_vazio'))}</p>`}
 </div>`;
-  return layout(ctx, { tipo: 'anteriores', menu: 'anteriores', caminho: 'anteriores/', titulo: 'Eventos anteriores', corpo });
+  return layout(ctx, { tipo: 'anteriores', menu: 'anteriores', caminho: 'anteriores/', titulo: tx(ctx, 'anteriores_titulo'), corpo });
 }
 
 // ------------------------------------------------------------------ divulgue
 
-export function paginaDivulgue(ctx) {
-  const { site, raiz } = ctx;
-  const d = site.divulgacao || {};
+function canaisDivulgacao(ctx) {
+  const d = ctx.site.divulgacao || {};
   const canais = [];
-  if (d.grupo_convite) canais.push(`<a class="botao botao--whatsapp" href="${esc(urlSegura(d.grupo_convite))}" rel="noopener" target="_blank">${icone('mensagem')} Entrar no grupo de divulgação</a>`);
+  if (d.grupo_convite) canais.push(`<a class="botao botao--whatsapp" href="${esc(urlSegura(d.grupo_convite))}" rel="noopener" target="_blank">${icone('mensagem')} ${esc(tx(ctx, 'entrar_grupo'))}</a>`);
   if (d.whatsapp) {
     const n = d.whatsapp.replace(/\D/g, '');
-    canais.push(`<a class="botao botao--contorno" href="https://wa.me/${n.length <= 11 ? `55${n}` : n}" rel="noopener" target="_blank">${icone('telefone')} Falar com a equipe</a>`);
+    canais.push(`<a class="botao botao--contorno" href="https://wa.me/${n.length <= 11 ? `55${n}` : n}" rel="noopener" target="_blank">${icone('telefone')} ${esc(tx(ctx, 'falar_equipe'))}</a>`);
   }
   if (d.email) canais.push(`<a class="botao botao--contorno" href="mailto:${esc(d.email)}">${icone('mensagem')} ${esc(d.email)}</a>`);
-  const blocoCanais = canais.length
+  return canais.length
     ? `<p class="acoes__grupo">${canais.join('\n')}</p>`
-    : '<p class="aviso" role="note">O link do grupo de divulgação será publicado aqui em breve. Enquanto isso, procure a Secretaria de Cultura e Turismo do município.</p>';
-  const assinatura = site.url.replace(/^https?:/, 'webcal:');
+    : `<p class="aviso" role="note">${esc(tx(ctx, 'grupo_em_breve'))}</p>`;
+}
+
+export function paginaDivulgue(ctx) {
+  const { site, raiz, inicio } = ctx;
+  // Assinatura do calendário no idioma da página (os títulos vêm traduzidos).
+  const assinatura = `${urlPagina(site, ctx.idioma, '').replace(/^https?:/, 'webcal:')}agenda.ics`;
+  const dados = tx(ctx, 'dados_texto', { json: '\u0001', ics: '\u0002', rss: '\u0003' });
+  const dadosHtml = esc(dados)
+    .replace('\u0001', `<a href="${raiz}api/eventos.json">${esc(tx(ctx, 'dados_json'))}</a>`)
+    .replace('\u0002', `<a href="${inicio}agenda.ics">${esc(tx(ctx, 'dados_ics'))}</a>`)
+    .replace('\u0003', `<a href="${inicio}feed.xml">${esc(tx(ctx, 'dados_rss'))}</a>`);
+  // passo1 a passo3 são textos fixos do i18n.mjs com <strong> (nunca dado de terceiros).
   const corpo = `<div class="cabeca-pagina">
   <div class="faixa">
-    <h1 class="cabeca-pagina__titulo">Divulgue seu evento</h1>
-    <p>É gratuito e simples. Qualquer pessoa, escola, entidade, CTG, clube, igreja ou empresa pode divulgar eventos abertos ao público em ${esc(site.cidade)}.</p>
+    <h1 class="cabeca-pagina__titulo">${esc(tx(ctx, 'divulgue_titulo'))}</h1>
+    <p>${esc(tx(ctx, 'divulgue_texto'))}</p>
   </div>
 </div>
 <div class="faixa conteudo">
   <section aria-labelledby="t-como">
-    <h2 id="t-como">Como funciona</h2>
+    <h2 id="t-como">${esc(tx(ctx, 'como_funciona'))}</h2>
     <ol class="passos">
-      <li><strong>Envie pelo WhatsApp.</strong> Mande no grupo de divulgação do jeito que for mais fácil: texto, áudio, vídeo, foto do cartaz, PDF ou o link da página do evento.</li>
-      <li><strong>A equipe confere.</strong> Cada pedido passa pela aprovação da equipe responsável pela agenda. Se faltar alguma informação, você recebe uma pergunta no próprio WhatsApp.</li>
-      <li><strong>Seu evento é publicado.</strong> Depois de aprovado, ele aparece na agenda e você recebe o link para compartilhar.</li>
+      <li>${tx(ctx, 'passo1')}</li>
+      <li>${tx(ctx, 'passo2')}</li>
+      <li>${tx(ctx, 'passo3')}</li>
     </ol>
-    ${blocoCanais}
+    ${canaisDivulgacao(ctx)}
   </section>
   <section aria-labelledby="t-enviar">
-    <h2 id="t-enviar">O que enviar</h2>
+    <h2 id="t-enviar">${esc(tx(ctx, 'o_que_enviar'))}</h2>
     <ul class="checklist">
-      <li>Nome do evento</li>
-      <li>Data e horário (de início e, se houver, de término)</li>
-      <li>Local, com endereço</li>
-      <li>Valor do ingresso ou se é gratuito</li>
-      <li>Quem organiza e um contato para o público</li>
-      <li>Cartaz ou foto, de preferência na vertical ou quadrada</li>
-      <li>Link de inscrição ou de venda de ingressos, se houver</li>
+      ${tx(ctx, 'enviar_itens').map((item) => `<li>${esc(item)}</li>`).join('\n      ')}
     </ul>
-    <p>Alterações, adiamentos e cancelamentos seguem o mesmo caminho: é só avisar no grupo.</p>
+    <p>${esc(tx(ctx, 'alteracoes'))}</p>
   </section>
   <section aria-labelledby="t-assinar" id="assinar">
-    <h2 id="t-assinar">Assine a agenda no seu celular</h2>
-    <p>Receba os eventos de ${esc(site.cidade)} direto no calendário do celular. Os novos eventos aparecem sozinhos.</p>
+    <h2 id="t-assinar">${esc(tx(ctx, 'assine_titulo'))}</h2>
+    <p>${esc(tx(ctx, 'assine_texto'))}</p>
     <p class="acoes__grupo">
-      <a class="botao botao--contorno" href="${esc(assinatura)}/agenda.ics">${icone('calendario')} Assinar no iPhone ou Outlook</a>
-      <a class="botao botao--contorno" href="https://calendar.google.com/calendar/render?cid=${encodeURIComponent(assinatura + '/agenda.ics')}" rel="noopener" target="_blank">${icone('calendario')} Assinar no Google Agenda</a>
+      <a class="botao botao--contorno" href="${esc(assinatura)}">${icone('calendario')} ${esc(tx(ctx, 'assinar_iphone'))}</a>
+      <a class="botao botao--contorno" href="https://calendar.google.com/calendar/render?cid=${encodeURIComponent(assinatura)}" rel="noopener" target="_blank">${icone('calendario')} ${esc(tx(ctx, 'assinar_google'))}</a>
     </p>
   </section>
   <section aria-labelledby="t-dados">
-    <h2 id="t-dados">Dados abertos</h2>
-    <p>A agenda é publicada também em formato aberto, para portais, aplicativos e veículos de imprensa reaproveitarem: <a href="${raiz}api/eventos.json">eventos em JSON</a>, <a href="${raiz}agenda.ics">calendário iCalendar</a> e <a href="${raiz}feed.xml">novidades em RSS</a>.</p>
+    <h2 id="t-dados">${esc(tx(ctx, 'dados_titulo'))}</h2>
+    <p>${dadosHtml}</p>
   </section>
 </div>`;
   return layout(ctx, {
     tipo: 'divulgue',
     menu: 'divulgue',
     caminho: 'divulgue/',
-    titulo: 'Divulgue seu evento',
-    descricao: `Divulgue gratuitamente seu evento na agenda de ${site.cidade} (${site.estado}) pelo WhatsApp: texto, áudio, vídeo, cartaz, PDF ou link.`,
+    titulo: tx(ctx, 'divulgue_titulo'),
+    descricao: tx(ctx, 'divulgue_descricao'),
     corpo,
   });
 }
 
+/** Página de erro única (o GitHub Pages serve /404.html para qualquer idioma). */
 export function pagina404(ctx) {
   const corpo = `<div class="cabeca-pagina">
   <div class="faixa">
-    <h1 class="cabeca-pagina__titulo">Página não encontrada</h1>
-    <p>O endereço pode ter mudado ou o evento pode ter sido removido.</p>
-    <p><a class="botao botao--sol" href="/">Ver os próximos eventos</a></p>
+    <h1 class="cabeca-pagina__titulo">${esc(tx(ctx, 'nao_encontrada'))}</h1>
+    <p>${esc(tx(ctx, 'nao_encontrada_texto'))}</p>
+    <p><a class="botao botao--sol" href="/">${esc(tx(ctx, 'ver_proximos'))}</a></p>
+    <p lang="es">${esc(t('es', 'nao_encontrada'))}: <a href="/es/">${esc(t('es', 'ver_proximos'))}</a></p>
+    <p lang="en">${esc(t('en', 'nao_encontrada'))}: <a href="/en/">${esc(t('en', 'ver_proximos'))}</a></p>
   </div>
 </div>`;
-  return layout({ ...ctx, raiz: '/' }, { tipo: 'erro', caminho: '404.html', titulo: 'Página não encontrada', corpo });
+  return layout({ ...ctx, raiz: '/', inicio: '/' }, { tipo: 'erro', caminho: '404.html', semAlternativas: true, titulo: tx(ctx, 'nao_encontrada'), corpo });
 }

@@ -72,6 +72,15 @@ export function fichaEvento(ev, nomeCategoria) {
   return linhas.join('\n');
 }
 
+/** Linha curta do cartão dos operadores sobre as versões em espanhol e inglês do site. */
+export function linhaTraducoes(evento) {
+  const t = (evento && evento.traducoes) || {};
+  const tem = [['es', 'espanhol'], ['en', 'inglês']].filter(([i]) => t[i] && t[i].titulo).map(([, nome]) => nome);
+  if (tem.length === 2) return '🌐 Traduções em espanhol e inglês preparadas para o site.';
+  if (tem.length) return `🌐 Tradução preparada só em ${tem[0]}; no outro idioma o site mostra o texto em português.`;
+  return '🌐 Sem tradução: nas versões em espanhol e inglês o site mostra o texto em português.';
+}
+
 export function cartaoPedido(pedido, nomeCategoria) {
   const tipo = pedido.tipo === 'alteracao' ? 'ALTERAÇÃO de evento publicado' : 'Novo evento';
   const origem = `${pedido.origem.autorNome || 'membro'} (${formatar(pedido.origem.autor)})${pedido.origem.grupoNome ? `, no grupo ${pedido.origem.grupoNome}` : ', em conversa direta'}`;
@@ -79,6 +88,7 @@ export function cartaoPedido(pedido, nomeCategoria) {
   if (pedido.analise && pedido.analise.resumo_para_operadores) partes.push('', `📝 ${pedido.analise.resumo_para_operadores}`);
   if (pedido.analise && pedido.analise.alertas && pedido.analise.alertas.length) partes.push(`🚩 ${pedido.analise.alertas.join('; ')}`);
   if (pedido.problemas && pedido.problemas.length) partes.push(`❗ Falta resolver: ${pedido.problemas.join('; ')}`);
+  partes.push(linhaTraducoes(pedido.evento));
   partes.push(
     '',
     `Responda: *aprovar ${pedido.numero}*, *rejeitar ${pedido.numero} motivo* ou *editar ${pedido.numero} o que mudar*.`,

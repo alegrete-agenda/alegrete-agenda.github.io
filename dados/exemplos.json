@@ -8,12 +8,27 @@
       "desloc_inicio": 0,
       "hora_inicio": "20:00",
       "hora_fim": "23:30",
-      "local": { "nome": "Praça Getúlio Vargas", "endereco": "Centro", "bairro": "Centro" },
+      "local": {
+        "nome": "Praça Getúlio Vargas",
+        "bairro": "Centro"
+      },
       "resumo": "Grupos locais de chamamé e música missioneira em uma noite ao ar livre (exemplo fictício).",
       "descricao": "Exemplo fictício para a prévia do site.\n\nTraga sua cadeira e o chimarrão.",
       "gratuito": true,
       "organizador": "Exemplo",
-      "destaque": true
+      "destaque": true,
+      "traducoes": {
+        "es": {
+          "titulo": "Noche de Chamamé en la Plaza",
+          "resumo": "Grupos locales de chamamé y música misionera en una noche al aire libre (ejemplo ficticio).",
+          "descricao": "Ejemplo ficticio para la vista previa del sitio.\n\nTraé tu silla y el mate."
+        },
+        "en": {
+          "titulo": "Chamamé Night at the Square",
+          "resumo": "Local chamamé and Missões folk bands on an open-air evening (fictional example).",
+          "descricao": "Fictional example for the site preview.\n\nBring your own chair and chimarrão (mate)."
+        }
+      }
     },
     {
       "id": "exemplo-feira-do-produtor",
@@ -22,10 +37,23 @@
       "desloc_inicio": 1,
       "hora_inicio": "07:00",
       "hora_fim": "12:00",
-      "local": { "nome": "Largo da Estação", "bairro": "Centro" },
+      "local": {
+        "nome": "Largo da Estação",
+        "bairro": "Centro"
+      },
       "resumo": "Hortaliças, queijos, mel e pães da agricultura familiar (exemplo fictício).",
       "gratuito": true,
-      "organizador": "Exemplo"
+      "organizador": "Exemplo",
+      "traducoes": {
+        "es": {
+          "titulo": "Feria del Productor Rural",
+          "resumo": "Verduras, quesos, miel y panes de la agricultura familiar (ejemplo ficticio)."
+        },
+        "en": {
+          "titulo": "Farmers Market",
+          "resumo": "Vegetables, cheese, honey and bread from local family farms (fictional example)."
+        }
+      }
     },
     {
       "id": "exemplo-rodeio-crioulo",
@@ -34,12 +62,27 @@
       "desloc_inicio": 3,
       "desloc_fim": 5,
       "hora_inicio": "08:00",
-      "local": { "nome": "Parque de Exposições", "bairro": "Vila Nova" },
+      "local": {
+        "nome": "Parque de Exposições",
+        "bairro": "Vila Nova"
+      },
       "resumo": "Provas campeiras, gineteada, fandango e gastronomia típica (exemplo fictício).",
       "gratuito": false,
       "preco": "R$ 20,00 por dia; crianças até 12 anos não pagam",
       "organizador": "Exemplo",
-      "destaque": true
+      "destaque": true,
+      "traducoes": {
+        "es": {
+          "titulo": "Rodeo Criollo Interestatal",
+          "resumo": "Pruebas camperas, jineteada, fandango y gastronomía típica (ejemplo ficticio).",
+          "preco": "R$ 20,00 por día; menores de 12 años no pagan"
+        },
+        "en": {
+          "titulo": "Interstate Gaucho Rodeo (Rodeio Crioulo)",
+          "resumo": "Ranch skills contests, bronc riding, fandango dancing and traditional food (fictional example).",
+          "preco": "R$ 20.00 per day; children up to 12 free"
+        }
+      }
     },
     {
       "id": "exemplo-sarau-quintana",
@@ -48,10 +91,23 @@
       "desloc_inicio": 4,
       "hora_inicio": "19:00",
       "hora_fim": "21:00",
-      "local": { "nome": "Biblioteca Pública", "bairro": "Centro" },
+      "local": {
+        "nome": "Biblioteca Pública",
+        "bairro": "Centro"
+      },
       "resumo": "Leitura de poemas do poeta alegretense, com microfone aberto (exemplo fictício).",
       "gratuito": true,
-      "organizador": "Exemplo"
+      "organizador": "Exemplo",
+      "traducoes": {
+        "es": {
+          "titulo": "Velada Mario Quintana",
+          "resumo": "Lectura de poemas del poeta nacido en Alegrete, con micrófono abierto (ejemplo ficticio)."
+        },
+        "en": {
+          "titulo": "Mario Quintana Poetry Evening",
+          "resumo": "Readings from the Alegrete-born poet, with an open mic (fictional example)."
+        }
+      }
     },
     {
       "id": "exemplo-corrida-ibirapuita",
@@ -59,13 +115,30 @@
       "categoria": "esporte",
       "desloc_inicio": 6,
       "hora_inicio": "08:30",
-      "local": { "nome": "Orla do Rio Ibirapuitã", "bairro": "Centro" },
+      "local": {
+        "nome": "Orla do Rio Ibirapuitã",
+        "bairro": "Centro"
+      },
       "resumo": "Percursos de 5 e 10 km às margens do Ibirapuitã (exemplo fictício).",
       "gratuito": false,
       "preco": "R$ 40,00 com camiseta",
       "link": "https://example.com/inscricoes",
       "link_rotulo": "Fazer inscrição",
-      "organizador": "Exemplo"
+      "organizador": "Exemplo",
+      "traducoes": {
+        "es": {
+          "titulo": "Carrera Rústica Costanera",
+          "resumo": "Recorridos de 5 y 10 km a orillas del río Ibirapuitã (ejemplo ficticio).",
+          "preco": "R$ 40,00 con remera",
+          "link_rotulo": "Inscribirme"
+        },
+        "en": {
+          "titulo": "Riverside Trail Run",
+          "resumo": "5 km and 10 km courses along the Ibirapuitã River (fictional example).",
+          "preco": "R$ 40.00 including T-shirt",
+          "link_rotulo": "Register"
+        }
+      }
     },
     {
       "id": "exemplo-mostra-ciencias",
@@ -74,10 +147,23 @@
       "desloc_inicio": 9,
       "hora_inicio": "09:00",
       "hora_fim": "17:00",
-      "local": { "nome": "Ginásio Municipal", "bairro": "Centro" },
+      "local": {
+        "nome": "Ginásio Municipal",
+        "bairro": "Centro"
+      },
       "resumo": "Projetos de estudantes da rede pública abertos à comunidade (exemplo fictício).",
       "gratuito": true,
-      "organizador": "Exemplo"
+      "organizador": "Exemplo",
+      "traducoes": {
+        "es": {
+          "titulo": "Muestra de Ciencias de las Escuelas",
+          "resumo": "Proyectos de estudiantes de escuelas públicas abiertos a la comunidad (ejemplo ficticio)."
+        },
+        "en": {
+          "titulo": "School Science Fair",
+          "resumo": "Public school student projects open to everyone (fictional example)."
+        }
+      }
     },
     {
       "id": "exemplo-cinema-infantil",
@@ -85,12 +171,27 @@
       "categoria": "infantil",
       "desloc_inicio": 10,
       "hora_inicio": "18:30",
-      "local": { "nome": "Praça Nova", "bairro": "Centro" },
+      "local": {
+        "nome": "Praça Nova",
+        "bairro": "Centro"
+      },
       "resumo": "Sessão ao ar livre com pipoca (exemplo fictício).",
       "gratuito": true,
       "situacao": "adiado",
       "observacao": "Adiado por previsão de chuva; nova data a confirmar.",
-      "organizador": "Exemplo"
+      "organizador": "Exemplo",
+      "traducoes": {
+        "es": {
+          "titulo": "Cine en la Plaza para los chicos",
+          "resumo": "Función al aire libre con pochoclo (ejemplo ficticio).",
+          "observacao": "Postergado por pronóstico de lluvia; nueva fecha a confirmar."
+        },
+        "en": {
+          "titulo": "Kids Movie Night at the Square",
+          "resumo": "Open-air screening with popcorn (fictional example).",
+          "observacao": "Postponed due to rain forecast; new date to be confirmed."
+        }
+      }
     },
     {
       "id": "exemplo-vacinacao",
@@ -99,7 +200,10 @@
       "desloc_inicio": 13,
       "hora_inicio": "08:00",
       "hora_fim": "17:00",
-      "local": { "nome": "Unidades de saúde", "bairro": "Todos os bairros" },
+      "local": {
+        "nome": "Unidades de saúde",
+        "bairro": "Todos os bairros"
+      },
       "resumo": "Atualização da caderneta para todas as idades (exemplo fictício).",
       "gratuito": true,
       "organizador": "Exemplo"
@@ -110,10 +214,23 @@
       "categoria": "musica",
       "desloc_inicio": -12,
       "hora_inicio": "19:30",
-      "local": { "nome": "Igreja Matriz", "bairro": "Centro" },
+      "local": {
+        "nome": "Igreja Matriz",
+        "bairro": "Centro"
+      },
       "resumo": "Exemplo fictício de evento que já aconteceu.",
       "gratuito": true,
-      "organizador": "Exemplo"
+      "organizador": "Exemplo",
+      "traducoes": {
+        "es": {
+          "titulo": "Encuentro de Coros",
+          "resumo": "Ejemplo ficticio de evento que ya se realizó."
+        },
+        "en": {
+          "titulo": "Choir Festival",
+          "resumo": "Fictional example of a past event."
+        }
+      }
     }
   ]
 }

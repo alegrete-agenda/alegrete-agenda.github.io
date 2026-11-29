@@ -2,7 +2,7 @@
   "nome": "Agenda Alegrete",
   "slogan": "Tudo o que acontece em Alegrete, num só lugar",
   "descricao": "Calendário oficial de eventos de Alegrete (RS): cultura, música, tradicionalismo, esporte, feiras, educação e muito mais. Veja o que fazer hoje, neste fim de semana e no mês.",
-  "url": "https://alegrete-agenda.github.io",
+  "url": "https://agenda.alegrete.org",
   "cidade": "Alegrete",
   "estado": "RS",
   "fuso": "-03:00",
@@ -14,17 +14,28 @@
     "email": ""
   },
   "categorias": [
-    { "id": "cultura", "nome": "Cultura e arte", "cor": "#7a3e9d" },
-    { "id": "musica", "nome": "Música e shows", "cor": "#c2410c" },
-    { "id": "tradicionalismo", "nome": "Tradicionalismo", "cor": "#8a5a12" },
-    { "id": "esporte", "nome": "Esporte e lazer", "cor": "#0f7a4a" },
-    { "id": "feiras", "nome": "Feiras e gastronomia", "cor": "#b45309" },
-    { "id": "educacao", "nome": "Educação e ciência", "cor": "#1d5fa8" },
-    { "id": "saude", "nome": "Saúde e bem-estar", "cor": "#0e7490" },
-    { "id": "infantil", "nome": "Infantil e família", "cor": "#be185d" },
-    { "id": "turismo", "nome": "Turismo e natureza", "cor": "#3f7d20" },
-    { "id": "religioso", "nome": "Religioso", "cor": "#4b5563" },
-    { "id": "comunidade", "nome": "Comunidade e serviços", "cor": "#0b5d6b" },
-    { "id": "outros", "nome": "Outros", "cor": "#475569" }
-  ]
+    { "id": "cultura", "nome": "Cultura e arte", "cor": "#7a3e9d", "es": "Cultura y arte", "en": "Arts and culture" },
+    { "id": "musica", "nome": "Música e shows", "cor": "#c2410c", "es": "Música y espectáculos", "en": "Music and concerts" },
+    { "id": "tradicionalismo", "nome": "Tradicionalismo", "cor": "#8a5a12", "es": "Tradición gaucha", "en": "Gaucho tradition" },
+    { "id": "esporte", "nome": "Esporte e lazer", "cor": "#0f7a4a", "es": "Deporte y recreación", "en": "Sports and leisure" },
+    { "id": "feiras", "nome": "Feiras e gastronomia", "cor": "#b45309", "es": "Ferias y gastronomía", "en": "Fairs and food" },
+    { "id": "educacao", "nome": "Educação e ciência", "cor": "#1d5fa8", "es": "Educación y ciencia", "en": "Education and science" },
+    { "id": "saude", "nome": "Saúde e bem-estar", "cor": "#0e7490", "es": "Salud y bienestar", "en": "Health and wellness" },
+    { "id": "infantil", "nome": "Infantil e família", "cor": "#be185d", "es": "Infantil y familia", "en": "Kids and family" },
+    { "id": "turismo", "nome": "Turismo e natureza", "cor": "#3f7d20", "es": "Turismo y naturaleza", "en": "Tourism and nature" },
+    { "id": "religioso", "nome": "Religioso", "cor": "#4b5563", "es": "Religioso", "en": "Religious" },
+    { "id": "comunidade", "nome": "Comunidade e serviços", "cor": "#0b5d6b", "es": "Comunidad y servicios", "en": "Community and services" },
+    { "id": "outros", "nome": "Outros", "cor": "#475569", "es": "Otros", "en": "Other" }
+  ],
+  "portal_turismo": "https://alegrete.org",
+  "traducoes": {
+    "es": {
+      "slogan": "Todo lo que pasa en Alegrete, en un solo lugar",
+      "descricao": "Calendario de eventos de Alegrete (Rio Grande do Sul, Brasil): cultura, música, tradición gaucha, deporte, ferias, educación y mucho más. Mirá qué hacer hoy, este fin de semana y en el mes."
+    },
+    "en": {
+      "slogan": "Everything happening in Alegrete, in one place",
+      "descricao": "Events calendar for Alegrete, Rio Grande do Sul, Brazil: culture, music, gaucho tradition, sports, fairs, education and more. See what to do today, this weekend and this month."
+    }
+  }
 }

@@ -6,7 +6,7 @@ import { slug } from './html.mjs';
 
 export const SITUACOES = ['confirmado', 'adiado', 'cancelado'];
 
-const LIMITES = {
+export const LIMITES = {
   titulo: 120,
   resumo: 220,
   descricao: 4000,
@@ -18,6 +18,11 @@ const LIMITES = {
 };
 
 const CAMPOS_TEXTO = Object.keys(LIMITES);
+
+// Idiomas além do português e campos que têm tradução. Nomes de locais,
+// organizadores, contatos, datas e horários não são traduzidos.
+export const IDIOMAS_TRADUCAO = ['es', 'en'];
+export const CAMPOS_TRADUZIVEIS = ['titulo', 'resumo', 'descricao', 'preco', 'observacao', 'imagem_alt', 'link_rotulo'];
 const CAMPOS_CONTATO = ['whatsapp', 'telefone', 'email', 'instagram', 'site'];
 const CAMPOS_LOCAL = ['nome', 'endereco', 'bairro', 'mapa'];
 
@@ -68,7 +73,27 @@ export function normalizar(bruto) {
     const v = textoOuNulo(contato[c]);
     if (v) ev.contato[c] = v;
   }
+  const traducoes = normalizarTraducoes(ev.traducoes);
+  if (traducoes) ev.traducoes = traducoes;
+  else delete ev.traducoes;
   return ev;
+}
+
+/** Só os idiomas e campos conhecidos, aparados; idioma sem nenhum campo some. */
+function normalizarTraducoes(bruto) {
+  if (!bruto || typeof bruto !== 'object') return null;
+  const saida = {};
+  for (const idioma of IDIOMAS_TRADUCAO) {
+    const origem = bruto[idioma];
+    if (!origem || typeof origem !== 'object') continue;
+    const campos = {};
+    for (const c of CAMPOS_TRADUZIVEIS) {
+      const v = textoOuNulo(origem[c]);
+      if (v) campos[c] = v;
+    }
+    if (Object.keys(campos).length) saida[idioma] = campos;
+  }
+  return Object.keys(saida).length ? saida : null;
 }
 
 function duracaoDias(ev) {
@@ -100,6 +125,10 @@ export function problemas(ev, categorias = null) {
   if (categorias && !categorias.includes(ev.categoria)) erros.push(`categoria desconhecida: ${ev.categoria}`);
   for (const [campo, max] of Object.entries(LIMITES)) {
     if (ev[campo] && String(ev[campo]).length > max) erros.push(`${campo} passa de ${max} caracteres`);
+    for (const idioma of IDIOMAS_TRADUCAO) {
+      const t = ev.traducoes && ev.traducoes[idioma];
+      if (t && t[campo] && String(t[campo]).length > max) erros.push(`${campo} (${idioma}) passa de ${max} caracteres`);
+    }
   }
   return erros;
 }
@@ -125,6 +154,25 @@ export function comparar(a, b) {
     (a.hora_inicio || '99:99').localeCompare(b.hora_inicio || '99:99') ||
     a.titulo.localeCompare(b.titulo, 'pt-BR')
   );
+}
+
+/**
+ * Evento no idioma pedido: os campos traduzidos substituem os originais,
+ * campo a campo. `originais` lista os campos que ficaram em português (para
+ * a página marcá-los com lang="pt-BR") e `traduzido` diz se havia ao menos o
+ * título traduzido; sem ele, a página mostra o original com um aviso.
+ */
+export function localizar(ev, idioma) {
+  // titulo_pt fica na cópia para a busca achar o evento também pelo nome original.
+  const copia = { ...ev, idioma, titulo_pt: ev.titulo, originais: [], traduzido: true };
+  if (idioma === 'pt') return copia;
+  const t = (ev.traducoes && ev.traducoes[idioma]) || {};
+  for (const c of CAMPOS_TRADUZIVEIS) {
+    if (t[c]) copia[c] = t[c];
+    else if (ev[c]) copia.originais.push(c);
+  }
+  copia.traduzido = Boolean(t.titulo);
+  return copia;
 }
 
 /** Dias (AAAA-MM-DD) cobertos por um evento, para o calendário. */

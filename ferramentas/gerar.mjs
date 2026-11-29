@@ -17,8 +17,10 @@ import process from 'node:process';
 import { Buffer } from 'node:buffer';
 import { fileURLToPath } from 'node:url';
 import { hojeNoFuso, somarDias, diferencaDias, dataValida } from './lib/datas.mjs';
-import { validarLista, estaPorVir, comparar, ultimoDia } from './lib/eventos.mjs';
-import { paginaInicio, paginaEvento, paginaAnteriores, paginaDivulgue, pagina404 } from './lib/paginas.mjs';
+import { validarLista, estaPorVir, comparar, ultimoDia, localizar } from './lib/eventos.mjs';
+import { paginaInicio, paginaEvento, paginaAnteriores, paginaDivulgue, pagina404, urlPagina } from './lib/paginas.mjs';
+import { IDIOMAS, PREFIXO, CODIGO } from './lib/i18n.mjs';
+import { periodoPorExtenso } from './lib/datas.mjs';
 import { calendario } from './lib/ics.mjs';
 import { esc } from './lib/html.mjs';
 
@@ -81,19 +83,22 @@ function relacionadosDe(ev, futuros) {
 }
 
 function rss(ctx, eventos) {
-  const { site } = ctx;
+  const { site, idioma } = ctx;
+  const tr = (site.traducoes && site.traducoes[idioma]) || {};
+  const ano = Number(ctx.hoje.slice(0, 4));
   const itens = eventos
     .slice()
     .sort((a, b) => String(b.publicado_em || '').localeCompare(String(a.publicado_em || '')))
     .slice(0, 40)
     .map((ev) => {
       const quando = new Date(ev.publicado_em || `${ev.data_inicio}T12:00:00${site.fuso}`);
+      const url = urlPagina(site, idioma, `eventos/${ev.id}/`);
       return `  <item>
     <title>${esc(ev.titulo)}</title>
-    <link>${site.url}/eventos/${ev.id}/</link>
-    <guid isPermaLink="true">${site.url}/eventos/${ev.id}/</guid>
+    <link>${url}</link>
+    <guid isPermaLink="true">${url}</guid>
     <pubDate>${quando.toUTCString()}</pubDate>
-    <description>${esc(`${ev.data_inicio.split('-').reverse().join('/')}, ${ev.local.nome}. ${ev.resumo || ''}`)}</description>
+    <description>${esc(`${periodoPorExtenso(ev, ano, idioma)}, ${ev.local.nome}. ${ev.resumo || ''}`)}</description>
   </item>`;
     })
     .join('\n');
@@ -101,20 +106,25 @@ function rss(ctx, eventos) {
 <rss version="2.0">
 <channel>
   <title>${esc(site.nome)}</title>
-  <link>${site.url}/</link>
-  <description>${esc(site.descricao)}</description>
-  <language>pt-br</language>
+  <link>${urlPagina(site, idioma, '')}</link>
+  <description>${esc(tr.descricao || site.descricao)}</description>
+  <language>${CODIGO[idioma].toLowerCase()}</language>
 ${itens}
 </channel>
 </rss>
 `;
 }
 
+/** Sitemap com as três versões de cada página ligadas por hreflang. */
 function sitemap(ctx, eventos) {
-  const urls = ['', 'anteriores/', 'divulgue/', ...eventos.map((ev) => `eventos/${ev.id}/`)];
+  const caminhos = ['', 'anteriores/', 'divulgue/', ...eventos.map((ev) => `eventos/${ev.id}/`)];
+  const urls = caminhos.flatMap((c) => {
+    const alternativas = IDIOMAS.map((i) => `    <xhtml:link rel="alternate" hreflang="${CODIGO[i]}" href="${urlPagina(ctx.site, i, c)}"/>`).join('\n');
+    return IDIOMAS.map((i) => `  <url>\n    <loc>${urlPagina(ctx.site, i, c)}</loc>\n${alternativas}\n  </url>`);
+  });
   return `<?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${ctx.site.url}/${u}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
 </urlset>
 `;
 }
@@ -130,7 +140,7 @@ function manifesto(site) {
       scope: './',
       display: 'standalone',
       background_color: '#fbf8f1',
-      theme_color: '#0f3d2e',
+      theme_color: '#0b2d4f',
       icons: [
         { src: 'assets/img/icone-192.png', sizes: '192x192', type: 'image/png' },
         { src: 'assets/img/icone-512.png', sizes: '512x512', type: 'image/png' },
@@ -161,6 +171,7 @@ function apiPublica(ctx, eventos) {
       preco: ev.preco,
       organizador: ev.organizador,
       link: ev.link,
+      traducoes: ev.traducoes || null,
       url: `${ctx.site.url}/eventos/${ev.id}/`,
       imagem: ev.imagem ? `${ctx.site.url}/${ev.imagem}.jpg` : null,
     }));
@@ -189,6 +200,40 @@ function copiarRecursos(saida) {
   }
 }
 
+/**
+ * Caminhos relativos de uma página que está `nivel` pastas abaixo da página
+ * inicial do idioma: `raiz` leva aos recursos (assets, imagens) e `inicio`,
+ * à página inicial do mesmo idioma.
+ */
+function caminhos(idioma, nivel) {
+  return { raiz: '../'.repeat(nivel + (idioma === 'pt' ? 0 : 1)), inicio: '../'.repeat(nivel) };
+}
+
+/** Todas as páginas, calendários e feed de um idioma, na pasta dele (raiz, es/ ou en/). */
+function gerarIdioma(base, dados, contagem) {
+  const { site, hoje, idioma } = base;
+  const pasta = path.join(dados.saida, PREFIXO[idioma]);
+  const traduzir = (ev) => ({ ...localizar(ev, idioma), url_pagina: urlPagina(site, idioma, `eventos/${ev.id}/`) });
+  const eventos = dados.eventos.map(traduzir);
+  const futuros = dados.futuros.map(traduzir);
+  const passados = dados.passados.map(traduzir);
+  const agora = new Date(`${hoje}T00:00:00Z`);
+
+  gravar(path.join(pasta, 'index.html'), paginaInicio({ ...base, ...caminhos(idioma, 0), categoriasUsadas: dados.categoriasUsadas }, futuros), contagem);
+  gravar(path.join(pasta, 'anteriores', 'index.html'), paginaAnteriores({ ...base, ...caminhos(idioma, 1) }, passados), contagem);
+  gravar(path.join(pasta, 'divulgue', 'index.html'), paginaDivulgue({ ...base, ...caminhos(idioma, 1) }), contagem);
+  for (const ev of eventos) {
+    const dir = path.join(pasta, 'eventos', ev.id);
+    gravar(path.join(dir, 'index.html'), paginaEvento({ ...base, ...caminhos(idioma, 2) }, ev, relacionadosDe(ev, futuros)), contagem);
+    gravar(path.join(dir, 'evento.ics'), calendario([ev], site, ev.titulo, agora), contagem);
+  }
+  limparOrfaos(pasta, new Set(eventos.map((ev) => ev.id)), contagem);
+  // O carimbo DTSTAMP usa o dia de referência, não a hora atual, para o
+  // arquivo só mudar quando os eventos mudam (commits limpos, sem ruído diário).
+  gravar(path.join(pasta, 'agenda.ics'), calendario(futuros, site, site.nome, agora), contagem);
+  gravar(path.join(pasta, 'feed.xml'), rss({ site, hoje, idioma }, futuros), contagem);
+}
+
 export function gerar(opcoes) {
   const site = lerJson(path.join(RAIZ, 'dados', 'site.json'));
   const hoje = opcoes.hoje || hojeNoFuso(site.fuso);
@@ -212,21 +257,10 @@ export function gerar(opcoes) {
   const base = { site, hoje, categorias, versao };
   const categoriasUsadas = new Set(futuros.map((ev) => ev.categoria));
 
-  gravar(path.join(saida, 'index.html'), paginaInicio({ ...base, raiz: '', categoriasUsadas }, futuros), contagem);
-  gravar(path.join(saida, 'anteriores', 'index.html'), paginaAnteriores({ ...base, raiz: '../' }, passados), contagem);
-  gravar(path.join(saida, 'divulgue', 'index.html'), paginaDivulgue({ ...base, raiz: '../' }), contagem);
-  gravar(path.join(saida, '404.html'), pagina404({ ...base, raiz: '/' }), contagem);
-  for (const ev of eventos) {
-    const ctx = { ...base, raiz: '../../' };
-    const dir = path.join(saida, 'eventos', ev.id);
-    gravar(path.join(dir, 'index.html'), paginaEvento(ctx, ev, relacionadosDe(ev, futuros)), contagem);
-    gravar(path.join(dir, 'evento.ics'), calendario([ev], site, ev.titulo, new Date(`${hoje}T00:00:00Z`)), contagem);
+  for (const idioma of IDIOMAS) {
+    gerarIdioma({ ...base, idioma }, { saida, eventos, futuros, passados, categoriasUsadas }, contagem);
   }
-  limparOrfaos(saida, new Set(eventos.map((ev) => ev.id)), contagem);
-  // O carimbo DTSTAMP usa o dia de referência, não a hora atual, para o
-  // arquivo só mudar quando os eventos mudam (commits limpos, sem ruído diário).
-  gravar(path.join(saida, 'agenda.ics'), calendario(futuros, site, `${site.nome}`, new Date(`${hoje}T00:00:00Z`)), contagem);
-  gravar(path.join(saida, 'feed.xml'), rss({ site }, futuros), contagem);
+  gravar(path.join(saida, '404.html'), pagina404({ ...base, idioma: 'pt', raiz: '/', inicio: '/' }), contagem);
   gravar(path.join(saida, 'sitemap.xml'), sitemap({ site }, eventos), contagem);
   gravar(path.join(saida, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`, contagem);
   gravar(path.join(saida, 'manifest.webmanifest'), manifesto(site), contagem);

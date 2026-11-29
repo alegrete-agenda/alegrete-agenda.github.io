@@ -1,6 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://alegrete-agenda.github.io/</loc></url>
-  <url><loc>https://alegrete-agenda.github.io/anteriores/</loc></url>
-  <url><loc>https://alegrete-agenda.github.io/divulgue/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://agenda.alegrete.org/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/"/>
+  </url>
+  <url>
+    <loc>https://agenda.alegrete.org/es/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/"/>
+  </url>
+  <url>
+    <loc>https://agenda.alegrete.org/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/"/>
+  </url>
+  <url>
+    <loc>https://agenda.alegrete.org/anteriores/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/anteriores/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/anteriores/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/anteriores/"/>
+  </url>
+  <url>
+    <loc>https://agenda.alegrete.org/es/anteriores/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/anteriores/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/anteriores/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/anteriores/"/>
+  </url>
+  <url>
+    <loc>https://agenda.alegrete.org/en/anteriores/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/anteriores/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/anteriores/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/anteriores/"/>
+  </url>
+  <url>
+    <loc>https://agenda.alegrete.org/divulgue/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/divulgue/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/divulgue/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/divulgue/"/>
+  </url>
+  <url>
+    <loc>https://agenda.alegrete.org/es/divulgue/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/divulgue/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/divulgue/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/divulgue/"/>
+  </url>
+  <url>
+    <loc>https://agenda.alegrete.org/en/divulgue/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://agenda.alegrete.org/divulgue/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenda.alegrete.org/es/divulgue/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenda.alegrete.org/en/divulgue/"/>
+  </url>
 </urlset>

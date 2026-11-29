@@ -130,3 +130,72 @@ test('gerar: lista vazia mostra convite para divulgar', () => {
   assert.match(inicio, /Ainda não há eventos agendados/);
   fs.rmSync(saida, { recursive: true, force: true });
 });
+
+// ------------------------------------------------------------------ idiomas
+
+test('idiomas: datas e horários em espanhol e inglês', () => {
+  const ev = { data_inicio: '2026-12-05', data_fim: '2026-12-07', hora_inicio: '19:30', hora_fim: '23:00' };
+  assert.equal(periodoPorExtenso(ev, 2026, 'es'), '5 al 7 de diciembre');
+  assert.equal(periodoPorExtenso(ev, 2026, 'en'), 'December 5 to 7');
+  assert.equal(periodoPorExtenso({ data_inicio: '2026-12-30', data_fim: '2027-01-02' }, 2026, 'en'), 'December 30, 2026 to January 2, 2027');
+  assert.equal(rotuloDia('2026-12-05', '2026-12-05', 'es'), 'Hoy');
+  assert.equal(rotuloDia('2026-12-06', '2026-12-05', 'en'), 'Tomorrow');
+  assert.equal(rotuloDia('2026-12-12', '2026-12-05', 'en'), 'Saturday, December 12');
+  const umDia = { data_inicio: '2026-12-05', hora_inicio: '00:00', hora_fim: '12:30' };
+  assert.equal(faixaHorario(umDia, 'en'), '12 am to 12:30 pm');
+  assert.equal(faixaHorario(umDia, 'es'), '0 h a 12:30 h');
+  assert.equal(faixaHorario({ data_inicio: '2026-12-05' }, 'en'), 'Time to be confirmed');
+});
+
+test('idiomas: os três dicionários têm as mesmas chaves e nenhum travessão', async () => {
+  const { chaves, t, IDIOMAS } = await import('../lib/i18n.mjs');
+  const base = chaves('pt').sort();
+  for (const idioma of IDIOMAS) {
+    assert.deepEqual(chaves(idioma).sort(), base, idioma);
+    for (const chave of base) assert.ok(!JSON.stringify(t(idioma, chave)).includes('—'), `${idioma}.${chave}`);
+  }
+});
+
+test('idiomas: traduções normalizadas, validadas e aplicadas campo a campo', async () => {
+  const { localizar } = await import('../lib/eventos.mjs');
+  const ev = evento({ resumo: 'Resumo em português', traducoes: { es: { titulo: ' Show de prueba ', extra: 'x' }, en: {}, fr: { titulo: 'x' } } });
+  assert.deepEqual(ev.traducoes, { es: { titulo: 'Show de prueba' } });
+  const es = localizar(ev, 'es');
+  assert.equal(es.titulo, 'Show de prueba');
+  assert.equal(es.titulo_pt, 'Show de teste');
+  assert.deepEqual(es.originais, ['resumo']);
+  assert.equal(localizar(ev, 'en').traduzido, false);
+  assert.ok(problemas(evento({ traducoes: { en: { titulo: 'x'.repeat(121) } } }), CATS).includes('titulo (en) passa de 120 caracteres'));
+  assert.equal(evento().traducoes, undefined);
+});
+
+test('gerar: três idiomas, com hreflang, seletor e original marcado quando falta tradução', () => {
+  const saida = pastaTemporaria();
+  const brutos = [
+    { ...evento(), traducoes: { es: { titulo: 'Show de prueba' }, en: { titulo: 'Test concert' } } },
+    { ...evento({ id: 'sem-traducao-2026-12-06', titulo: 'Só em português', data_inicio: '2026-12-06' }) },
+  ];
+  const r = gerar({ saida, brutos, hoje: '2026-12-01', silencioso: true });
+  assert.deepEqual(r.erros, []);
+  const ler = (...p) => fs.readFileSync(path.join(saida, ...p), 'utf8');
+  const en = ler('en', 'eventos', 'show-teste-2026-12-05', 'index.html');
+  assert.match(en, /<html lang="en">/);
+  assert.match(en, /<h1 class="evento__titulo">Test concert<\/h1>/);
+  assert.match(en, /hreflang="es" href="https:\/\/agenda\.alegrete\.org\/es\/eventos\/show-teste-2026-12-05\/"/);
+  assert.match(en, /hreflang="x-default" href="https:\/\/agenda\.alegrete\.org\/eventos\/show-teste-2026-12-05\/"/);
+  assert.match(en, /class="idiomas__item" href="\.\.\/\.\.\/\.\.\/eventos\/show-teste-2026-12-05\/"/);
+  assert.match(en, /data-idioma="en" aria-current="true"/);
+  assert.match(en, /href="\.\.\/\.\.\/\.\.\/assets\/css\/site\.css/);
+  assert.ok(!en.includes('location.replace'), 'só a versão em português redireciona');
+  const sem = ler('es', 'eventos', 'sem-traducao-2026-12-06', 'index.html');
+  assert.match(sem, /<h1 class="evento__titulo" lang="pt-BR">Só em português<\/h1>/);
+  assert.match(sem, /aviso--idioma/);
+  const pt = ler('index.html');
+  assert.match(pt, /location\.replace/);
+  assert.match(pt, /data-busca="[^"]*show de teste/);
+  assert.match(ler('es', 'index.html'), /data-busca="show de prueba show de teste/);
+  assert.match(ler('en', 'feed.xml'), /<language>en<\/language>/);
+  assert.match(ler('en', 'agenda.ics'), /SUMMARY:Test concert/);
+  assert.match(ler('sitemap.xml'), /xhtml:link rel="alternate" hreflang="en"/);
+  assert.match(ler('404.html'), /href="\/es\/"/);
+});

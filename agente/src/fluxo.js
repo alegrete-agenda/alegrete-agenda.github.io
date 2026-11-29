@@ -16,6 +16,7 @@ import { mesmoNumero } from './numeros.js';
 import { cartaoPedido, fichaEvento, perguntaPadrao } from './textos.js';
 import { contemSegredo } from './seguranca.js';
 import { normalizar, problemas, novoId, estaPorVir } from '../../ferramentas/lib/eventos.mjs';
+import { comTraducoes } from './traducoes.js';
 import { hojeNoFuso } from '../../ferramentas/lib/datas.mjs';
 
 const MAX_TENTATIVAS = 6;
@@ -242,11 +243,12 @@ export class Agente {
   montarRascunho(analise) {
     const existentes = this.site.lerEventos();
     let tipo = 'novo';
-    let evento = normalizar({ ...analise.evento });
+    let evento = comTraducoes(normalizar({ ...analise.evento }));
     const alvo = analise.tipo === 'alteracao' ? existentes.find((ev) => ev.id === analise.evento_existente_id) : null;
     if (alvo) {
       tipo = 'alteracao';
-      evento = normalizar({ ...alvo, ...analise.evento, id: alvo.id, codigo: alvo.codigo, publicado_em: alvo.publicado_em, imagem: alvo.imagem, imagem_largura: alvo.imagem_largura, imagem_altura: alvo.imagem_altura, destaque: alvo.destaque });
+      // As traduções vêm só da análise nova: as do evento publicado descrevem o texto antigo.
+      evento = comTraducoes(normalizar({ ...alvo, ...analise.evento, traducoes: analise.evento.traducoes || null, id: alvo.id, codigo: alvo.codigo, publicado_em: alvo.publicado_em, imagem: alvo.imagem, imagem_largura: alvo.imagem_largura, imagem_altura: alvo.imagem_altura, destaque: alvo.destaque }));
     } else {
       const ids = new Set(existentes.map((ev) => ev.id));
       // Sempre recalculado: o rascunho incompleto pode ter nascido sem data.
@@ -304,7 +306,7 @@ export class Agente {
     const agora = new Date().toISOString();
     let publicado = null;
     const r = await this.site.alterarEventos(async (eventos) => {
-      const ev = { ...pedido.evento };
+      const ev = comTraducoes({ ...pedido.evento });
       // Evento novo: o identificador (e a URL) sai dos dados finais, já
       // corrigidos pelos operadores; alteração mantém a URL publicada.
       if (pedido.tipo !== 'alteracao') ev.id = novoId(ev, new Set(eventos.map((x) => x.id)));

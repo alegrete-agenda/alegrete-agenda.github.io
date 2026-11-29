@@ -119,3 +119,41 @@ test('segurança: endereços não públicos, credenciais e pergunta por modelo f
   assert.equal(perguntaPadrao(['data', 'local']), 'Olá! Para divulgar o evento na Agenda Alegrete, falta informar a data e o local. Pode mandar aqui mesmo?');
   for (const regra of ['WebFetch', 'Bash', 'Read(//run/**)', 'Read(//data/**)', 'Read(//tmp/**)', 'Read(//proc/**)']) assert.ok(NEGADOS.includes(regra), regra);
 });
+
+test('traduções: limpeza pelo contrato, invalidação de campo mudado e pedido ao Claude', async () => {
+  const { limparTraducoes, invalidarTraducoes, comTraducoes, esquemaTraducoes } = await import('../src/traducoes.js');
+  const { montarAnalise } = await import('../src/interprete.js');
+  const { linhaTraducoes } = await import('../src/textos.js');
+  const ev = { titulo: 'Rodeio Crioulo', resumo: 'Provas campeiras.', descricao: null, observacao: 'Chuva adia.' };
+  const bruto = {
+    es: { titulo: ' Rodeo Criollo — tradicional ', resumo: 'Pruebas camperas.', descricao: 'inventado', preco: null, observacao: 'x'.repeat(301), imagem_alt: null, link_rotulo: null, extra: 'fora do contrato' },
+    en: { titulo: 'Gaucho Rodeo (Rodeio Crioulo)', resumo: null, descricao: null, preco: 3, observacao: null, imagem_alt: null, link_rotulo: null },
+    fr: { titulo: 'Rodéo' },
+  };
+  assert.deepEqual(limparTraducoes(bruto, ev), {
+    es: { titulo: 'Rodeo Criollo, tradicional', resumo: 'Pruebas camperas.' },
+    en: { titulo: 'Gaucho Rodeo (Rodeio Crioulo)' },
+  });
+  assert.equal(limparTraducoes(null, ev), null);
+  assert.equal(limparTraducoes({ es: { titulo: '  ' } }, ev), null);
+  assert.ok(!('traducoes' in comTraducoes({ ...ev, traducoes: null })));
+
+  const publicado = { ...ev, traducoes: { es: { titulo: 'Rodeo Criollo', observacao: 'La lluvia lo posterga.' }, en: { observacao: 'Postponed due to rain.' } } };
+  const mudado = invalidarTraducoes(publicado, { ...publicado, observacao: 'Novo motivo' });
+  assert.deepEqual(mudado.traducoes, { es: { titulo: 'Rodeo Criollo' } }, 'só a observação mudou: o resto da tradução fica');
+  assert.equal(invalidarTraducoes(publicado, { ...publicado, situacao: 'adiado' }).traducoes, publicado.traducoes);
+
+  const esquema = esquemaTraducoes();
+  assert.deepEqual(esquema.required, ['es', 'en']);
+  assert.equal(esquema.properties.es.additionalProperties, false);
+  const { sistema, esquema: esqAnalise } = montarAnalise({ mensagens: [], anexos: { itens: [] }, categorias: ['cultura'], eventosProximos: [{ id: 'a', traducoes: { es: { titulo: 'X' } } }] });
+  assert.ok(esqAnalise.properties.evento.anyOf[0].required.includes('traducoes'));
+  assert.match(sistema, /rio-platense/);
+  const { regrasDeTraducao } = await import('../src/traducoes.js');
+  assert.ok(!regrasDeTraducao().includes('—'), 'as regras de tradução não trazem travessão');
+  assert.ok(!montarAnalise({ mensagens: [], anexos: { itens: [] }, categorias: ['cultura'], eventosProximos: [{ id: 'a', traducoes: { es: { titulo: 'X' } } }] }).entrada.includes('traducoes'), 'o contexto não leva as traduções dos eventos publicados');
+
+  assert.match(linhaTraducoes({ traducoes: { es: { titulo: 'a' }, en: { titulo: 'b' } } }), /espanhol e inglês preparadas/);
+  assert.match(linhaTraducoes({ traducoes: { en: { titulo: 'b' } } }), /só em inglês/);
+  assert.match(linhaTraducoes({}), /Sem tradução/);
+});

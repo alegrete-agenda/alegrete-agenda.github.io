@@ -7,9 +7,44 @@
 
   if (!document.querySelector || !window.addEventListener || !Array.prototype.forEach) return;
 
-  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-  const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
-  const SEMANA_CURTA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+  /** Textos no idioma da página (o gerador embute o JSON em #textos-agenda). */
+  function lerTextos() {
+    const padrao = {
+      meses: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+      semana: ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
+      iniciais: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'],
+      hoje: 'Hoje', amanha: 'Amanhã', extenso: '{semana}, {dia} de {mes}', mesAno: '{Mes} de {ano}',
+      nenhum: 'Nenhum evento encontrado', um: '1 evento', varios: '{n} eventos', em: '{texto} em {data}', agendados: '{texto} agendados',
+      mesAnterior: 'Mês anterior', proximoMes: 'Próximo mês', semEventos: 'sem eventos', evento: 'evento', eventos: 'eventos',
+      legenda: 'Toque em um dia marcado para ver os eventos.', legendaDia: 'Mostrando os eventos de {data}. Toque de novo no dia para ver todos.',
+      compartilhar: 'Compartilhar', copiado: 'Link copiado',
+    };
+    const el = document.getElementById('textos-agenda');
+    if (!el || !window.JSON) return padrao;
+    try {
+      const lidos = JSON.parse(el.textContent);
+      Object.keys(lidos).forEach(function (k) {
+        padrao[k] = lidos[k];
+      });
+      // eslint-disable-next-line no-unused-vars -- "catch {" sem variável não existe no ES2015 (celulares antigos).
+    } catch (e) {
+      // JSON ilegível: fica o português.
+    }
+    return padrao;
+  }
+
+  const T = lerTextos();
+
+  /** Troca os marcadores {nome} de um texto. */
+  function preencher(modelo, valores) {
+    return modelo.replace(/\{(\w+)\}/g, function (inteiro, nome) {
+      return Object.prototype.hasOwnProperty.call(valores, nome) ? String(valores[nome]) : inteiro;
+    });
+  }
+
+  function maiuscula(texto) {
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+  }
 
   function todos(seletor, raiz) {
     return Array.prototype.slice.call((raiz || document).querySelectorAll(seletor));
@@ -61,7 +96,7 @@
 
   function extenso(texto) {
     const d = paraData(texto);
-    return SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+    return preencher(T.extenso, { semana: T.semana[d.getDay()], dia: d.getDate(), mes: T.meses[d.getMonth()] });
   }
 
   const HOJE = paraTexto(new Date());
@@ -167,9 +202,9 @@
   }
 
   function atualizarResumo(elementos, total) {
-    let texto = total === 0 ? 'Nenhum evento encontrado' : total === 1 ? '1 evento' : total + ' eventos';
-    if (estado.dia) texto += ' em ' + extenso(estado.dia);
-    else if (total > 0 && !filtrosAtivos()) texto += ' agendados';
+    let texto = total === 0 ? T.nenhum : total === 1 ? T.um : preencher(T.varios, { n: total });
+    if (estado.dia) texto = preencher(T.em, { texto: texto, data: extenso(estado.dia) });
+    else if (total > 0 && !filtrosAtivos()) texto = preencher(T.agendados, { texto: texto });
     elementos.resumo.textContent = texto + '.';
     if (elementos.vazio) elementos.vazio.hidden = total > 0;
   }
@@ -191,12 +226,11 @@
       const dia = secao.getAttribute('data-dia');
       const titulo = secao.querySelector('.dia__titulo');
       if (!dia || !titulo) return;
-      let rotulo = extenso(dia);
-      rotulo = rotulo.charAt(0).toUpperCase() + rotulo.slice(1);
+      let rotulo = maiuscula(extenso(dia));
       let sub = '';
       if (dia === HOJE || dia === amanha) {
         sub = extenso(dia);
-        rotulo = dia === HOJE ? 'Hoje' : 'Amanhã';
+        rotulo = dia === HOJE ? T.hoje : T.amanha;
       }
       esvaziar(titulo);
       const tempo = document.createElement('time');
@@ -242,7 +276,7 @@
     if (cores) {
       botao.setAttribute('data-dia', texto);
       botao.setAttribute('aria-pressed', String(estado.dia === texto));
-      botao.setAttribute('aria-label', extenso(texto) + ', ' + cores.length + (cores.length === 1 ? ' evento' : ' eventos'));
+      botao.setAttribute('aria-label', extenso(texto) + ', ' + cores.length + ' ' + (cores.length === 1 ? T.evento : T.eventos));
       const pontos = document.createElement('span');
       pontos.className = 'cal__pontos';
       pontos.setAttribute('aria-hidden', 'true');
@@ -255,7 +289,7 @@
       botao.appendChild(pontos);
     } else {
       botao.disabled = true;
-      botao.setAttribute('aria-label', extenso(texto) + ', sem eventos');
+      botao.setAttribute('aria-label', extenso(texto) + ', ' + T.semEventos);
     }
     td.appendChild(botao);
     return td;
@@ -300,19 +334,19 @@
     const titulo = document.createElement('h3');
     titulo.className = 'cal__mes';
     titulo.setAttribute('aria-live', 'polite');
-    titulo.textContent = MESES[cal.mes].charAt(0).toUpperCase() + MESES[cal.mes].slice(1) + ' de ' + cal.ano;
-    cabeca.appendChild(botaoNav('Mês anterior', '‹', -1, chaveMes <= cal.min));
+    titulo.textContent = preencher(T.mesAno, { Mes: maiuscula(T.meses[cal.mes]), ano: cal.ano });
+    cabeca.appendChild(botaoNav(T.mesAnterior, '‹', -1, chaveMes <= cal.min));
     cabeca.appendChild(titulo);
-    cabeca.appendChild(botaoNav('Próximo mês', '›', 1, chaveMes >= cal.max));
+    cabeca.appendChild(botaoNav(T.proximoMes, '›', 1, chaveMes >= cal.max));
     const tabela = document.createElement('table');
     tabela.className = 'cal__grade';
     const th = document.createElement('thead');
     const tr = document.createElement('tr');
-    SEMANA_CURTA.forEach(function (letra, i) {
+    T.iniciais.forEach(function (letra, i) {
       const c = document.createElement('th');
       c.scope = 'col';
       c.textContent = letra;
-      c.setAttribute('abbr', SEMANA[i]);
+      c.setAttribute('abbr', T.semana[i]);
       tr.appendChild(c);
     });
     th.appendChild(tr);
@@ -320,7 +354,7 @@
     tabela.appendChild(linhasDoMes(mapa));
     const legenda = document.createElement('p');
     legenda.className = 'cal__legenda';
-    legenda.textContent = estado.dia ? 'Mostrando os eventos de ' + extenso(estado.dia) + '. Toque de novo no dia para ver todos.' : 'Toque em um dia marcado para ver os eventos.';
+    legenda.textContent = estado.dia ? preencher(T.legendaDia, { data: extenso(estado.dia) }) : T.legenda;
     caixa.appendChild(cabeca);
     caixa.appendChild(tabela);
     caixa.appendChild(legenda);
@@ -461,22 +495,39 @@
         });
       });
       const rotulo = botao.lastChild;
-      if (rotulo && rotulo.nodeType === 3) rotulo.textContent = ' Compartilhar';
+      if (rotulo && rotulo.nodeType === 3) rotulo.textContent = ' ' + T.compartilhar;
     }
     const copiar = document.querySelector('[data-copiar]');
     if (copiar && navigator.clipboard && navigator.clipboard.writeText) {
       copiar.hidden = false;
       copiar.addEventListener('click', function () {
         navigator.clipboard.writeText(copiar.getAttribute('data-copiar')).then(function () {
-          copiar.lastChild.textContent = ' Link copiado';
+          copiar.lastChild.textContent = ' ' + T.copiado;
         });
       });
     }
   }
 
+  // ------------------------------------------------------------ idioma
+
+  /** Guarda o idioma escolhido no seletor (a versão em português respeita a escolha). */
+  function iniciarIdiomas() {
+    todos('[data-idioma]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        try {
+          window.localStorage.setItem('alegrete-lang', link.getAttribute('data-idioma'));
+          // eslint-disable-next-line no-unused-vars -- "catch {" sem variável não existe no ES2015 (celulares antigos).
+        } catch (e) {
+          // Sem localStorage: o link funciona igual, só não lembra a escolha.
+        }
+      });
+    });
+  }
+
   function iniciar() {
     iniciarAgenda();
     iniciarCompartilhar();
+    iniciarIdiomas();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

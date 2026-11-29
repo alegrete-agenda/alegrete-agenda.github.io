@@ -29,5 +29,5 @@ export function icone(nome, classe = 'ico') {
 
 /** Marca do site: sol nascendo sobre a coxilha do pampa e o rio Ibirapuitã. */
 export function marca(classe = 'marca__simbolo') {
-  return `<svg class="${classe}" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="12" fill="#0f3d2e"/><circle cx="24" cy="25" r="9" fill="#f2b33d"/><path d="M0 30c8-5 16-6 24-3s16 2 24-2v23H0z" fill="#1f6b4a"/><path d="M0 37c9-3 17-3 25 0s15 2 23-1v12H0z" fill="#2f8f63"/><path d="M6 42c6-1.6 12-1.4 18 .2s12 1.5 18-.4" fill="none" stroke="#9fd8e8" stroke-width="2" stroke-linecap="round"/></svg>`;
+  return `<svg class="${classe}" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="12" fill="#0b2d4f"/><circle cx="24" cy="25" r="9" fill="#f4b94e"/><path d="M0 30c8-5 16-6 24-3s16 2 24-2v23H0z" fill="#446830"/><path d="M0 37c9-3 17-3 25 0s15 2 23-1v12H0z" fill="#5d8649"/><path d="M6 42c6-1.6 12-1.4 18 .2s12 1.5 18-.4" fill="none" stroke="#8bb6c2" stroke-width="2" stroke-linecap="round"/></svg>`;
 }
