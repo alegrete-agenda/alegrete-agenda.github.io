@@ -157,3 +157,25 @@ test('traduções: limpeza pelo contrato, invalidação de campo mudado e pedido
   assert.match(linhaTraducoes({ traducoes: { en: { titulo: 'b' } } }), /só em inglês/);
   assert.match(linhaTraducoes({}), /Sem tradução/);
 });
+
+test('ilustração: só aceita cena e alt completos, sem credencial, e nunca para evento com imagem', async () => {
+  const { validarIlustracao, pedirIlustracao } = await import('../src/ilustracao.js');
+  const boa = { prompt: 'A rodeo  arena at sunset', alt_pt: 'Ilustração gerada por IA: rodeio — ao pôr do sol', alt_es: 'Ilustración generada por IA: rodeo', alt_en: 'AI-generated illustration: rodeo' };
+  const v = validarIlustracao(boa);
+  assert.equal(v.prompt, 'A rodeo arena at sunset');
+  assert.ok(!v.alt.pt.includes('—'), 'sem travessão no texto que vai ao site');
+  assert.equal(validarIlustracao(null), null);
+  assert.equal(validarIlustracao({ ...boa, alt_en: '' }), null);
+  assert.equal(validarIlustracao({ ...boa, prompt: 'x'.repeat(901) }), null);
+  assert.equal(validarIlustracao({ ...boa, prompt: 'token sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAA' }), null);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ilustra-'));
+  try {
+    assert.equal(pedirIlustracao({ id: 'com-cartaz-2099-01-01', imagem: 'img/eventos/x' }, boa, dir), null);
+    assert.equal(pedirIlustracao({ id: '../fora' }, boa, dir), null, 'id fora do formato não vira caminho');
+    const arq = pedirIlustracao({ id: 'rodeio-2099-01-01', titulo: 'Rodeio' }, boa, dir);
+    assert.equal(path.basename(arq), 'rodeio-2099-01-01.json');
+    assert.deepEqual(fs.readdirSync(dir), ['rodeio-2099-01-01.json']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

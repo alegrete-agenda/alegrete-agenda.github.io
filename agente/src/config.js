@@ -32,6 +32,8 @@ export const config = {
   dados: DADOS,
   dirWhatsapp: path.join(DADOS, 'whatsapp-sessao'),
   dirMidia: path.join(DADOS, 'midia'),
+  // Pedidos de ilustração por IA, lidos pela fila agenda-imagens do hospedeiro.
+  dirImagensIa: path.join(DADOS, 'imagens-ia'),
   // Pastas que o Claude enxerga: fora de /data, /run, /app e /tmp, que ficam
   // proibidas para ele (claude.js). Só o pedido em análise fica aqui.
   dirTrabalho: env.ALEGRETE_TRABALHO || '/trabalho',

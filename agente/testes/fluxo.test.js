@@ -378,3 +378,33 @@ test('aviso aos operadores só sai depois que a prévia está no ar', async () =
     mod.agente.previaNoAr = original;
   }
 });
+
+test('evento sem cartaz aprovado deixa o pedido de ilustração por IA para a fila do hospedeiro', async () => {
+  const ilustracao = {
+    prompt: 'An open-air tango night in a town square with string lights',
+    alt_pt: 'Ilustração gerada por IA: casais dançando tango numa praça iluminada',
+    alt_es: 'Ilustración generada por IA: parejas bailando tango en una plaza iluminada',
+    alt_en: 'AI-generated illustration: couples dancing tango in a lit square',
+  };
+  fs.writeFileSync(path.join(respostas, 'analise.json'), JSON.stringify({
+    tipo: 'novo_evento', evento: { ...EVENTO, titulo: 'Noite do Tango', data_inicio: '2099-10-10' }, evento_existente_id: null, cartaz: null,
+    ilustracao, faltando: [], resumo_para_operadores: 'ok', alertas: [],
+  }));
+  mod.wa.enviadas.length = 0;
+  mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: '5555944443333', autorNome: 'Eva', texto: 'Noite do Tango dia 10 de outubro de 2099, 20h' }));
+  await esperarFila();
+  const pedido = mod.armazem.dados.pedidos.find((p) => p.evento.titulo === 'Noite do Tango');
+  await esperarPrevia(pedido.numero);
+  const cartao = mod.wa.enviadas.find((m) => m.destino === OPERADOR && /Pedido #/.test(m.texto));
+  assert.match(cartao.texto, /ilustração gerada por IA/);
+  const pasta = path.join(TMP, 'dados', 'imagens-ia');
+  assert.ok(!fs.existsSync(pasta) || fs.readdirSync(pasta).length === 0, 'nada é pedido antes da aprovação');
+  await mod.agente.operadorComandos.executar({ nome: 'Operadora', whatsapp: OPERADOR }, { texto: `aprovar ${pedido.numero}` });
+  const publicado = mod.armazem.pedido(pedido.numero).evento;
+  const arquivo = path.join(pasta, `${publicado.id}.json`);
+  const gravado = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+  assert.equal(gravado.id, publicado.id);
+  assert.equal(gravado.prompt, ilustracao.prompt);
+  assert.deepEqual(gravado.alt, { pt: ilustracao.alt_pt, es: ilustracao.alt_es, en: ilustracao.alt_en });
+  assert.ok(!fs.existsSync(`${arquivo}.part`));
+});

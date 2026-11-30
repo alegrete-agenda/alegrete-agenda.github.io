@@ -89,6 +89,9 @@ export function cartaoPedido(pedido, nomeCategoria) {
   if (pedido.analise && pedido.analise.alertas && pedido.analise.alertas.length) partes.push(`🚩 ${pedido.analise.alertas.join('; ')}`);
   if (pedido.problemas && pedido.problemas.length) partes.push(`❗ Falta resolver: ${pedido.problemas.join('; ')}`);
   partes.push(linhaTraducoes(pedido.evento));
+  if (!pedido.cartaz && pedido.tipo !== 'alteracao' && pedido.analise && pedido.analise.ilustracao) {
+    partes.push('🎨 Sem cartaz: depois de aprovado, o evento ganha uma ilustração gerada por IA (fica pronta em alguns minutos ou horas).');
+  }
   partes.push(
     '',
     `Responda: *aprovar ${pedido.numero}*, *rejeitar ${pedido.numero} motivo* ou *editar ${pedido.numero} o que mudar*.`,

@@ -19,6 +19,7 @@ import { cartaoPedido, fichaEvento, perguntaPadrao } from './textos.js';
 import { contemSegredo } from './seguranca.js';
 import { normalizar, problemas, novoId, estaPorVir } from '../../ferramentas/lib/eventos.mjs';
 import { comTraducoes } from './traducoes.js';
+import { pedirIlustracao } from './ilustracao.js';
 import { hojeNoFuso } from '../../ferramentas/lib/datas.mjs';
 
 const MAX_TENTATIVAS = 6;
@@ -431,6 +432,14 @@ export class Agente {
     }, `${pedido.tipo === 'alteracao' ? 'Altera' : 'Publica'} evento: ${pedido.evento.titulo} (pedido #${pedido.numero}, aprovado por ${operador.nome})`, { tirarPrevia: pedido.previa ? pedido.previa.token : null });
     const previa = pedido.previa ? { ...pedido.previa, no_ar: false, aviso_pendente: false, removida: true } : null;
     this.armazem.atualizar(pedido, { estado: 'publicado', evento: publicado, codigo: publicado.codigo, commit: r.commit, previa }, { quem: operador.nome, acao: 'aprovado e publicado' });
+    // Sem cartaz: a fila do hospedeiro gera a ilustração e a publica depois.
+    if (pedido.tipo !== 'alteracao' && pedido.analise) {
+      try {
+        if (pedirIlustracao(publicado, pedido.analise.ilustracao)) log.info(`ilustração por IA pedida para ${publicado.id}`);
+      } catch (e) {
+        log.aviso('pedido de ilustração não gravado:', e.message);
+      }
+    }
     return { evento: publicado, enviado: r.enviado };
   }
 

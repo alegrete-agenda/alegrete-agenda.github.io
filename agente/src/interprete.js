@@ -9,6 +9,7 @@ import { perguntarComRepeticao } from './claude.js';
 import { config } from './config.js';
 import { semTravessao } from './textos.js';
 import { esquemaTraducoes, regrasDeTraducao, comTraducoes } from './traducoes.js';
+import { ESQUEMA_ILUSTRACAO, REGRA_ILUSTRACAO } from './ilustracao.js';
 
 const NULO_TEXTO = { type: ['string', 'null'] };
 
@@ -55,12 +56,13 @@ function esquemaAnalise(categorias) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['tipo', 'evento', 'evento_existente_id', 'cartaz', 'faltando', 'resumo_para_operadores', 'alertas'],
+    required: ['tipo', 'evento', 'evento_existente_id', 'cartaz', 'ilustracao', 'faltando', 'resumo_para_operadores', 'alertas'],
     properties: {
       tipo: { type: 'string', enum: ['novo_evento', 'alteracao', 'nao_e_pedido'] },
       evento: { anyOf: [esquemaEvento(categorias), { type: 'null' }] },
       evento_existente_id: NULO_TEXTO,
       cartaz: { type: ['string', 'null'], description: 'nome do arquivo de imagem que melhor serve de cartaz' },
+      ilustracao: ESQUEMA_ILUSTRACAO,
       faltando: { type: 'array', items: { type: 'string', enum: ['nome', 'data', 'horario', 'local'] } },
       resumo_para_operadores: { type: 'string' },
       alertas: { type: 'array', items: { type: 'string' } },
@@ -124,6 +126,7 @@ Ao montar o evento:
 - link: página de inscrição ou de ingressos (http ou https), se houver.
 - cartaz: o nome do arquivo de imagem (dentre os listados) que melhor serve como cartaz ou foto do evento; null se nenhum servir (foto de documento, print de conversa).
 - imagem_alt: descrição curta do cartaz para leitores de tela, se houver cartaz.
+- ${REGRA_ILUSTRACAO}
 - situacao "confirmado", salvo aviso de adiamento ou cancelamento.
 
 faltando: liste o que for essencial e não estiver claro: "nome", "data", "local" (e "horario" se o horário não aparecer em lugar nenhum).
