@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-11-29T23:57:57.388Z",
+  "gerado_em": "2026-11-30T13:15:08.757Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -26,16 +26,18 @@
         "es": {
           "titulo": "Semana Nacional del Tránsito",
           "resumo": "Operativos educativos, charlas, actividades comunitarias y movilizaciones.",
+          "imagem_alt": "Ilustración generada por IA: niños cruzan por la senda peatonal guiados por un agente de tránsito, con conos y ciclistas con casco",
           "link_rotulo": "Agenda oficial"
         },
         "en": {
           "titulo": "National Traffic Safety Week",
           "resumo": "Educational checkpoints, talks, community activities and mobilizations.",
+          "imagem_alt": "AI-generated illustration: children use a zebra crossing guided by a traffic officer, with cones and cyclists wearing helmets",
           "link_rotulo": "Official calendar"
         }
       },
       "url": "https://agenda.alegrete.org/eventos/semana-nacional-do-transito-2026-09-18/",
-      "imagem": null
+      "imagem": "https://agenda.alegrete.org/img/eventos/semana-nacional-do-transito-2026-09-18.jpg"
     },
     {
       "id": "semana-farroupilha-2026-09-20",
@@ -61,16 +63,18 @@
         "es": {
           "titulo": "Semana Farroupilha",
           "resumo": "Cierre de la Semana Farroupilha con el tradicional Desfile de Jinetes, realizado desde 1954 y uno de los mayores de Brasil.",
+          "imagem_alt": "Ilustración generada por IA: desfile de jinetes gauchos con poncho y sombrero, con banderas verde, roja y amarilla y público en las veredas",
           "link_rotulo": "Agenda oficial"
         },
         "en": {
           "titulo": "Farroupilha Week",
           "resumo": "Closing of Farroupilha Week with the traditional Horsemen's Parade, held since 1954 and one of Brazil's largest.",
+          "imagem_alt": "AI-generated illustration: parade of gaucho riders in ponchos and hats, with green, red and yellow flags and crowds on the sidewalks",
           "link_rotulo": "Official calendar"
         }
       },
       "url": "https://agenda.alegrete.org/eventos/semana-farroupilha-2026-09-20/",
-      "imagem": null
+      "imagem": "https://agenda.alegrete.org/img/eventos/semana-farroupilha-2026-09-20.jpg"
     },
     {
       "id": "mes-do-empreendedorismo-2026-11-02",
@@ -95,15 +99,17 @@
       "traducoes": {
         "es": {
           "titulo": "Mes del Emprendimiento",
+          "imagem_alt": "Ilustración generada por IA: pequeños emprendedores de varias edades intercambian ideas alrededor de una mesa con cuadernos, laptops y muestras de productos",
           "link_rotulo": "Agenda oficial"
         },
         "en": {
           "titulo": "Entrepreneurship Month",
+          "imagem_alt": "AI-generated illustration: small business owners of various ages share ideas around a table with notebooks, laptops and product samples",
           "link_rotulo": "Official calendar"
         }
       },
       "url": "https://agenda.alegrete.org/eventos/mes-do-empreendedorismo-2026-11-02/",
-      "imagem": null
+      "imagem": "https://agenda.alegrete.org/img/eventos/mes-do-empreendedorismo-2026-11-02.jpg"
     },
     {
       "id": "palestra-sobre-empreendedorismo-2026-11-05",
@@ -128,15 +134,17 @@
       "traducoes": {
         "es": {
           "titulo": "Charla sobre Emprendimiento (Mes del Emprendimiento)",
+          "imagem_alt": "Ilustración generada por IA: un disertante en un auditorio señala un gráfico en alza, ante un público atento",
           "link_rotulo": "Agenda oficial"
         },
         "en": {
           "titulo": "Talk on Entrepreneurship (Entrepreneurship Month)",
+          "imagem_alt": "AI-generated illustration: a speaker in an auditorium points to a rising chart before an attentive audience",
           "link_rotulo": "Official calendar"
         }
       },
       "url": "https://agenda.alegrete.org/eventos/palestra-sobre-empreendedorismo-2026-11-05/",
-      "imagem": null
+      "imagem": "https://agenda.alegrete.org/img/eventos/palestra-sobre-empreendedorismo-2026-11-05.jpg"
     },
     {
       "id": "festival-alegretense-da-cancao-2026-11-13",
@@ -162,16 +170,18 @@
         "es": {
           "titulo": "Festival Alegretense de la Canción (FAC)",
           "resumo": "Uno de los principales eventos de la escena musical local, reúne compositores e intérpretes y da visibilidad a los talentos de la región.",
+          "imagem_alt": "Ilustración generada por IA: cantor con guitarra, acordeonista y percusionista en el escenario, bajo los reflectores, frente al público",
           "link_rotulo": "Agenda oficial"
         },
         "en": {
           "titulo": "Alegrete Song Festival (FAC)",
           "resumo": "One of the local music scene's main events, bringing together composers and performers and spotlighting regional talent.",
+          "imagem_alt": "AI-generated illustration: a singer with a guitar, an accordion player and a percussionist on stage under spotlights, facing the audience",
           "link_rotulo": "Official calendar"
         }
       },
       "url": "https://agenda.alegrete.org/eventos/festival-alegretense-da-cancao-2026-11-13/",
-      "imagem": null
+      "imagem": "https://agenda.alegrete.org/img/eventos/festival-alegretense-da-cancao-2026-11-13.jpg"
     },
     {
       "id": "3o-encontro-de-veiculos-antigos-2026-12-05",
@@ -196,15 +206,17 @@
       "traducoes": {
         "es": {
           "titulo": "3.er Encuentro de Vehículos Antiguos",
+          "imagem_alt": "Ilustración generada por IA: autos antiguos de colores estacionados en fila en un parque arbolado, con visitantes admirando los motores",
           "link_rotulo": "Agenda oficial"
         },
         "en": {
           "titulo": "3rd Classic Vehicle Meet",
+          "imagem_alt": "AI-generated illustration: colorful vintage cars parked in a row in a tree-lined park, with visitors admiring the engines",
           "link_rotulo": "Official calendar"
         }
       },
       "url": "https://agenda.alegrete.org/eventos/3o-encontro-de-veiculos-antigos-2026-12-05/",
-      "imagem": null
+      "imagem": "https://agenda.alegrete.org/img/eventos/3o-encontro-de-veiculos-antigos-2026-12-05.jpg"
     }
   ]
 }
