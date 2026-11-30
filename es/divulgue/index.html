@@ -30,9 +30,9 @@
 <link rel="alternate" type="text/calendar" title="Agenda Alegrete" href="../agenda.ics">
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=89025391c6">
-<script defer src="../../assets/js/agenda.js?v=4e34860400"></script>
-<script type="application/json" id="textos-agenda">{"hoje":"Hoy","amanha":"Mañana","extenso":"{semana} {dia} de {mes}","mesAno":"{Mes} de {ano}","nenhum":"No se encontraron eventos","um":"1 evento","varios":"{n} eventos","em":"{texto} el {data}","agendados":"{texto} programados","mesAnterior":"Mes anterior","proximoMes":"Mes siguiente","semEventos":"sin eventos","evento":"evento","eventos":"eventos","legenda":"Tocá un día marcado para ver los eventos.","legendaDia":"Eventos del {data}. Tocá de nuevo el día para ver todos.","compartilhar":"Compartir","copiado":"Enlace copiado","meses":["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],"semana":["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],"iniciais":["D","L","M","M","J","V","S"]}</script>
+<link rel="stylesheet" href="../../assets/css/site.css?v=d2b6f959cf">
+<script defer src="../../assets/js/agenda.js?v=8d872a6943"></script>
+<script type="application/json" id="textos-agenda">{"hoje":"Hoy","amanha":"Mañana","extenso":"{semana} {dia} de {mes}","mesAno":"{Mes} de {ano}","nenhum":"No se encontraron eventos","um":"1 evento","varios":"{n} eventos","em":"{texto} el {data}","agendados":"{texto} programados","mesAnterior":"Mes anterior","proximoMes":"Mes siguiente","semEventos":"sin eventos","evento":"evento","eventos":"eventos","legenda":"Tocá un día marcado para ver los eventos.","legendaDia":"Eventos del {data}. Tocá de nuevo el día para ver todos.","ddi":"","salvo":"Guardado en tu agenda.","removido":"Quitado de tu agenda.","verMinha":"Ver mi agenda","minhaTitulo":"Mi agenda en {cidade}","vejaMais":"Agenda completa: {url}","abrirSelecao":"Mirá la selección en la agenda: {url}","maisN":"y {n} eventos más","icsBaixado":"Archivo descargado. Abrilo para sumar los eventos a tu calendario.","linkCopiado":"Enlace de la selección copiado.","importado":"Eventos guardados en tu agenda.","limparConfirmar":"¿Vaciar tu agenda? Los eventos siguen en el sitio.","emailInvalido":"Revisá el correo que escribiste.","storyTitulo":"Imagen para Instagram","storyGerando":"Preparando la imagen...","storyErro":"No se pudo crear la imagen en este navegador.","storyDica":"Publicala en historias o en el feed y pegá el texto, que ya lleva el enlace de la agenda.","storyCompartilhar":"Abrir en Instagram u otra app","storyBaixar":"Descargar imagen","storyCopiar":"Copiar texto","storyFechar":"Cerrar","storyLegenda":"Texto para la publicación","legendaCopiada":"Texto copiado.","storyRodape":"Programación completa en","storySelecao":"Mi agenda","compartilhar":"Compartir","copiado":"Enlace copiado","meses":["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],"semana":["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],"iniciais":["D","L","M","M","J","V","S"]}</script>
 </head>
 <body class="pagina-divulgue">
 <a class="pular" href="#conteudo">Ir al contenido</a>
@@ -43,6 +43,7 @@
       <ul>
         <li><a href="../">Próximos</a></li>
         <li><a href="../anteriores/">Anteriores</a></li>
+        <li data-menu-minha hidden><a href="../?visao=minha#t-agenda"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9z"/></svg> Mi agenda <span class="contador" data-contador hidden></span></a></li>
         <li><a class="menu__destaque" href="../divulgue/" aria-current="page">Publicá tu evento</a></li>
       </ul>
     </nav>

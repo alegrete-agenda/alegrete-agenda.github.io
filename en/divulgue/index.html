@@ -30,9 +30,9 @@
 <link rel="alternate" type="text/calendar" title="Agenda Alegrete" href="../agenda.ics">
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=89025391c6">
-<script defer src="../../assets/js/agenda.js?v=4e34860400"></script>
-<script type="application/json" id="textos-agenda">{"hoje":"Today","amanha":"Tomorrow","extenso":"{semana}, {mes} {dia}","mesAno":"{Mes} {ano}","nenhum":"No events found","um":"1 event","varios":"{n} events","em":"{texto} on {data}","agendados":"{texto} coming up","mesAnterior":"Previous month","proximoMes":"Next month","semEventos":"no events","evento":"event","eventos":"events","legenda":"Tap a highlighted day to see its events.","legendaDia":"Showing events on {data}. Tap the day again to see all.","compartilhar":"Share","copiado":"Link copied","meses":["January","February","March","April","May","June","July","August","September","October","November","December"],"semana":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"iniciais":["S","M","T","W","T","F","S"]}</script>
+<link rel="stylesheet" href="../../assets/css/site.css?v=d2b6f959cf">
+<script defer src="../../assets/js/agenda.js?v=8d872a6943"></script>
+<script type="application/json" id="textos-agenda">{"hoje":"Today","amanha":"Tomorrow","extenso":"{semana}, {mes} {dia}","mesAno":"{Mes} {ano}","nenhum":"No events found","um":"1 event","varios":"{n} events","em":"{texto} on {data}","agendados":"{texto} coming up","mesAnterior":"Previous month","proximoMes":"Next month","semEventos":"no events","evento":"event","eventos":"events","legenda":"Tap a highlighted day to see its events.","legendaDia":"Showing events on {data}. Tap the day again to see all.","ddi":"","salvo":"Saved to your schedule.","removido":"Removed from your schedule.","verMinha":"See my schedule","minhaTitulo":"My schedule in {cidade}","vejaMais":"Full calendar: {url}","abrirSelecao":"See the selection: {url}","maisN":"and {n} more events","icsBaixado":"File downloaded. Open it to add the events to your calendar.","linkCopiado":"Selection link copied.","importado":"Events saved to your schedule.","limparConfirmar":"Clear your schedule? The events stay on the site.","emailInvalido":"Please check the email address.","storyTitulo":"Image for Instagram","storyGerando":"Preparing the image...","storyErro":"This browser could not create the image.","storyDica":"Post it to your story or feed and paste the caption, which already has the calendar link.","storyCompartilhar":"Open in Instagram or another app","storyBaixar":"Download image","storyCopiar":"Copy caption","storyFechar":"Close","storyLegenda":"Caption","legendaCopiada":"Caption copied.","storyRodape":"Full calendar at","storySelecao":"My schedule","compartilhar":"Share","copiado":"Link copied","meses":["January","February","March","April","May","June","July","August","September","October","November","December"],"semana":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"iniciais":["S","M","T","W","T","F","S"]}</script>
 </head>
 <body class="pagina-divulgue">
 <a class="pular" href="#conteudo">Skip to content</a>
@@ -43,6 +43,7 @@
       <ul>
         <li><a href="../">Upcoming</a></li>
         <li><a href="../anteriores/">Past events</a></li>
+        <li data-menu-minha hidden><a href="../?visao=minha#t-agenda"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9z"/></svg> My schedule <span class="contador" data-contador hidden></span></a></li>
         <li><a class="menu__destaque" href="../divulgue/" aria-current="page">List your event</a></li>
       </ul>
     </nav>

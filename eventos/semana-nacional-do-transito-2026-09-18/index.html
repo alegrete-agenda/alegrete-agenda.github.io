@@ -14,7 +14,7 @@
       const nav = String(navigator.language || '').slice(0, 2).toLowerCase();
       if (nav === 'es' || nav === 'en') idioma = nav;
     }
-    if (idioma === 'es' || idioma === 'en') window.location.replace('../../' + idioma + '/eventos/semana-nacional-do-transito-2026-09-18/' + window.location.hash);
+    if (idioma === 'es' || idioma === 'en') window.location.replace('../../' + idioma + '/eventos/semana-nacional-do-transito-2026-09-18/' + window.location.search + window.location.hash);
     // eslint-disable-next-line no-unused-vars -- "catch {" sem variável não existe no ES2015 (celulares antigos).
   } catch (e) {
     // Sem localStorage (navegação privada antiga): fica no português.
@@ -47,9 +47,9 @@
 <link rel="alternate" type="text/calendar" title="Agenda Alegrete" href="../../agenda.ics">
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=89025391c6">
-<script defer src="../../assets/js/agenda.js?v=4e34860400"></script>
-<script type="application/json" id="textos-agenda">{"hoje":"Hoje","amanha":"Amanhã","extenso":"{semana}, {dia} de {mes}","mesAno":"{Mes} de {ano}","nenhum":"Nenhum evento encontrado","um":"1 evento","varios":"{n} eventos","em":"{texto} em {data}","agendados":"{texto} agendados","mesAnterior":"Mês anterior","proximoMes":"Próximo mês","semEventos":"sem eventos","evento":"evento","eventos":"eventos","legenda":"Toque em um dia marcado para ver os eventos.","legendaDia":"Mostrando os eventos de {data}. Toque de novo no dia para ver todos.","compartilhar":"Compartilhar","copiado":"Link copiado","meses":["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],"semana":["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"],"iniciais":["D","S","T","Q","Q","S","S"]}</script>
+<link rel="stylesheet" href="../../assets/css/site.css?v=d2b6f959cf">
+<script defer src="../../assets/js/agenda.js?v=8d872a6943"></script>
+<script type="application/json" id="textos-agenda">{"hoje":"Hoje","amanha":"Amanhã","extenso":"{semana}, {dia} de {mes}","mesAno":"{Mes} de {ano}","nenhum":"Nenhum evento encontrado","um":"1 evento","varios":"{n} eventos","em":"{texto} em {data}","agendados":"{texto} agendados","mesAnterior":"Mês anterior","proximoMes":"Próximo mês","semEventos":"sem eventos","evento":"evento","eventos":"eventos","legenda":"Toque em um dia marcado para ver os eventos.","legendaDia":"Mostrando os eventos de {data}. Toque de novo no dia para ver todos.","ddi":"55","salvo":"Salvo na sua agenda.","removido":"Removido da sua agenda.","verMinha":"Ver minha agenda","minhaTitulo":"Minha agenda em {cidade}","vejaMais":"Agenda completa: {url}","abrirSelecao":"Veja a seleção na agenda: {url}","maisN":"e mais {n} eventos","icsBaixado":"Arquivo baixado. Abra-o para incluir os eventos no seu calendário.","linkCopiado":"Link da seleção copiado.","importado":"Eventos salvos na sua agenda.","limparConfirmar":"Esvaziar a sua agenda? Os eventos continuam no site.","emailInvalido":"Confira o e-mail digitado.","storyTitulo":"Imagem para o Instagram","storyGerando":"Preparando a imagem...","storyErro":"Não foi possível criar a imagem neste navegador.","storyDica":"Publique nos stories ou no feed e cole a legenda, que já leva o link da agenda.","storyCompartilhar":"Abrir no Instagram ou em outro app","storyBaixar":"Baixar imagem","storyCopiar":"Copiar legenda","storyFechar":"Fechar","storyLegenda":"Legenda","legendaCopiada":"Legenda copiada.","storyRodape":"Programação completa em","storySelecao":"Minha agenda","compartilhar":"Compartilhar","copiado":"Link copiado","meses":["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],"semana":["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"],"iniciais":["D","S","T","Q","Q","S","S"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Semana Nacional do Trânsito","inLanguage":"pt-BR","startDate":"2026-09-18T08:00:00-03:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Alegrete (vários locais)","address":{"@type":"PostalAddress","addressLocality":"Alegrete","addressRegion":"RS","addressCountry":"BR"}},"url":"https://agenda.alegrete.org/eventos/semana-nacional-do-transito-2026-09-18/","endDate":"2026-09-25","description":"Blitze educativas, palestras, atividades comunitárias e mobilizações.","isAccessibleForFree":true}</script>
 </head>
 <body class="pagina-evento">
@@ -61,6 +61,7 @@
       <ul>
         <li><a href="../../">Próximos</a></li>
         <li><a href="../../anteriores/" aria-current="page">Anteriores</a></li>
+        <li data-menu-minha hidden><a href="../../?visao=minha#t-agenda"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9z"/></svg> Minha agenda <span class="contador" data-contador hidden></span></a></li>
         <li><a class="menu__destaque" href="../../divulgue/">Divulgue seu evento</a></li>
       </ul>
     </nav>
@@ -100,7 +101,7 @@
   <div class="faixa">
     <h2 id="t-relacionados" class="secao__titulo">Veja também</h2>
     <ul class="cartoes">
-<li class="cartao cartao--compacto" data-evento data-inicio="2026-11-02" data-fim="2026-11-30" data-categoria="educacao" data-gratuito="0" data-busca="mes do empreendedorismo alegrete (varios locais) educacao e ciencia" data-titulo="Mês do Empreendedorismo" style="--cor-cat:#1d5fa8">
+<li class="cartao cartao--compacto cartao--salvavel" data-evento data-id="mes-do-empreendedorismo-2026-11-02" data-inicio="2026-11-02" data-fim="2026-11-30" data-categoria="educacao" data-gratuito="0" data-busca="mes do empreendedorismo alegrete (varios locais) educacao e ciencia" data-titulo="Mês do Empreendedorismo" style="--cor-cat:#1d5fa8">
   <a class="cartao__link" href="../../eventos/mes-do-empreendedorismo-2026-11-02/">
     <div class="cartao__img cartao__img--vazia" aria-hidden="true"><span>Educação e ciência</span></div>
     <span class="cartao__data" aria-hidden="true"><span class="cartao__dia">2</span><span class="cartao__mes">nov</span></span>
@@ -112,8 +113,9 @@
       <p class="cartao__selos"><span class="selo selo--andamento">Em andamento</span></p>
     </div>
   </a>
+  <button type="button" class="salvar" data-salvar="mes-do-empreendedorismo-2026-11-02" aria-pressed="false" aria-label="Salvar na minha agenda: Mês do Empreendedorismo" hidden><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9z"/></svg></button>
 </li>
-<li class="cartao cartao--compacto" data-evento data-inicio="2026-12-05" data-fim="2026-12-06" data-categoria="turismo" data-gratuito="0" data-busca="3º encontro de veiculos antigos parque dr. lauro dornelles turismo e natureza" data-titulo="3º Encontro de Veículos Antigos" style="--cor-cat:#3f7d20">
+<li class="cartao cartao--compacto cartao--salvavel" data-evento data-id="3o-encontro-de-veiculos-antigos-2026-12-05" data-inicio="2026-12-05" data-fim="2026-12-06" data-categoria="turismo" data-gratuito="0" data-busca="3º encontro de veiculos antigos parque dr. lauro dornelles turismo e natureza" data-titulo="3º Encontro de Veículos Antigos" style="--cor-cat:#3f7d20">
   <a class="cartao__link" href="../../eventos/3o-encontro-de-veiculos-antigos-2026-12-05/">
     <div class="cartao__img cartao__img--vazia" aria-hidden="true"><span>Turismo e natureza</span></div>
     <span class="cartao__data" aria-hidden="true"><span class="cartao__dia">5</span><span class="cartao__mes">dez</span></span>
@@ -125,6 +127,7 @@
       
     </div>
   </a>
+  <button type="button" class="salvar" data-salvar="3o-encontro-de-veiculos-antigos-2026-12-05" aria-pressed="false" aria-label="Salvar na minha agenda: 3º Encontro de Veículos Antigos" hidden><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9z"/></svg></button>
 </li>
     </ul>
   </div>

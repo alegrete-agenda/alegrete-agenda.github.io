@@ -199,3 +199,41 @@ test('gerar: três idiomas, com hreflang, seletor e original marcado quando falt
   assert.match(ler('sitemap.xml'), /xhtml:link rel="alternate" hreflang="en"/);
   assert.match(ler('404.html'), /href="\/es\/"/);
 });
+
+// ------------------------------------------------------------------ minha agenda e divulgação
+
+test('minha agenda: estrela nos cartões por vir, dados para o navegador e botões de divulgação', () => {
+  const saida = pastaTemporaria();
+  const brutos = [
+    evento({ imagem: 'img/eventos/show-teste', resumo: 'Resumo, com vírgula' }),
+    evento({ id: 'passado-2026-11-01', titulo: 'Já foi', data_inicio: '2026-11-01' }),
+  ];
+  const r = gerar({ saida, brutos, hoje: '2026-12-01', silencioso: true });
+  assert.deepEqual(r.erros, []);
+  const ler = (...p) => fs.readFileSync(path.join(saida, ...p), 'utf8');
+  const inicio = ler('index.html');
+  assert.match(inicio, /<button type="button" class="salvar" data-salvar="show-teste-2026-12-05" aria-pressed="false" aria-label="Salvar na minha agenda: Show de teste" hidden>/);
+  assert.match(inicio, /data-visao="minha"/);
+  assert.match(inicio, /data-menu-minha hidden/);
+  const dados = JSON.parse(/<script type="application\/json" id="dados-eventos">([^<]*)<\/script>/.exec(inicio)[1]);
+  assert.equal(dados.fusoMin, -180);
+  assert.equal(dados.inicio, 'https://agenda.alegrete.org/');
+  assert.deepEqual(dados.eventos.map((e) => e.id), ['show-teste-2026-12-05']);
+  assert.equal(dados.eventos[0].hi, '20:00');
+  assert.equal(dados.eventos[0].img, 'img/eventos/show-teste.jpg');
+  assert.match(dados.eventos[0].e, /Praça Getúlio Vargas, Alegrete - RS/);
+  assert.ok(!ler('anteriores', 'index.html').includes('data-salvar='), 'evento passado não ganha estrela');
+  const es = JSON.parse(/id="dados-eventos">([^<]*)</.exec(ler('es', 'index.html'))[1]);
+  assert.equal(es.eventos[0].u, 'https://agenda.alegrete.org/es/eventos/show-teste-2026-12-05/');
+  assert.match(es.eventos[0].q, /diciembre/);
+  const pagina = ler('eventos', 'show-teste-2026-12-05', 'index.html');
+  assert.match(pagina, /data-story="show-teste-2026-12-05"/);
+  assert.match(pagina, /facebook\.com\/sharer\/sharer\.php\?u=https%3A%2F%2Fagenda\.alegrete\.org%2Feventos%2Fshow-teste-2026-12-05%2F/);
+  assert.match(pagina, /t\.me\/share\/url/);
+  assert.match(pagina, /mailto:\?subject=Show%20de%20teste/);
+  assert.match(pagina, /id="dados-eventos"/);
+  assert.ok(!ler('eventos', 'passado-2026-11-01', 'index.html').includes('id="dados-eventos"'));
+  // O redirecionamento de idioma preserva ?selecao= dos links compartilhados.
+  assert.match(inicio, /window\.location\.search \+ window\.location\.hash/);
+  fs.rmSync(saida, { recursive: true, force: true });
+});

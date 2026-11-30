@@ -743,11 +743,22 @@ p {
   font: inherit;
   font-size: 0.92rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .visoes__botao .ico {
   margin-right: 0.4rem;
+}
+@media (max-width: 29.99em) {
+  .visoes__botao {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  .visoes__botao .ico {
+    margin-right: 0.3rem;
+  }
 }
 
 .visoes__botao[aria-pressed="true"] {
@@ -835,7 +846,8 @@ p {
   margin-bottom: 0.25rem;
 }
 
-.campo select {
+.campo select,
+.campo input {
   font: inherit;
   color: var(--texto);
   background: var(--superficie);
@@ -1919,6 +1931,299 @@ p {
   }
 }
 
+/* ---------------------------------------------------------------- minha agenda */
+
+/* Estrela do cartão: fora do link, no canto superior direito. */
+.salvar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
+  color: #45506a;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.salvar .ico {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.salvar:hover {
+  transform: scale(1.08);
+  color: #8a5a00;
+}
+
+.salvar[aria-pressed="true"],
+.botao--salvar[aria-pressed="true"] .ico {
+  color: #b77806;
+}
+
+.salvar[aria-pressed="true"] .ico,
+.botao--salvar[aria-pressed="true"] .ico {
+  fill: #f4b94e;
+  stroke: #9a6604;
+}
+
+.cartao--salvavel:not(.cartao--compacto) .cartao__corpo {
+  padding-right: 3.4rem;
+}
+
+.contador {
+  display: inline-block;
+  min-width: 1.4rem;
+  margin-left: 0.3rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--ouro);
+  color: var(--tinta-ouro);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.menu .ico {
+  vertical-align: -0.2em;
+  margin-right: 0.15rem;
+}
+
+.minha {
+  margin: 0.75rem 0 0.5rem;
+  padding: 1rem 1.1rem 0.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.minha__texto,
+.minha__dica {
+  color: var(--texto-suave);
+}
+
+.minha__dica {
+  font-size: 0.9rem;
+  max-width: 40rem;
+}
+
+.minha__vazia {
+  font-weight: 600;
+}
+
+.minha__recebida .botao {
+  margin-top: 0.25rem;
+}
+
+.minha__envio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.minha__envio > * {
+  margin: 0 0.75rem 0.5rem 0;
+}
+
+@media (min-width: 64em) {
+  .minha__acoes {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .minha__bloco {
+    flex: 1 1 20rem;
+    margin-right: 2rem;
+  }
+}
+
+.botao--instagram {
+  background: #c13584;
+  background: linear-gradient(45deg, #b8650b 0%, #c2185b 50%, #6a2fb5 100%);
+  color: #fff;
+  box-shadow: 0 12px 26px -14px rgba(194, 24, 91, 0.7);
+}
+
+.botao--instagram:hover {
+  background: #a62c6f;
+  background: linear-gradient(45deg, #9c5509 0%, #a3154d 50%, #59289a 100%);
+}
+
+.botao--rede {
+  min-height: 2.6rem;
+  padding: 0.5rem 1rem;
+  background: var(--superficie);
+  color: var(--titulo);
+  border-color: var(--borda);
+  font-size: 0.92rem;
+  box-shadow: none;
+}
+
+.botao--rede:hover {
+  background: var(--superficie);
+  border-color: var(--navy);
+}
+
+.acoes__minha {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.acoes__ver-minha {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--link);
+}
+
+/* Recado flutuante: confirma a ação sem tirar a pessoa da lista. A faixa
+   externa ocupa a largura toda (centraliza sem encolher o texto); a caixa
+   interna é que tem fundo. */
+.recado {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(1rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.recado__caixa {
+  display: inline-block;
+  max-width: 32rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 1.5rem;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.recado--visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.recado--visivel .recado__caixa {
+  pointer-events: auto;
+}
+
+.recado a {
+  margin-left: 0.75rem;
+  color: #f4b94e;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Janela da imagem para o Instagram. */
+.story {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(7, 31, 56, 0.78);
+}
+
+.story__caixa {
+  width: 100%;
+  max-width: 30rem;
+  margin: auto 0;
+  padding: 1.25rem;
+  background: var(--fundo);
+  color: var(--texto);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-forte);
+  text-align: center;
+}
+
+.story__titulo {
+  font-size: 1.35rem;
+}
+
+.story__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 22rem;
+  max-height: 50vh;
+  margin: 0 auto 0.75rem;
+  border-radius: 0.8rem;
+  box-shadow: var(--sombra);
+}
+
+.story__dica {
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+.story__caixa .acoes__grupo {
+  justify-content: center;
+}
+
+.story__caixa .campo__rotulo {
+  display: block;
+  text-align: left;
+}
+
+.story__legenda {
+  display: block;
+  width: 100%;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  resize: vertical;
+}
+
+@media (prefers-color-scheme: dark) {
+  .salvar {
+    background: #15304f;
+    color: #e9eef7;
+    border-color: rgba(225, 233, 248, 0.2);
+  }
+
+  .salvar[aria-pressed="true"] {
+    color: #f4b94e;
+  }
+
+  .botao--rede {
+    color: var(--texto);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recado,
+  .salvar {
+    transition: none;
+  }
+}
+
 [hidden] {
   display: none !important;
 }
@@ -1932,6 +2237,9 @@ p {
   .visoes,
   .busca,
   .acoes,
+  .salvar,
+  .minha,
+  .recado,
   .relacionados,
   .capa__horizonte {
     display: none !important;

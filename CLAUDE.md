@@ -1,6 +1,6 @@
 # Agenda Alegrete
 
-- Site estático gerado: nunca edite `index.html`, `es/`, `en/`, `eventos/`, `anteriores/`, `divulgue/`, `404.html`, `api/`, `agenda.ics`, `feed.xml`, `sitemap.xml` à mão. Mude `dados/` ou `ferramentas/lib/` e rode `node ferramentas/gerar.mjs` (ou em `docker run ... node:24-slim`).
+- Site estático gerado: nunca edite `index.html`, `es/`, `en/`, `eventos/`, `anteriores/`, `divulgue/`, `404.html`, `api/`, `agenda.ics`, `feed.xml`, `sitemap.xml` à mão. Mude `dados/` ou `ferramentas/lib/` e rode `node ferramentas/gerar.mjs` (ou em `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app node:24-slim node ferramentas/gerar.mjs`; sem `--user`, as páginas geradas ficam com dono root).
 - `dados/eventos.json` é mantido pelo agente (fluxo de aprovação). `dados/exemplos.json` é fictício e só serve à prévia (`--exemplos --saida PASTA`), nunca à raiz.
 - JavaScript do navegador (`assets/js/agenda.js`) em ES2015, sem `?.`, `??`, `async` nem `catch {}`: o site precisa rodar em celulares antigos. CSS sem `gap` em flexbox e com `rgba()` em vez de `rgb(r g b / a)`.
 - Agente: administrado só por `agente/run_docker.sh` (sem comando, mostra a ajuda). Testes: `./run_docker.sh testes`; tudo: `./run_docker.sh testar`.

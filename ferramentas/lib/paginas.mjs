@@ -79,7 +79,7 @@ function scriptIdioma(ctx, caminho) {
       const nav = String(navigator.language || '').slice(0, 2).toLowerCase();
       if (nav === 'es' || nav === 'en') idioma = nav;
     }
-    if (idioma === 'es' || idioma === 'en') window.location.replace('${ctx.raiz}' + idioma + '/${caminho}' + window.location.hash);
+    if (idioma === 'es' || idioma === 'en') window.location.replace('${ctx.raiz}' + idioma + '/${caminho}' + window.location.search + window.location.hash);
     // eslint-disable-next-line no-unused-vars -- "catch {" sem variável não existe no ES2015 (celulares antigos).
   } catch (e) {
     // Sem localStorage (navegação privada antiga): fica no português.
@@ -155,6 +155,7 @@ ${pagina.cabecaExtra || ''}</head>
       <ul>
         <li><a href="${home}"${atual('inicio')}>${esc(tx(ctx, 'menu_proximos'))}</a></li>
         <li><a href="${inicio}anteriores/"${atual('anteriores')}>${esc(tx(ctx, 'menu_anteriores'))}</a></li>
+        <li data-menu-minha hidden><a href="${home}?visao=minha#t-agenda">${icone('estrela')} ${esc(tx(ctx, 'menu_minha'))} <span class="contador" data-contador hidden></span></a></li>
         <li><a class="menu__destaque" href="${inicio}divulgue/"${atual('divulgue')}>${esc(tx(ctx, 'menu_divulgue'))}</a></li>
       </ul>
     </nav>
@@ -241,7 +242,7 @@ function linkEvento(ctx, ev) {
 }
 
 /** Cartão de evento da lista. `nivel` é o nível de título dentro da seção. */
-export function cartao(ctx, ev, { nivel = 4, compacto = false } = {}) {
+export function cartao(ctx, ev, { nivel = 4, compacto = false, salvar = true } = {}) {
   const cat = categoriaDe(ctx, ev.categoria);
   const d = paraDia(ev.data_inicio);
   const cal = calendarioDe(ctx.idioma);
@@ -249,6 +250,7 @@ export function cartao(ctx, ev, { nivel = 4, compacto = false } = {}) {
   const quando = compacto ? `${dataPorExtenso(ev.data_inicio, { semana: false, anoReferencia: anoDe(ctx), idioma: ctx.idioma })}, ` : '';
   const atributos = [
     'data-evento',
+    `data-id="${esc(ev.id)}"`,
     `data-inicio="${ev.data_inicio}"`,
     `data-fim="${ultimoDia(ev)}"`,
     `data-categoria="${esc(ev.categoria)}"`,
@@ -256,7 +258,13 @@ export function cartao(ctx, ev, { nivel = 4, compacto = false } = {}) {
     `data-busca="${esc(textoBusca(ctx, ev))}"`,
     `data-titulo="${esc(ev.titulo)}"`,
   ].join(' ');
-  return `<li class="cartao${compacto ? ' cartao--compacto' : ''}${ev.situacao === 'cancelado' ? ' cartao--cancelado' : ''}" ${atributos} style="--cor-cat:${esc(cat.cor)}">
+  // Estrela de "minha agenda": fora do link (botão dentro de <a> é inválido) e
+  // escondida até o agenda.js confirmar que o navegador guarda a seleção.
+  const botaoSalvar = salvar
+    ? `\n  <button type="button" class="salvar" data-salvar="${esc(ev.id)}" aria-pressed="false" aria-label="${esc(tx(ctx, 'salvar_rotulo', { titulo: ev.titulo }))}" hidden>${icone('estrela')}</button>`
+    : '';
+  const classes = ['cartao', compacto ? 'cartao--compacto' : '', ev.situacao === 'cancelado' ? 'cartao--cancelado' : '', salvar ? 'cartao--salvavel' : ''].filter(Boolean).join(' ');
+  return `<li class="${classes}" ${atributos} style="--cor-cat:${esc(cat.cor)}">
   <a class="cartao__link" href="${linkEvento(ctx, ev)}">
     ${imagemEvento(ctx, ev, { classe: 'cartao__img' })}
     <span class="cartao__data" aria-hidden="true"><span class="cartao__dia">${d.getUTCDate()}</span><span class="cartao__mes">${esc(cal.mesesCurtos[d.getUTCMonth()])}</span></span>
@@ -267,7 +275,7 @@ export function cartao(ctx, ev, { nivel = 4, compacto = false } = {}) {
       <span class="cartao__info">${icone('pino')}<span>${esc(ev.local.nome)}${ev.local.bairro ? `, ${esc(ev.local.bairro)}` : ''}</span></span>
       ${selos(ctx, ev)}
     </div>
-  </a>
+  </a>${botaoSalvar}
 </li>`;
 }
 
@@ -372,9 +380,11 @@ ${blocoDestaques(ctx, futuros)}
       <div class="visoes" role="group" aria-label="${esc(tx(ctx, 'visoes'))}" data-visoes hidden>
         <button type="button" class="visoes__botao" data-visao="lista" aria-pressed="true">${icone('lista')}<span>${esc(tx(ctx, 'lista'))}</span></button>
         <button type="button" class="visoes__botao" data-visao="calendario" aria-pressed="false">${icone('calendario')}<span>${esc(tx(ctx, 'calendario'))}</span></button>
+        <button type="button" class="visoes__botao" data-visao="minha" aria-pressed="false">${icone('estrela')}<span>${esc(tx(ctx, 'menu_minha'))}</span> <span class="contador" data-contador hidden></span></button>
       </div>
     </div>
     ${blocoFiltros(ctx)}
+    ${blocoMinha(ctx)}
     <p class="agenda__resumo" data-resumo aria-live="polite">${esc(resumo)}</p>
     <div class="calendario" data-calendario hidden></div>
     <div class="lista lista--dias" data-lista>
@@ -396,8 +406,95 @@ ${chamada(ctx)}`;
     menu: 'inicio',
     caminho: '',
     corpo,
-    cabecaExtra: `<script type="application/ld+json">${jsonEmScript(listaLd)}</script>\n`,
+    cabecaExtra: `<script type="application/ld+json">${jsonEmScript(listaLd)}</script>\n${scriptDados(ctx, futuros)}`,
   });
+}
+
+/** Deslocamento do fuso em minutos ("-03:00" vira -180), para o .ics montado no navegador. */
+function minutosDoFuso(fuso) {
+  const m = /^([+-])(\d{2}):(\d{2})$/.exec(fuso || '');
+  if (!m) return -180;
+  return (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3]));
+}
+
+/**
+ * Dados dos eventos para o navegador: a "minha agenda" monta com eles o
+ * arquivo .ics, o texto do e-mail e do WhatsApp e a imagem do Instagram.
+ * Datas e horários já vêm escritos no idioma da página.
+ */
+export function dadosCliente(ctx, eventos) {
+  const { site, idioma } = ctx;
+  return {
+    cidade: site.cidade,
+    estado: site.estado,
+    inicio: urlPagina(site, idioma, ''),
+    fusoMin: minutosDoFuso(site.fuso),
+    eventos: eventos.map((ev) => {
+      const cat = categoriaDe(ctx, ev.categoria);
+      const dado = {
+        id: ev.id,
+        t: ev.titulo,
+        q: periodoPorExtenso(ev, anoDe(ctx), idioma),
+        h: faixaHorario(ev, idioma),
+        l: [ev.local.nome, ev.local.bairro].filter(Boolean).join(', '),
+        e: [...new Set([ev.local.nome, ev.local.endereco, ev.local.bairro].filter(Boolean)), `${site.cidade} - ${site.estado}`].join(', '),
+        u: urlPagina(site, idioma, `eventos/${ev.id}/`),
+        r: ev.resumo || '',
+        c: cat.cor,
+        k: nomeCategoria(ctx, cat),
+        di: ev.data_inicio,
+        df: ev.data_fim || '',
+        hi: ev.hora_inicio || '',
+        hf: ev.hora_fim || '',
+      };
+      if (ev.imagem) dado.img = `${ctx.raiz}${ev.imagem}.jpg`;
+      if (ev.situacao === 'cancelado') dado.x = 1;
+      return dado;
+    }),
+  };
+}
+
+function scriptDados(ctx, eventos) {
+  return `<script type="application/json" id="dados-eventos">${jsonEmScript(dadosCliente(ctx, eventos))}</script>\n`;
+}
+
+/** Painel "Minha agenda": aparece na visão de mesmo nome, montado pelo agenda.js. */
+function blocoMinha(ctx) {
+  return `<div class="minha" data-minha hidden>
+      <p class="minha__texto">${esc(tx(ctx, 'minha_texto'))}</p>
+      <div class="aviso minha__recebida" data-minha-recebida hidden>
+        <p>${esc(tx(ctx, 'minha_recebida'))}</p>
+        <button type="button" class="botao botao--sol" data-acao="importar">${icone('estrela')} ${esc(tx(ctx, 'minha_importar'))}</button>
+      </div>
+      <p class="minha__vazia" data-minha-vazia hidden>${esc(tx(ctx, 'minha_vazia'))}</p>
+      <div class="minha__acoes" data-minha-acoes hidden>
+        <section class="minha__bloco" aria-labelledby="t-minha-levar">
+          <h3 id="t-minha-levar" class="acoes__titulo">${esc(tx(ctx, 'minha_levar'))}</h3>
+          <p class="acoes__grupo"><button type="button" class="botao botao--sol" data-acao="ics">${icone('baixar')} ${esc(tx(ctx, 'minha_baixar'))}</button></p>
+          <p class="minha__dica">${esc(tx(ctx, 'minha_baixar_dica'))}</p>
+        </section>
+        <section class="minha__bloco" aria-labelledby="t-minha-enviar">
+          <h3 id="t-minha-enviar" class="acoes__titulo">${esc(tx(ctx, 'minha_enviar'))}</h3>
+          <form class="minha__envio" data-envio="email">
+            <label class="campo"><span class="campo__rotulo">${esc(tx(ctx, 'email_rotulo'))}</span><input type="email" name="email" autocomplete="email" data-campo-email></label>
+            <button type="submit" class="botao botao--contorno">${icone('email')} ${esc(tx(ctx, 'enviar_email'))}</button>
+          </form>
+          <form class="minha__envio" data-envio="whatsapp">
+            <label class="campo"><span class="campo__rotulo">${esc(tx(ctx, 'whatsapp_rotulo'))}</span><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" data-campo-whatsapp></label>
+            <button type="submit" class="botao botao--whatsapp">${icone('mensagem')} ${esc(tx(ctx, 'enviar_whatsapp'))}</button>
+          </form>
+        </section>
+        <section class="minha__bloco" aria-labelledby="t-minha-espalhe">
+          <h3 id="t-minha-espalhe" class="acoes__titulo">${esc(tx(ctx, 'minha_espalhe'))}</h3>
+          <p class="acoes__grupo">
+            <button type="button" class="botao botao--instagram" data-acao="story">${icone('instagram')} ${esc(tx(ctx, 'story_instagram'))}</button>
+            <button type="button" class="botao botao--contorno" data-acao="compartilhar" hidden>${icone('compartilhar')} ${esc(tx(ctx, 'compartilhar'))}</button>
+            <button type="button" class="botao botao--contorno" data-acao="link">${icone('link')} ${esc(tx(ctx, 'copiar_selecao'))}</button>
+          </p>
+        </section>
+        <p><button type="button" class="botao-texto" data-acao="limpar">${esc(tx(ctx, 'minha_limpar'))}</button></p>
+      </div>
+    </div>`;
 }
 
 /** Link do portal de turismo da cidade (alegrete.org), no idioma da página. */
@@ -533,11 +630,24 @@ function acoesEvento(ctx, ev) {
   const url = urlPagina(site, idioma, `eventos/${ev.id}/`);
   const textoCompartilhar = tx(ctx, 'compartilhar_texto', { titulo: ev.titulo, quando: periodoPorExtenso(ev, anoDe(ctx), idioma), url });
   const rotuloLink = ev.link_rotulo || tx(ctx, 'link_padrao');
+  const textoCurto = tx(ctx, 'compartilhar_texto', { titulo: ev.titulo, quando: periodoPorExtenso(ev, anoDe(ctx), idioma), url: '' }).replace(/:\s*$/, '');
+  const assunto = tx(ctx, 'email_assunto', { titulo: ev.titulo });
+  const u = encodeURIComponent(url);
+  const redes = [
+    `<a class="botao botao--rede" href="https://www.facebook.com/sharer/sharer.php?u=${u}" rel="noopener" target="_blank">${icone('facebook')} Facebook</a>`,
+    `<a class="botao botao--rede" href="https://t.me/share/url?url=${u}&amp;text=${encodeURIComponent(textoCurto)}" rel="noopener" target="_blank">${icone('telegram')} Telegram</a>`,
+    `<a class="botao botao--rede" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(textoCurto)}&amp;url=${u}" rel="noopener" target="_blank">${icone('xis')} X</a>`,
+    `<a class="botao botao--rede" href="mailto:?subject=${encodeURIComponent(assunto)}&amp;body=${encodeURIComponent(textoCompartilhar)}">${icone('email')} ${esc(tx(ctx, 'rede_email'))}</a>`,
+  ];
   const acaoPrincipal = ev.link && urlSegura(ev.link)
     ? `<a class="botao botao--sol botao--largo" href="${esc(urlSegura(ev.link))}" rel="noopener" target="_blank">${icone('ingresso')} ${esc(rotuloLink)}</a>`
     : '';
   return `<div class="acoes">
       ${acaoPrincipal}
+      <div class="acoes__minha" data-salvar-bloco hidden>
+        <button type="button" class="botao botao--contorno botao--largo botao--salvar" data-salvar="${esc(ev.id)}" aria-pressed="false">${icone('estrela')} ${esc(tx(ctx, 'salvar_evento'))}</button>
+        <a class="acoes__ver-minha" href="${ctx.inicio || './'}?visao=minha#t-agenda">${esc(tx(ctx, 'ver_minha'))} <span class="contador" data-contador hidden></span></a>
+      </div>
       <p class="acoes__titulo">${esc(tx(ctx, 'adicionar'))}</p>
       <div class="acoes__grupo">
         <a class="botao botao--contorno" href="${esc(linkGoogle(ev, site))}" rel="noopener" target="_blank">${icone('calendario')} ${esc(tx(ctx, 'google_agenda'))}</a>
@@ -546,7 +656,12 @@ function acoesEvento(ctx, ev) {
       <p class="acoes__titulo">${esc(tx(ctx, 'compartilhar'))}</p>
       <div class="acoes__grupo">
         <a class="botao botao--whatsapp" href="https://wa.me/?text=${encodeURIComponent(textoCompartilhar)}" rel="noopener" target="_blank" data-compartilhar data-titulo="${esc(ev.titulo)}" data-texto="${esc(textoCompartilhar)}" data-url="${esc(url)}">${icone('compartilhar')} ${esc(tx(ctx, 'enviar_whatsapp'))}</a>
+        <button type="button" class="botao botao--instagram" data-story="${esc(ev.id)}" hidden>${icone('instagram')} ${esc(tx(ctx, 'story_instagram'))}</button>
         <button type="button" class="botao botao--contorno" data-copiar="${esc(url)}" hidden>${icone('link')} ${esc(tx(ctx, 'copiar_link'))}</button>
+      </div>
+      <p class="acoes__titulo">${esc(tx(ctx, 'divulgar_titulo'))}</p>
+      <div class="acoes__grupo acoes__grupo--redes">
+        ${redes.join('\n        ')}
       </div>
     </div>`;
 }
@@ -608,7 +723,7 @@ ${blocoRelacionados(ctx, relacionados)}`;
     imagem: ev.imagem ? `${ev.imagem}.jpg` : null,
     ogTipo: 'article',
     corpo,
-    cabecaExtra: `<script type="application/ld+json">${jsonEmScript(eventoLd(ctx, ev))}</script>\n`,
+    cabecaExtra: `<script type="application/ld+json">${jsonEmScript(eventoLd(ctx, ev))}</script>\n${passado ? '' : scriptDados(ctx, [ev])}`,
   });
 }
 
@@ -634,7 +749,7 @@ export function paginaAnteriores(ctx, passados) {
       return `<section class="dia" aria-labelledby="mes-${m}">
   <h2 class="dia__titulo" id="mes-${m}">${esc(nome)}</h2>
   <ul class="cartoes">
-${evs.map((ev) => cartao(ctx, ev, { nivel: 3, compacto: true })).join('\n')}
+${evs.map((ev) => cartao(ctx, ev, { nivel: 3, compacto: true, salvar: false })).join('\n')}
   </ul>
 </section>`;
     })
