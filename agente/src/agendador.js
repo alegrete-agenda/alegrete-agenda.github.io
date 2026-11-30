@@ -1,5 +1,6 @@
 // Tarefas periódicas, todas idempotentes (rodar duas vezes não estraga nada):
-//   - a cada 5 min: reenvio ao GitHub do que ficou pendente; lembretes de
+//   - a cada 5 min: reenvio ao GitHub do que ficou pendente; prévias que
+//     entraram no ar (aviso aos operadores) ou falharam (nova tentativa); lembretes de
 //     pedidos parados; pedidos incompletos sem resposta vão aos operadores;
 //   - uma vez por dia (depois da meia-noite de Brasília): regera o site, para
 //     "Hoje" mudar e os eventos que passaram irem para Anteriores;
@@ -56,6 +57,7 @@ export class Agendador {
       await this.reenviarPendente();
       await this.lembrar();
       await this.encaminharIncompletos();
+      await this.agente.conferirPrevias();
       limparAntigos(config.dirTrabalho, 2);
       // Pastas diárias de mídia (o pacote já foi processado há muito) e
       // cartazes de pedidos que ninguém aprovou.
@@ -86,6 +88,8 @@ export class Agendador {
 
   async lembrar() {
     for (const p of this.agente.armazem.pendentes()) {
+      // Sem prévia no ar, ninguém foi avisado ainda: lembrar não faz sentido.
+      if (p.previa && p.previa.aviso_pendente) continue;
       const desde = p.lembrado_em || p.atualizado_em;
       if (idadeHoras(desde) < config.lembreteHoras) continue;
       this.agente.armazem.atualizar(p, { lembrado_em: new Date().toISOString() });
@@ -98,8 +102,7 @@ export class Agendador {
     for (const p of this.agente.armazem.dados.pedidos.filter((x) => x.estado === 'aguardando_autor')) {
       if (idadeHoras(p.atualizado_em) < config.prazoAutorHoras) continue;
       this.agente.armazem.atualizar(p, { estado: 'aguardando_aprovacao' }, { quem: 'sistema', acao: 'encaminhado incompleto' });
-      await this.agente.avisarOperadores(`ℹ️ Quem enviou o pedido nº ${p.numero} não completou as informações em ${config.prazoAutorHoras} h. Ele segue incompleto para a decisão da equipe:`);
-      await this.agente.mostrarPedidoAosOperadores(p);
+      await this.agente.prepararPrevia(p, { antes: `ℹ️ Quem enviou o pedido nº ${p.numero} não completou as informações em ${config.prazoAutorHoras} h. Ele segue incompleto para a decisão da equipe:` });
     }
   }
 }

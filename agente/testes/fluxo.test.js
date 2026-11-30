@@ -26,6 +26,9 @@ function prepararOrigem() {
   const semente = path.join(TMP, 'semente');
   fs.mkdirSync(semente);
   for (const item of ['dados', 'ferramentas', 'assets']) fs.cpSync(path.join(RAIZ_REPO, item), path.join(semente, item), { recursive: true });
+  // Agenda vazia e sem prévias: o teste não depende dos eventos reais do site.
+  fs.writeFileSync(path.join(semente, 'dados', 'eventos.json'), `${JSON.stringify({ versao: 1, eventos: [] }, null, 2)}\n`);
+  fs.rmSync(path.join(semente, 'dados', 'previas.json'), { force: true });
   sh('git', ['init', '-q', '-b', 'main'], semente);
   sh('git', ['add', '-A'], semente);
   sh('git', ['commit', '-qm', 'inicial'], semente);
@@ -118,6 +121,8 @@ before(async () => {
     ALEGRETE_CLAUDE_ESPERA_MS: '10',
     ALEGRETE_CLAUDE_TOKEN_ARQUIVO: path.join(TMP, 'token'),
     ALEGRETE_GITHUB_TOKEN_ARQUIVO: path.join(TMP, 'sem-token'),
+    ALEGRETE_PREVIA_CONFERE: 'local',
+    ALEGRETE_PREVIA_INTERVALO_MS: '50',
   });
   const { Armazem } = await import('../src/armazem.js');
   const { Site } = await import('../src/site.js');
@@ -144,6 +149,16 @@ function mensagem(campos) {
 async function esperarFila() {
   await new Promise((r) => setTimeout(r, 1300));
   await mod.agente.filaPedidos.cauda;
+}
+
+/** Espera o vigia ver a prévia no ar e avisar os operadores. */
+async function esperarPrevia(numero) {
+  for (let i = 0; i < 100; i += 1) {
+    const p = mod.armazem.pedido(numero);
+    if (p.previa && p.previa.no_ar) return p;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  throw new Error(`a prévia do pedido ${numero} não entrou no ar`);
 }
 
 test('conversa comum do grupo é ignorada sem chamar o Claude', async () => {
@@ -179,8 +194,18 @@ test('resposta de quem enviou completa o pedido e ele vai aos operadores', async
   const [p] = mod.armazem.dados.pedidos;
   assert.equal(p.estado, 'aguardando_aprovacao');
   assert.equal(mod.armazem.dados.pedidos.length, 1, 'completou o mesmo pedido, sem criar outro');
+  await esperarPrevia(1);
   const paraGrupo = mod.wa.enviadas.find((m) => m.destino === GRUPO);
   const paraOperador = mod.wa.enviadas.find((m) => m.destino === OPERADOR);
+  assert.match(p.previa.token, /^[a-f0-9]{32}$/);
+  assert.ok(paraOperador.texto.includes(`/previa/${p.previa.token}/`), 'o cartão leva o link único da prévia');
+  assert.ok(!paraGrupo.texto.includes(p.previa.token), 'quem enviou não recebe o link da prévia');
+  const pagina = fs.readFileSync(mod.site.caminho('previa', p.previa.token, 'index.html'), 'utf8');
+  assert.match(pagina, /noindex/);
+  assert.match(pagina, /Festival de Inverno/);
+  assert.ok(!fs.readFileSync(mod.site.caminho('index.html'), 'utf8').includes('Festival de Inverno'), 'a prévia não aparece na lista');
+  const log = execFileSync('git', ['--git-dir', path.join(TMP, 'origem.git'), 'log', '--oneline', '-1'], { encoding: 'utf8' });
+  assert.match(log, /Prévia do pedido #1/, 'a prévia foi enviada ao "GitHub" antes do aviso');
   assert.match(paraGrupo.texto, /pedido nº 1/);
   assert.match(paraOperador.texto, /Pedido #1/);
   assert.match(paraOperador.texto, /aprovar 1/);
@@ -208,6 +233,8 @@ test('aprovação do operador publica no site, envia ao "GitHub" e avisa todos',
   const eventos = mod.site.lerEventos();
   assert.equal(eventos.length, 1);
   assert.equal(eventos[0].id, 'festival-de-inverno-2099-07-10');
+  assert.ok(!fs.existsSync(mod.site.caminho('previa', p.previa.token)), 'aprovado, a prévia sai do site');
+  assert.deepEqual(mod.site.lerPrevias(), []);
   assert.ok(!('traducoes' in eventos[0]), 'sem tradução, o evento é publicado mesmo assim (o site mostra o português)');
   assert.ok(fs.existsSync(mod.site.caminho('eventos', 'festival-de-inverno-2099-07-10', 'index.html')));
   const log = execFileSync('git', ['--git-dir', path.join(TMP, 'origem.git'), 'log', '--oneline', '-1'], { encoding: 'utf8' });
@@ -270,6 +297,7 @@ test('análise com traduções: o cartão avisa e o evento aprovado vai ao site 
   await esperarFila();
   const pedido = mod.armazem.dados.pedidos.find((p) => p.evento.titulo === RODEIO.titulo);
   assert.equal(pedido.estado, 'aguardando_aprovacao');
+  await esperarPrevia(pedido.numero);
   const cartao = mod.wa.enviadas.find((m) => m.destino === OPERADOR && /Pedido #/.test(m.texto));
   assert.match(cartao.texto, /Traduções em espanhol e inglês preparadas/);
   assert.ok(!cartao.texto.includes('Rodeo Criollo'), 'o cartão não despeja o texto traduzido');
@@ -317,4 +345,36 @@ test('tradução com algo de formato de credencial bloqueia o pedido inteiro', a
   const alerta = mod.wa.enviadas.find((m) => m.destino === OPERADOR);
   assert.match(alerta.texto, /pedido bloqueado/);
   assert.ok(!alerta.texto.includes('ghp_'));
+});
+
+test('aviso aos operadores só sai depois que a prévia está no ar', async () => {
+  fs.writeFileSync(path.join(respostas, 'analise.json'), JSON.stringify({
+    tipo: 'novo_evento', evento: { ...EVENTO, titulo: 'Sarau na Praça', data_inicio: '2099-09-09' }, evento_existente_id: null, cartaz: null,
+    faltando: [], resumo_para_operadores: 'ok', alertas: [],
+  }));
+  const original = mod.agente.previaNoAr.bind(mod.agente);
+  let noAr = false;
+  mod.agente.previaNoAr = async (previa) => noAr && original(previa);
+  try {
+    mod.wa.enviadas.length = 0;
+    mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: '5555933332222', autorNome: 'Dora', texto: 'Sarau na Praça dia 9 de setembro de 2099, 19h' }));
+    await esperarFila();
+    await new Promise((r) => setTimeout(r, 300));
+    const pedido = mod.armazem.dados.pedidos.find((p) => p.evento.titulo === 'Sarau na Praça');
+    assert.ok(pedido.previa.aviso_pendente);
+    assert.ok(!mod.wa.enviadas.some((m) => m.destino === OPERADOR && /Pedido #/.test(m.texto)), 'nada aos operadores antes de a prévia estar no ar');
+    noAr = true;
+    await mod.agente.conferirPrevias();
+    const cartoes = mod.wa.enviadas.filter((m) => m.destino === OPERADOR && /Pedido #/.test(m.texto));
+    assert.equal(cartoes.length, 1);
+    assert.ok(cartoes[0].texto.includes(pedido.previa.url));
+    await mod.agente.conferirPrevias();
+    assert.equal(mod.wa.enviadas.filter((m) => m.destino === OPERADOR && /Pedido #/.test(m.texto)).length, 1, 'avisa uma vez só');
+
+    await mod.agente.operadorComandos.executar({ nome: 'Operadora', whatsapp: OPERADOR }, { texto: `rejeitar ${pedido.numero} fora do perfil` });
+    assert.ok(!fs.existsSync(mod.site.caminho('previa', pedido.previa.token)), 'rejeitado, a prévia sai do site');
+    assert.ok(!mod.site.lerPrevias().some((x) => x.token === pedido.previa.token));
+  } finally {
+    mod.agente.previaNoAr = original;
+  }
 });

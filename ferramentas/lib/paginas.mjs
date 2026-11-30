@@ -602,6 +602,17 @@ function avisosEvento(ctx, ev, passado) {
   return avisos;
 }
 
+/** Faixa da prévia: avisa que não está publicada e, com o número da Agenda, traz os botões de decisão. */
+function avisoPrevia(ctx, previa) {
+  const numero = String(previa.whatsapp || (ctx.site.divulgacao && ctx.site.divulgacao.whatsapp) || '').replace(/\D/g, '');
+  const acao = (rotulo, texto, classe) => `<a class="botao ${classe}" href="https://wa.me/${numero}?text=${encodeURIComponent(texto)}" rel="noopener">${esc(rotulo)}</a>`;
+  const botoes = numero
+    ? `<p class="previa__acoes">${acao(tx(ctx, 'previa_aprovar'), `aprovar ${previa.numero}`, 'botao--sol')} ${acao(tx(ctx, 'previa_ajustar'), `editar ${previa.numero} `, 'botao--contorno')} ${acao(tx(ctx, 'previa_rejeitar'), `rejeitar ${previa.numero} `, 'botao--contorno')}</p>`
+    : '';
+  return `<div class="aviso aviso--previa" role="note"><p><strong>${esc(tx(ctx, 'previa_aviso', { numero: previa.numero }))}</strong></p><p>${esc(tx(ctx, 'previa_instrucao', { numero: previa.numero }))}</p>${botoes}</div>
+      `;
+}
+
 function linkMapa(site, ev, lugar) {
   const busca = encodeURIComponent([...lugar, `${site.cidade} - ${site.estado}`].join(', '));
   return urlSegura(ev.local.mapa) || `https://www.google.com/maps/search/?api=1&query=${busca}`;
@@ -678,7 +689,7 @@ ${relacionados.map((r) => cartao(ctx, r, { nivel: 3, compacto: true })).join('\n
 </section>`;
 }
 
-export function paginaEvento(ctx, ev, relacionados) {
+export function paginaEvento(ctx, ev, relacionados, previa = null) {
   const { inicio, idioma } = ctx;
   const cat = categoriaDe(ctx, ev.categoria);
   const passado = diferencaDias(ctx.hoje, ultimoDia(ev)) < 0;
@@ -700,19 +711,34 @@ export function paginaEvento(ctx, ev, relacionados) {
   </div>
   <div class="faixa evento__grade">
     <div class="evento__principal">
-      ${avisosEvento(ctx, ev, passado).join('\n      ')}
+      ${previa ? avisoPrevia(ctx, previa) : ''}${avisosEvento(ctx, ev, passado).join('\n      ')}
       <figure class="evento__figura${ev.imagem ? '' : ' evento__figura--vazia'}">${imagemEvento(ctx, ev, { classe: 'evento__img', carregar: 'eager', tamanhos: '(min-width: 64em) 40rem, 100vw' })}</figure>
     </div>
     <aside class="evento__lado" aria-label="${esc(tx(ctx, 'info_evento'))}">
       <dl class="ficha">
         ${fichaDoEvento(ctx, ev).join('\n        ')}
       </dl>
-      ${passado ? '' : acoesEvento(ctx, ev)}
+      ${passado || previa ? '' : acoesEvento(ctx, ev)}
     </aside>
     ${ev.descricao ? `<div class="evento__texto"${lang('descricao')}>${paragrafos(ev.descricao)}</div>` : ''}
   </div>
 </article>
-${blocoRelacionados(ctx, relacionados)}`;
+${previa ? '' : blocoRelacionados(ctx, relacionados)}`;
+
+  if (previa) {
+    // Prévia não listada: só abre com o link, fica fora de buscadores e não
+    // leva dados estruturados nem a lista de salvar (o evento ainda não existe).
+    return layout(ctx, {
+      tipo: 'evento',
+      menu: null,
+      caminho: `previa/${previa.token}/`,
+      semAlternativas: true,
+      titulo: ev.titulo,
+      descricao: tx(ctx, 'previa_aviso', { numero: previa.numero }),
+      corpo,
+      cabecaExtra: `<meta name="robots" content="noindex, nofollow, noarchive">\n<meta name="agenda-previa" content="${esc(previa.revisao)}">\n`,
+    });
+  }
 
   return layout(ctx, {
     tipo: 'evento',

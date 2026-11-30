@@ -1803,6 +1803,25 @@ p {
   color: var(--alerta-texto);
 }
 
+/* Prévia não listada de um pedido, para os operadores conferirem e decidirem. */
+.aviso--previa {
+  background: var(--alerta-fundo);
+  color: var(--alerta-texto);
+  border-left: 4px solid var(--ouro);
+}
+
+.aviso--previa p {
+  margin: 0 0 0.5rem;
+}
+
+.previa__acoes {
+  margin: 0.75rem 0 0;
+}
+
+.previa__acoes .botao {
+  margin: 0 0.5rem 0.5rem 0;
+}
+
 .relacionados {
   padding: 2rem 0 3rem;
   background: var(--superficie-2);

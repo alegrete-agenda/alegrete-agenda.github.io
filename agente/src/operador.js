@@ -172,6 +172,7 @@ export class ComandosOperador {
     if (!p) return null;
     if (p.estado === 'publicado') return this.responder(op, `O pedido nº ${numero} já foi publicado. Para tirar do site: *remover evento ${p.codigo}*.`);
     this.armazem.atualizar(p, { estado: 'rejeitado', motivo: motivo || null }, { quem: op.nome, acao: 'rejeitado', detalhe: motivo });
+    await this.agente.descartarPrevia(p).catch((e) => this.agente.alertarErro(`remoção da prévia do pedido nº ${numero}`, e));
     await this.agente.avisarOperadores(`❌ Pedido nº ${numero} ("${p.evento.titulo}") rejeitado por ${op.nome}${motivo ? `: ${motivo}` : '.'}`);
     if (!this.agente.operadorDe(p.origem.autor)) {
       await this.agente.responderAutor(p.origem, `Olá! O pedido nº ${numero} ("${p.evento.titulo}") não foi publicado na Agenda${motivo ? `: ${motivo}` : '.'}\nSe quiser, mande as informações de novo com os ajustes.`);
@@ -188,8 +189,8 @@ export class ComandosOperador {
     const evento = comTraducoes(normalizar({ ...p.evento, ...r.evento, traducoes: r.evento.traducoes || null, id: p.evento.id }));
     const faltas = problemas(evento, this.site.categorias());
     this.armazem.atualizar(p, { evento, problemas: faltas, estado: 'aguardando_aprovacao' }, { quem: op.nome, acao: 'editado', detalhe: instrucao });
-    await this.responder(op, `✏️ ${r.explicacao}`);
-    return this.agente.mostrarPedidoAosOperadores(p, { so: op.whatsapp });
+    await this.responder(op, `✏️ ${r.explicacao}\nAtualizando a prévia; mando o link assim que ela estiver no ar.`);
+    return this.agente.prepararPrevia(p, { so: op.whatsapp });
   }
 
   ver(op, numero) {

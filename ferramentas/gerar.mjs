@@ -17,7 +17,7 @@ import process from 'node:process';
 import { Buffer } from 'node:buffer';
 import { fileURLToPath } from 'node:url';
 import { hojeNoFuso, somarDias, diferencaDias, dataValida } from './lib/datas.mjs';
-import { validarLista, estaPorVir, comparar, ultimoDia, localizar } from './lib/eventos.mjs';
+import { validarLista, estaPorVir, comparar, ultimoDia, localizar, normalizar } from './lib/eventos.mjs';
 import { paginaInicio, paginaEvento, paginaAnteriores, paginaDivulgue, pagina404, urlPagina } from './lib/paginas.mjs';
 import { IDIOMAS, PREFIXO, CODIGO } from './lib/i18n.mjs';
 import { periodoPorExtenso } from './lib/datas.mjs';
@@ -193,6 +193,50 @@ function limparOrfaos(saida, ids, contagem) {
   }
 }
 
+// Prévias não listadas dos pedidos: dados/previas.json, uma página em
+// previa/<token>/ para cada uma. Ficam fora de listas, sitemap, feed, .ics e
+// API; o token longo e aleatório é a única forma de chegar a elas.
+const RE_TOKEN = /^[a-f0-9]{32}$/;
+const MARCA_PREVIA = 'class="aviso aviso--previa"';
+
+function lerPrevias(opcoes) {
+  if (opcoes.previas) return opcoes.previas;
+  if (opcoes.exemplos || opcoes.brutos) return [];
+  const arquivo = path.join(RAIZ, 'dados', 'previas.json');
+  return fs.existsSync(arquivo) ? lerJson(arquivo).previas || [] : [];
+}
+
+function gerarPrevias(base, previas, saida, contagem) {
+  const tokens = new Set();
+  const falhas = [];
+  for (const p of previas) {
+    if (!p || !RE_TOKEN.test(String(p.token)) || !p.evento) {
+      falhas.push({ token: p && p.token, erro: 'prévia sem token válido ou sem evento' });
+      continue;
+    }
+    tokens.add(p.token);
+    try {
+      // Rascunho pode estar incompleto: a página sai mesmo assim, para a equipe decidir.
+      const ev = localizar(normalizar({ ...p.evento, id: p.evento.id || `previa-${p.token}` }), 'pt');
+      const ctx = { ...base, idioma: 'pt', ...caminhos('pt', 2) };
+      const html = paginaEvento(ctx, ev, [], { token: p.token, numero: p.numero, revisao: p.revisao || '', whatsapp: p.whatsapp || null });
+      gravar(path.join(saida, 'previa', p.token, 'index.html'), html, contagem);
+    } catch (erro) {
+      falhas.push({ token: p.token, erro: erro.message });
+    }
+  }
+  const pasta = path.join(saida, 'previa');
+  if (fs.existsSync(pasta)) {
+    for (const nome of fs.readdirSync(pasta)) {
+      const indice = path.join(pasta, nome, 'index.html');
+      if (tokens.has(nome) || !fs.existsSync(indice) || !fs.readFileSync(indice, 'utf8').includes(MARCA_PREVIA)) continue;
+      fs.rmSync(path.join(pasta, nome), { recursive: true, force: true });
+      contagem.removidos += 1;
+    }
+  }
+  return falhas;
+}
+
 function copiarRecursos(saida) {
   for (const pasta of ['assets', 'img']) {
     const origem = path.join(RAIZ, pasta);
@@ -260,6 +304,7 @@ export function gerar(opcoes) {
   for (const idioma of IDIOMAS) {
     gerarIdioma({ ...base, idioma }, { saida, eventos, futuros, passados, categoriasUsadas }, contagem);
   }
+  const falhasPrevias = gerarPrevias(base, lerPrevias(opcoes), saida, contagem);
   gravar(path.join(saida, '404.html'), pagina404({ ...base, idioma: 'pt', raiz: '/', inicio: '/' }), contagem);
   gravar(path.join(saida, 'sitemap.xml'), sitemap({ site }, eventos), contagem);
   gravar(path.join(saida, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`, contagem);
@@ -270,7 +315,7 @@ export function gerar(opcoes) {
   // Só regrava a API quando a lista muda (o campo gerado_em mudaria a cada execução).
   const anterior = fs.existsSync(apiArquivo) ? JSON.parse(fs.readFileSync(apiArquivo, 'utf8')) : null;
   if (!anterior || JSON.stringify(anterior.eventos) !== JSON.stringify(JSON.parse(api).eventos)) gravar(apiArquivo, api, contagem);
-  return { erros: [], total: eventos.length, futuros: futuros.length, passados: passados.length, ...contagem, saida };
+  return { erros: [], total: eventos.length, futuros: futuros.length, passados: passados.length, falhasPrevias, ...contagem, saida };
 }
 
 function principal() {
@@ -291,6 +336,7 @@ function principal() {
     if (opcoes.verificar) console.log(`OK: ${r.total} eventos válidos.`);
     else console.log(`OK: ${r.total} eventos (${r.futuros} por vir, ${r.passados} anteriores); ${r.gravados} arquivos gravados, ${r.removidos} páginas removidas em ${r.saida}.`);
   }
+  for (const f of r.falhasPrevias || []) console.error(`prévia ${f.token}: ${f.erro}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) principal();

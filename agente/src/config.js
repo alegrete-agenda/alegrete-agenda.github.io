@@ -53,6 +53,13 @@ export const config = {
   gitEmail: env.ALEGRETE_GIT_EMAIL || 'agenda-alegrete@users.noreply.github.com',
   githubToken: lerSegredo(env.ALEGRETE_GITHUB_TOKEN_ARQUIVO || '/run/secrets/github_token'),
   siteUrl: env.ALEGRETE_SITE_URL || 'https://alegrete-agenda.github.io',
+  portaHost: inteiro(env.ALEGRETE_PORTA_HOST, 8098),
+  // Prévia dos pedidos: como conferir que entrou no ar ('url' no GitHub
+  // Pages; 'local' na cópia do site, no modo teste) e de quanto em quanto tempo.
+  previaConfere: env.ALEGRETE_PREVIA_CONFERE || (env.ALEGRETE_MODO === 'real' ? 'url' : 'local'),
+  previaIntervaloMs: inteiro(env.ALEGRETE_PREVIA_INTERVALO_MS, 15000),
+  previaTentativas: inteiro(env.ALEGRETE_PREVIA_TENTATIVAS, 40),
+  previaAtrasoMinutos: inteiro(env.ALEGRETE_PREVIA_ATRASO_MINUTOS, 30),
 
   claudeModelo: env.ALEGRETE_CLAUDE_MODELO || 'claude-opus-5-5',
   claudeEsforco: env.ALEGRETE_CLAUDE_ESFORCO || 'medium',

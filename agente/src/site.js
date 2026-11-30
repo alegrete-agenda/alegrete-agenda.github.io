@@ -96,6 +96,71 @@ export class Site {
     return JSON.parse(fs.readFileSync(this.caminho('dados', 'eventos.json'), 'utf8')).eventos;
   }
 
+  lerPrevias() {
+    const arquivo = this.caminho('dados', 'previas.json');
+    return fs.existsSync(arquivo) ? JSON.parse(fs.readFileSync(arquivo, 'utf8')).previas || [] : [];
+  }
+
+  #gravarPrevias(previas) {
+    const destino = this.caminho('dados', 'previas.json');
+    fs.writeFileSync(`${destino}.part`, `${JSON.stringify({ versao: 1, previas }, null, 2)}\n`);
+    fs.renameSync(`${destino}.part`, destino);
+  }
+
+  /** Tira a prévia da lista e apaga o cartaz dela (a página some na geração seguinte). */
+  #tirarPrevia(token) {
+    if (!token) return;
+    const previas = this.lerPrevias();
+    if (previas.some((p) => p.token === token)) this.#gravarPrevias(previas.filter((p) => p.token !== token));
+    for (const ext of ['.jpg', '.webp', '-640.webp']) fs.rmSync(this.caminho('img', 'eventos', `previa-${token}${ext}`), { force: true });
+  }
+
+  async #desfazer() {
+    await git(['checkout', '--', '.']);
+    await git(['clean', '-fdq', '--', 'img', 'eventos', 'previa', 'dados/previas.json']);
+  }
+
+  /**
+   * Grava (ou troca) a prévia não listada de um pedido em previa/<token>/ e
+   * publica. `converter(origem, destinoBase)` prepara o cartaz.
+   */
+  publicarPrevia({ token, numero, revisao, evento, cartaz, whatsapp }, converter, mensagem) {
+    return emSerie(async () => {
+      await this.sincronizar();
+      const ev = { ...evento };
+      delete ev.imagem;
+      try {
+        if (cartaz && fs.existsSync(cartaz)) {
+          const dim = await converter(cartaz, this.caminho('img', 'eventos', `previa-${token}`));
+          Object.assign(ev, { imagem: `img/eventos/previa-${token}`, imagem_largura: dim.largura, imagem_altura: dim.altura });
+        }
+        const previas = this.lerPrevias().filter((p) => p.token !== token);
+        this.#gravarPrevias([...previas, { token, numero, revisao, whatsapp: whatsapp || null, evento: ev }]);
+        const saida = await this.gerar();
+        if (saida.includes(`prévia ${token}:`)) throw new Error(`o gerador não montou a prévia: ${saida.slice(0, 300)}`);
+      } catch (e) {
+        await this.#desfazer();
+        throw e;
+      }
+      return this.#commitEEnviar(mensagem);
+    });
+  }
+
+  /** Remove a prévia de um pedido decidido (rejeitado) e publica. */
+  descartarPrevia(token, mensagem) {
+    return emSerie(async () => {
+      await this.sincronizar();
+      this.#tirarPrevia(token);
+      try {
+        await this.gerar();
+      } catch (e) {
+        await this.#desfazer();
+        throw e;
+      }
+      return this.#commitEEnviar(mensagem);
+    });
+  }
+
   #gravarEventos(eventos) {
     const destino = this.caminho('dados', 'eventos.json');
     const conteudo = `${JSON.stringify({ versao: 1, eventos }, null, 2)}\n`;
@@ -105,8 +170,9 @@ export class Site {
 
   async gerar(dir = this.dir) {
     try {
-      const { stdout } = await exec('node', ['ferramentas/gerar.mjs'], { cwd: dir, timeout: 120000 });
-      return stdout.trim();
+      // A saída de erro traz as prévias que não puderam ser montadas.
+      const { stdout, stderr } = await exec('node', ['ferramentas/gerar.mjs'], { cwd: dir, timeout: 120000 });
+      return `${stdout}\n${stderr}`.trim();
     } catch (e) {
       throw new Error(`o gerador do site recusou os dados: ${(e.stderr || e.message).trim().slice(0, 600)}`, { cause: e });
     }
@@ -116,17 +182,18 @@ export class Site {
    * Aplica uma mudança nos eventos e publica. `mutacao(eventos)` devolve a
    * nova lista. Em erro de geração, tudo volta ao estado anterior.
    */
-  alterarEventos(mutacao, mensagem) {
+  alterarEventos(mutacao, mensagem, { tirarPrevia = null } = {}) {
     return emSerie(async () => {
       await this.sincronizar();
       const antes = this.lerEventos();
       const depois = await mutacao(structuredClone(antes));
       this.#gravarEventos(depois);
+      // Pedido aprovado: a prévia sai no mesmo commit em que o evento entra.
+      this.#tirarPrevia(tirarPrevia);
       try {
         await this.gerar();
       } catch (e) {
-        await git(['checkout', '--', '.']);
-        await git(['clean', '-fdq', '--', 'img', 'eventos']);
+        await this.#desfazer();
         throw e;
       }
       return this.#commitEEnviar(mensagem);

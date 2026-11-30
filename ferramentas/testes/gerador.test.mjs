@@ -237,3 +237,27 @@ test('minha agenda: estrela nos cartões por vir, dados para o navegador e botõ
   assert.match(inicio, /window\.location\.search \+ window\.location\.hash/);
   fs.rmSync(saida, { recursive: true, force: true });
 });
+
+test('prévia não listada: página com noindex, fora de listas, sitemap, feed e API', () => {
+  const saida = pastaTemporaria();
+  const token = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
+  const rascunho = { titulo: 'Sarau de prévia', categoria: 'cultura', data_inicio: '2026-12-20', hora_inicio: '19:00', local: { nome: 'Casa de Cultura' } };
+  const previas = [{ token, numero: 7, revisao: 'r1', evento: rascunho }, { token: '../fuga', numero: 8, evento: rascunho }];
+  const r = gerar({ saida, hoje: '2026-12-01', brutos: [evento()], previas, silencioso: true });
+  assert.deepEqual(r.erros, []);
+  assert.equal(r.falhasPrevias.length, 1, 'token inválido é recusado, sem gravar fora da pasta');
+  const html = fs.readFileSync(path.join(saida, 'previa', token, 'index.html'), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex, nofollow, noarchive">/);
+  assert.match(html, /<meta name="agenda-previa" content="r1">/);
+  assert.match(html, /Prévia do pedido nº 7/);
+  assert.match(html, /aprovar 7/);
+  assert.ok(!html.includes('application/ld+json'), 'sem dados estruturados de evento');
+  for (const arquivo of ['index.html', 'sitemap.xml', 'feed.xml', 'agenda.ics', path.join('api', 'eventos.json'), path.join('es', 'index.html')]) {
+    const conteudo = fs.readFileSync(path.join(saida, arquivo), 'utf8');
+    assert.ok(!conteudo.includes('Sarau de prévia') && !conteudo.includes(token), `${arquivo} não lista a prévia`);
+  }
+  assert.ok(!fs.existsSync(path.join(saida, 'fuga')));
+  // Decidido o pedido, a prévia sai da lista e a página some na geração seguinte.
+  gerar({ saida, hoje: '2026-12-01', brutos: [evento()], previas: [], silencioso: true });
+  assert.ok(!fs.existsSync(path.join(saida, 'previa', token)));
+});

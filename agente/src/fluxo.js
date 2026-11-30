@@ -1,10 +1,12 @@
 // Fluxo dos pedidos de divulgação:
 //   mensagens do grupo -> pacote -> Claude monta o rascunho ->
-//   (falta algo? pergunta a quem enviou) -> cartão para os operadores ->
-//   aprovação -> publicação no site -> aviso a quem enviou e aos operadores.
-// Nada é publicado sem a aprovação de um operador.
+//   (falta algo? pergunta a quem enviou) -> prévia não listada no site
+//   (previa/<token>/) -> quando ela está no ar, cartão com o link para os
+//   operadores -> aprovação -> publicação no site -> aviso a quem enviou e
+//   aos operadores. Nada é publicado sem a aprovação de um operador.
 
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { config, lerSetup } from './config.js';
 import { log } from './registro.js';
@@ -286,13 +288,119 @@ export class Agente {
       // ao grupo texto fixo do agente.
       await this.responderAutor(origem, `Obrigado! Recebemos ${tipo} (pedido nº ${pedido.numero}). A equipe da Agenda vai conferir e avisamos aqui quando for publicado.`);
     }
-    await this.mostrarPedidoAosOperadores(pedido);
+    await this.prepararPrevia(pedido);
   }
 
   async mostrarPedidoAosOperadores(pedido, { so = null } = {}) {
-    const texto = cartaoPedido(pedido, this.site.nomeCategoria(pedido.evento.categoria));
+    let texto = cartaoPedido(pedido, this.site.nomeCategoria(pedido.evento.categoria));
+    const previa = pedido.previa;
+    if (previa && previa.no_ar) texto += `\n\n🔎 Prévia (não listada, só com este link):\n${previa.url}`;
+    else if (previa) texto += '\n\n⏳ A prévia ainda está entrando no ar.';
     if (so) return this.enviar(so, texto, { imagem: pedido.cartaz });
     return this.avisarOperadores(texto, { imagem: pedido.cartaz });
+  }
+
+  // ------------------------------------------------------------ prévia
+
+  urlPrevia(token) {
+    if (config.modo !== 'real') return `http://127.0.0.1:${config.portaHost}/previa/previa/${token}/`;
+    return `${config.siteUrl}/previa/${token}/`;
+  }
+
+  /**
+   * Grava a prévia não listada do pedido (nova ou atualizada) e publica. O
+   * aviso aos operadores só sai quando ela estiver de fato no ar
+   * (conferirPrevias). `so`: só um operador recebe (edição); `antes`: texto
+   * que vai junto, antes do cartão.
+   */
+  async prepararPrevia(pedido, { so = null, antes = null } = {}) {
+    const token = (pedido.previa && pedido.previa.token) || crypto.randomBytes(16).toString('hex');
+    const revisao = `${pedido.numero}-${Date.now().toString(36)}`;
+    const previa = { token, revisao, url: this.urlPrevia(token), no_ar: false, aviso_pendente: true, so, antes, desde: new Date().toISOString(), atraso_avisado: false, erro: null };
+    this.armazem.atualizar(pedido, { previa });
+    try {
+      await this.site.publicarPrevia(
+        { token, numero: pedido.numero, revisao, evento: pedido.evento, cartaz: pedido.cartaz, whatsapp: config.whatsappNumero },
+        converterCartaz,
+        `Prévia do pedido #${pedido.numero}: ${pedido.evento.titulo || 'sem título'}`,
+      );
+    } catch (e) {
+      // Fica marcada para nova tentativa no próximo ciclo do agendador.
+      this.armazem.atualizar(pedido, { previa: { ...previa, erro: e.message } });
+      await this.alertarErro(`prévia do pedido nº ${pedido.numero}`, e);
+      return;
+    }
+    this.vigiarPrevia(pedido.numero);
+  }
+
+  /** A prévia já responde com a revisão atual? (no GitHub Pages ou, no modo teste, na cópia local) */
+  async previaNoAr(previa) {
+    if (config.previaConfere === 'local') {
+      const arquivo = this.site.caminho('previa', previa.token, 'index.html');
+      return fs.existsSync(arquivo) && fs.readFileSync(arquivo, 'utf8').includes(`content="${previa.revisao}"`);
+    }
+    try {
+      const r = await fetch(`${previa.url}?v=${encodeURIComponent(previa.revisao)}`, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
+      return r.ok && (await r.text()).includes(`content="${previa.revisao}"`);
+    } catch {
+      return false;
+    }
+  }
+
+  /** Confere de tempos em tempos, por alguns minutos, até a prévia entrar no ar. */
+  vigiarPrevia(numero) {
+    let tentativas = 0;
+    const passo = async () => {
+      tentativas += 1;
+      const p = this.armazem.pedido(numero);
+      if (!p || !p.previa || !p.previa.aviso_pendente) return;
+      await this.conferirPrevia(p).catch((e) => log.aviso(`prévia ${numero}:`, e.message));
+      const ainda = this.armazem.pedido(numero);
+      if (ainda && ainda.previa && ainda.previa.aviso_pendente && tentativas < config.previaTentativas) setTimeout(passo, config.previaIntervaloMs).unref();
+    };
+    setTimeout(passo, Math.min(config.previaIntervaloMs, 2000)).unref();
+  }
+
+  /** Uma conferência: se a prévia está no ar, avisa (uma vez só); se demora demais, alerta. */
+  async conferirPrevia(pedido) {
+    const previa = pedido.previa;
+    if (!previa || !previa.aviso_pendente || pedido.estado !== 'aguardando_aprovacao') return false;
+    if (previa.erro) {
+      await this.prepararPrevia(pedido, { so: previa.so, antes: previa.antes });
+      return false;
+    }
+    if (!(await this.previaNoAr(previa))) {
+      const minutos = (Date.now() - new Date(previa.desde).getTime()) / 60000;
+      if (minutos >= config.previaAtrasoMinutos && !previa.atraso_avisado) {
+        this.armazem.atualizar(pedido, { previa: { ...previa, atraso_avisado: true } });
+        await this.avisarOperadores(`⏳ A prévia do pedido nº ${pedido.numero} ainda não apareceu no site depois de ${Math.round(minutos)} min. O aviso com o link sai assim que ela entrar no ar; se demorar mais, confira o GitHub Pages e ./run_docker.sh status.`);
+      }
+      return false;
+    }
+    // Releitura depois da espera: outra conferência pode ter avisado antes.
+    const atual = this.armazem.pedido(pedido.numero);
+    if (!atual.previa || !atual.previa.aviso_pendente || atual.previa.revisao !== previa.revisao) return false;
+    this.armazem.atualizar(atual, { previa: { ...atual.previa, no_ar: true, aviso_pendente: false } });
+    if (previa.antes) {
+      if (previa.so) await this.enviar(previa.so, previa.antes);
+      else await this.avisarOperadores(previa.antes);
+    }
+    await this.mostrarPedidoAosOperadores(atual, { so: previa.so });
+    return true;
+  }
+
+  /** Pedidos com aviso de prévia pendente (chamado pelo agendador; sobrevive a reinícios). */
+  async conferirPrevias() {
+    for (const p of this.armazem.dados.pedidos.filter((x) => x.previa && x.previa.aviso_pendente && x.estado === 'aguardando_aprovacao')) {
+      await this.conferirPrevia(p);
+    }
+  }
+
+  /** Pedido rejeitado: a prévia sai do site. */
+  async descartarPrevia(pedido) {
+    if (!pedido.previa) return;
+    await this.site.descartarPrevia(pedido.previa.token, `Remove a prévia do pedido #${pedido.numero}`);
+    this.armazem.atualizar(pedido, { previa: { ...pedido.previa, no_ar: false, aviso_pendente: false, removida: true } });
   }
 
   // ------------------------------------------------------------ publicação
@@ -320,8 +428,9 @@ export class Agente {
       }
       publicado = ev;
       return anterior ? eventos.map((x) => (x.id === ev.id ? ev : x)) : [...eventos, ev];
-    }, `${pedido.tipo === 'alteracao' ? 'Altera' : 'Publica'} evento: ${pedido.evento.titulo} (pedido #${pedido.numero}, aprovado por ${operador.nome})`);
-    this.armazem.atualizar(pedido, { estado: 'publicado', evento: publicado, codigo: publicado.codigo, commit: r.commit }, { quem: operador.nome, acao: 'aprovado e publicado' });
+    }, `${pedido.tipo === 'alteracao' ? 'Altera' : 'Publica'} evento: ${pedido.evento.titulo} (pedido #${pedido.numero}, aprovado por ${operador.nome})`, { tirarPrevia: pedido.previa ? pedido.previa.token : null });
+    const previa = pedido.previa ? { ...pedido.previa, no_ar: false, aviso_pendente: false, removida: true } : null;
+    this.armazem.atualizar(pedido, { estado: 'publicado', evento: publicado, codigo: publicado.codigo, commit: r.commit, previa }, { quem: operador.nome, acao: 'aprovado e publicado' });
     return { evento: publicado, enviado: r.enviado };
   }
 
