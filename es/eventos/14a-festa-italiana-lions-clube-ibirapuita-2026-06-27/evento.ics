@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:14ª Fiesta Italiana del Lions Club Alegrete Ibirapuitã
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:14a-festa-italiana-lions-clube-ibirapuita-2026-06-27@agenda.alegrete.or
+ g
+DTSTAMP:20261129T000000Z
+DTSTART:20260627T223000Z
+DURATION:PT2H
+SUMMARY:14ª Fiesta Italiana del Lions Club Alegrete Ibirapuitã
+LOCATION:Lions Clube Alegrete Ibirapuitã\, Alegrete - RS
+DESCRIPTION:Mais informações: https://agenda.alegrete.org/es/eventos/14a-
+ festa-italiana-lions-clube-ibirapuita-2026-06-27/
+URL:https://agenda.alegrete.org/es/eventos/14a-festa-italiana-lions-clube-i
+ birapuita-2026-06-27/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

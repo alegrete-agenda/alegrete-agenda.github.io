@@ -383,6 +383,7 @@ ${listaPorDia(ctx, futuros)}
     ${blocoVazio(ctx, total)}
   </div>
 </section>
+${blocoConheca(ctx)}
 ${chamada(ctx)}`;
 
   const listaLd = {
@@ -397,6 +398,31 @@ ${chamada(ctx)}`;
     corpo,
     cabecaExtra: `<script type="application/ld+json">${jsonEmScript(listaLd)}</script>\n`,
   });
+}
+
+/** Link do portal de turismo da cidade (alegrete.org), no idioma da página. */
+function urlTurismo(ctx, caminho = '') {
+  const base = urlSegura(ctx.site.portal_turismo).replace(/\/+$/, '');
+  return `${base}/${caminho}${ctx.idioma === 'pt' ? '' : `?lang=${ctx.idioma}`}`;
+}
+
+/** Faixa de divulgação do alegrete.org: mais informações sobre a cidade. */
+function blocoConheca(ctx) {
+  if (!ctx.site.portal_turismo) return '';
+  const { cidade } = ctx.site;
+  return `<section class="conheca" aria-labelledby="t-conheca">
+  <div class="faixa conheca__grade">
+    <div>
+      <p class="conheca__sobretitulo">${esc(tx(ctx, 'conheca_sobretitulo'))}</p>
+      <h2 id="t-conheca" class="conheca__titulo">${esc(tx(ctx, 'conheca_titulo', { cidade }))}</h2>
+      <p>${esc(tx(ctx, 'conheca_texto', { cidade }))}</p>
+    </div>
+    <p class="conheca__acoes">
+      <a class="botao botao--sol" href="${esc(urlTurismo(ctx))}" rel="noopener" target="_blank">${esc(tx(ctx, 'conheca_botao'))} ${icone('seta')}</a>
+      <a class="conheca__link" href="${esc(urlTurismo(ctx, 'eventos.html'))}" rel="noopener" target="_blank">${esc(tx(ctx, 'conheca_eventos'))}</a>
+    </p>
+  </div>
+</section>`;
 }
 
 function chamada(ctx) {
@@ -621,7 +647,8 @@ ${evs.map((ev) => cartao(ctx, ev, { nivel: 3, compacto: true })).join('\n')}
 </div>
 <div class="faixa lista lista--anteriores">
 ${blocos || `<p class="vazio__titulo">${esc(tx(ctx, 'anteriores_vazio'))}</p>`}
-</div>`;
+</div>
+${blocoConheca(ctx)}`;
   return layout(ctx, { tipo: 'anteriores', menu: 'anteriores', caminho: 'anteriores/', titulo: tx(ctx, 'anteriores_titulo'), corpo });
 }
 

@@ -1389,6 +1389,70 @@ p {
   margin: 0.5rem 0;
 }
 
+/* Faixa de divulgação do alegrete.org (portal de turismo da cidade). */
+.conheca {
+  background: var(--navy);
+  background-image: linear-gradient(160deg, #1f4573 0%, #0b2d4f 60%, #071f38 100%);
+  color: #fff;
+  padding: 2.5rem 0;
+}
+
+.conheca__grade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.conheca__grade > div {
+  flex: 1 1 22rem;
+  max-width: 44rem;
+  margin-right: 1.5rem;
+}
+
+.conheca .conheca__sobretitulo {
+  margin: 0 0 0.35rem;
+  color: var(--ouro);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.conheca__titulo {
+  color: #fff;
+  font-size: 1.6rem;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 600;
+}
+
+.conheca p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.conheca__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.conheca__acoes .botao {
+  margin: 0.25rem 1.25rem 0.25rem 0;
+}
+
+.conheca__link {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.conheca__link:hover,
+.conheca__link:focus {
+  color: var(--ouro);
+}
+
 /* ---------------------------------------------------------------- páginas internas */
 
 .cabeca-pagina {
@@ -1863,6 +1927,7 @@ p {
   .topo,
   .rodape,
   .chamada,
+  .conheca,
   .filtros,
   .visoes,
   .busca,

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Festival Alegretense de la Canción (FAC)
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:festival-alegretense-da-cancao-2026-11-13@agenda.alegrete.org
+DTSTAMP:20261129T000000Z
+DTSTART:20261113T150000Z
+DTEND:20261116T025900Z
+SUMMARY:Festival Alegretense de la Canción (FAC)
+LOCATION:Centro Cultural Adão Ortiz Houayek\, Alegrete - RS
+DESCRIPTION:Uno de los principales eventos de la escena musical local\, re
+ úne compositores e intérpretes y da visibilidad a los talentos de la reg
+ ión.\nMais informações: https://agenda.alegrete.org/es/eventos/festival
+ -alegretense-da-cancao-2026-11-13/
+URL:https://agenda.alegrete.org/es/eventos/festival-alegretense-da-cancao-2
+ 026-11-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

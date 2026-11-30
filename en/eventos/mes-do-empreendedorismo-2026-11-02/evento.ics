@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Entrepreneurship Month
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:mes-do-empreendedorismo-2026-11-02@agenda.alegrete.org
+DTSTAMP:20261129T000000Z
+DTSTART:20261102T110000Z
+DTEND:20261201T025900Z
+SUMMARY:Entrepreneurship Month
+LOCATION:Alegrete (vários locais)\, Alegrete - RS
+DESCRIPTION:Mais informações: https://agenda.alegrete.org/en/eventos/mes-
+ do-empreendedorismo-2026-11-02/
+URL:https://agenda.alegrete.org/en/eventos/mes-do-empreendedorismo-2026-11-
+ 02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

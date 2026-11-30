@@ -1,4 +1,128 @@
 {
   "versao": 1,
-  "eventos": []
+  "eventos": [
+    {
+      "id": "14a-festa-italiana-lions-clube-ibirapuita-2026-06-27",
+      "titulo": "14ª Festa Italiana do Lions Clube Alegrete Ibirapuitã",
+      "categoria": "feiras",
+      "data_inicio": "2026-06-27",
+      "hora_inicio": "19:30",
+      "local": { "nome": "Lions Clube Alegrete Ibirapuitã" },
+      "organizador": "Lions Clube Alegrete Ibirapuitã",
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "link_rotulo": "Agenda oficial",
+      "traducoes": {
+        "es": { "titulo": "14ª Fiesta Italiana del Lions Club Alegrete Ibirapuitã", "link_rotulo": "Agenda oficial" },
+        "en": { "titulo": "14th Italian Festival of the Lions Club Alegrete Ibirapuitã", "link_rotulo": "Official calendar" }
+      }
+    },
+    {
+      "id": "feira-de-empreendedorismo-feminino-dia-dos-pais-2026-08-08",
+      "titulo": "Feira de Empreendedorismo Feminino: especial Dia dos Pais",
+      "categoria": "feiras",
+      "data_inicio": "2026-08-08",
+      "hora_inicio": "14:00",
+      "local": { "nome": "Centro Cultural" },
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "link_rotulo": "Agenda oficial",
+      "traducoes": {
+        "es": { "titulo": "Feria de Emprendimiento Femenino: especial Día del Padre", "link_rotulo": "Agenda oficial" },
+        "en": { "titulo": "Women's Entrepreneurship Fair: Father's Day special", "link_rotulo": "Official calendar" }
+      }
+    },
+    {
+      "id": "semana-nacional-do-transito-2026-09-18",
+      "titulo": "Semana Nacional do Trânsito",
+      "categoria": "comunidade",
+      "data_inicio": "2026-09-18",
+      "data_fim": "2026-09-25",
+      "hora_inicio": "08:00",
+      "local": { "nome": "Alegrete (vários locais)" },
+      "resumo": "Blitze educativas, palestras, atividades comunitárias e mobilizações.",
+      "gratuito": true,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "link_rotulo": "Agenda oficial",
+      "traducoes": {
+        "es": { "titulo": "Semana Nacional del Tránsito", "resumo": "Operativos educativos, charlas, actividades comunitarias y movilizaciones.", "link_rotulo": "Agenda oficial" },
+        "en": { "titulo": "National Traffic Safety Week", "resumo": "Educational checkpoints, talks, community activities and mobilizations.", "link_rotulo": "Official calendar" }
+      }
+    },
+    {
+      "id": "semana-farroupilha-2026-09-20",
+      "titulo": "Semana Farroupilha",
+      "categoria": "tradicionalismo",
+      "data_inicio": "2026-09-20",
+      "hora_inicio": "07:00",
+      "local": { "nome": "Centro de Alegrete" },
+      "resumo": "Encerramento da Semana Farroupilha com o tradicional Desfile de Cavaleiros, realizado desde 1954 e considerado um dos maiores do Brasil.",
+      "gratuito": true,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "link_rotulo": "Agenda oficial",
+      "traducoes": {
+        "es": { "titulo": "Semana Farroupilha", "resumo": "Cierre de la Semana Farroupilha con el tradicional Desfile de Jinetes, realizado desde 1954 y uno de los mayores de Brasil.", "link_rotulo": "Agenda oficial" },
+        "en": { "titulo": "Farroupilha Week", "resumo": "Closing of Farroupilha Week with the traditional Horsemen's Parade, held since 1954 and one of Brazil's largest.", "link_rotulo": "Official calendar" }
+      }
+    },
+    {
+      "id": "mes-do-empreendedorismo-2026-11-02",
+      "titulo": "Mês do Empreendedorismo",
+      "categoria": "educacao",
+      "data_inicio": "2026-11-02",
+      "data_fim": "2026-11-30",
+      "hora_inicio": "08:00",
+      "local": { "nome": "Alegrete (vários locais)" },
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "link_rotulo": "Agenda oficial",
+      "traducoes": {
+        "es": { "titulo": "Mes del Emprendimiento", "link_rotulo": "Agenda oficial" },
+        "en": { "titulo": "Entrepreneurship Month", "link_rotulo": "Official calendar" }
+      }
+    },
+    {
+      "id": "palestra-sobre-empreendedorismo-2026-11-05",
+      "titulo": "Palestra sobre Empreendedorismo (Mês do Empreendedorismo)",
+      "categoria": "educacao",
+      "data_inicio": "2026-11-05",
+      "hora_inicio": "19:30",
+      "local": { "nome": "Alegrete" },
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "link_rotulo": "Agenda oficial",
+      "traducoes": {
+        "es": { "titulo": "Charla sobre Emprendimiento (Mes del Emprendimiento)", "link_rotulo": "Agenda oficial" },
+        "en": { "titulo": "Talk on Entrepreneurship (Entrepreneurship Month)", "link_rotulo": "Official calendar" }
+      }
+    },
+    {
+      "id": "festival-alegretense-da-cancao-2026-11-13",
+      "titulo": "Festival Alegretense da Canção (FAC)",
+      "categoria": "musica",
+      "data_inicio": "2026-11-13",
+      "data_fim": "2026-11-15",
+      "hora_inicio": "12:00",
+      "local": { "nome": "Centro Cultural Adão Ortiz Houayek" },
+      "resumo": "Um dos principais eventos da cena musical local, reúne compositores e intérpretes e dá visibilidade aos talentos da região.",
+      "contato": { "instagram": "@fac.alegrete" },
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "link_rotulo": "Agenda oficial",
+      "traducoes": {
+        "es": { "titulo": "Festival Alegretense de la Canción (FAC)", "resumo": "Uno de los principales eventos de la escena musical local, reúne compositores e intérpretes y da visibilidad a los talentos de la región.", "link_rotulo": "Agenda oficial" },
+        "en": { "titulo": "Alegrete Song Festival (FAC)", "resumo": "One of the local music scene's main events, bringing together composers and performers and spotlighting regional talent.", "link_rotulo": "Official calendar" }
+      }
+    },
+    {
+      "id": "3o-encontro-de-veiculos-antigos-2026-12-05",
+      "titulo": "3º Encontro de Veículos Antigos",
+      "categoria": "turismo",
+      "data_inicio": "2026-12-05",
+      "data_fim": "2026-12-06",
+      "local": { "nome": "Parque Dr. Lauro Dornelles" },
+      "destaque": true,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "link_rotulo": "Agenda oficial",
+      "traducoes": {
+        "es": { "titulo": "3.er Encuentro de Vehículos Antiguos", "link_rotulo": "Agenda oficial" },
+        "en": { "titulo": "3rd Classic Vehicle Meet", "link_rotulo": "Official calendar" }
+      }
+    }
+  ]
 }

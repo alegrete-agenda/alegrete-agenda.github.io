@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:3º Encontro de Veículos Antigos
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:3o-encontro-de-veiculos-antigos-2026-12-05@agenda.alegrete.org
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:3º Encontro de Veículos Antigos
+LOCATION:Parque Dr. Lauro Dornelles\, Alegrete - RS
+DESCRIPTION:Mais informações: https://agenda.alegrete.org/eventos/3o-enco
+ ntro-de-veiculos-antigos-2026-12-05/
+URL:https://agenda.alegrete.org/eventos/3o-encontro-de-veiculos-antigos-202
+ 6-12-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

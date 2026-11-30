@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Palestra sobre Empreendedorismo (Mês do Empreendedorismo)
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:palestra-sobre-empreendedorismo-2026-11-05@agenda.alegrete.org
+DTSTAMP:20261129T000000Z
+DTSTART:20261105T223000Z
+DURATION:PT2H
+SUMMARY:Palestra sobre Empreendedorismo (Mês do Empreendedorismo)
+LOCATION:Alegrete\, Alegrete - RS
+DESCRIPTION:Mais informações: https://agenda.alegrete.org/eventos/palestr
+ a-sobre-empreendedorismo-2026-11-05/
+URL:https://agenda.alegrete.org/eventos/palestra-sobre-empreendedorismo-202
+ 6-11-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

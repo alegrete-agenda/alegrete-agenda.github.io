@@ -5,6 +5,19 @@
   <link>https://agenda.alegrete.org/</link>
   <description>Calendário oficial de eventos de Alegrete (RS): cultura, música, tradicionalismo, esporte, feiras, educação e muito mais. Veja o que fazer hoje, neste fim de semana e no mês.</description>
   <language>pt-br</language>
-
+  <item>
+    <title>Mês do Empreendedorismo</title>
+    <link>https://agenda.alegrete.org/eventos/mes-do-empreendedorismo-2026-11-02/</link>
+    <guid isPermaLink="true">https://agenda.alegrete.org/eventos/mes-do-empreendedorismo-2026-11-02/</guid>
+    <pubDate>Mon, 02 Nov 2026 15:00:00 GMT</pubDate>
+    <description>2 a 30 de novembro, Alegrete (vários locais). </description>
+  </item>
+  <item>
+    <title>3º Encontro de Veículos Antigos</title>
+    <link>https://agenda.alegrete.org/eventos/3o-encontro-de-veiculos-antigos-2026-12-05/</link>
+    <guid isPermaLink="true">https://agenda.alegrete.org/eventos/3o-encontro-de-veiculos-antigos-2026-12-05/</guid>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
+    <description>5 a 6 de dezembro, Parque Dr. Lauro Dornelles. </description>
+  </item>
 </channel>
 </rss>

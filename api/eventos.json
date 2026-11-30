@@ -1,5 +1,210 @@
 {
-  "gerado_em": "2026-11-29T16:10:46.222Z",
-  "fonte": "https://alegrete-agenda.github.io",
-  "eventos": []
+  "gerado_em": "2026-11-29T23:57:57.388Z",
+  "fonte": "https://agenda.alegrete.org",
+  "eventos": [
+    {
+      "id": "semana-nacional-do-transito-2026-09-18",
+      "titulo": "Semana Nacional do Trânsito",
+      "categoria": "comunidade",
+      "situacao": "confirmado",
+      "data_inicio": "2026-09-18",
+      "hora_inicio": "08:00",
+      "data_fim": "2026-09-25",
+      "hora_fim": null,
+      "local": {
+        "nome": "Alegrete (vários locais)",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Blitze educativas, palestras, atividades comunitárias e mobilizações.",
+      "gratuito": true,
+      "preco": null,
+      "organizador": null,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "traducoes": {
+        "es": {
+          "titulo": "Semana Nacional del Tránsito",
+          "resumo": "Operativos educativos, charlas, actividades comunitarias y movilizaciones.",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "National Traffic Safety Week",
+          "resumo": "Educational checkpoints, talks, community activities and mobilizations.",
+          "link_rotulo": "Official calendar"
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/semana-nacional-do-transito-2026-09-18/",
+      "imagem": null
+    },
+    {
+      "id": "semana-farroupilha-2026-09-20",
+      "titulo": "Semana Farroupilha",
+      "categoria": "tradicionalismo",
+      "situacao": "confirmado",
+      "data_inicio": "2026-09-20",
+      "hora_inicio": "07:00",
+      "data_fim": null,
+      "hora_fim": null,
+      "local": {
+        "nome": "Centro de Alegrete",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Encerramento da Semana Farroupilha com o tradicional Desfile de Cavaleiros, realizado desde 1954 e considerado um dos maiores do Brasil.",
+      "gratuito": true,
+      "preco": null,
+      "organizador": null,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "traducoes": {
+        "es": {
+          "titulo": "Semana Farroupilha",
+          "resumo": "Cierre de la Semana Farroupilha con el tradicional Desfile de Jinetes, realizado desde 1954 y uno de los mayores de Brasil.",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Farroupilha Week",
+          "resumo": "Closing of Farroupilha Week with the traditional Horsemen's Parade, held since 1954 and one of Brazil's largest.",
+          "link_rotulo": "Official calendar"
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/semana-farroupilha-2026-09-20/",
+      "imagem": null
+    },
+    {
+      "id": "mes-do-empreendedorismo-2026-11-02",
+      "titulo": "Mês do Empreendedorismo",
+      "categoria": "educacao",
+      "situacao": "confirmado",
+      "data_inicio": "2026-11-02",
+      "hora_inicio": "08:00",
+      "data_fim": "2026-11-30",
+      "hora_fim": null,
+      "local": {
+        "nome": "Alegrete (vários locais)",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": null,
+      "gratuito": null,
+      "preco": null,
+      "organizador": null,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "traducoes": {
+        "es": {
+          "titulo": "Mes del Emprendimiento",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Entrepreneurship Month",
+          "link_rotulo": "Official calendar"
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/mes-do-empreendedorismo-2026-11-02/",
+      "imagem": null
+    },
+    {
+      "id": "palestra-sobre-empreendedorismo-2026-11-05",
+      "titulo": "Palestra sobre Empreendedorismo (Mês do Empreendedorismo)",
+      "categoria": "educacao",
+      "situacao": "confirmado",
+      "data_inicio": "2026-11-05",
+      "hora_inicio": "19:30",
+      "data_fim": null,
+      "hora_fim": null,
+      "local": {
+        "nome": "Alegrete",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": null,
+      "gratuito": null,
+      "preco": null,
+      "organizador": null,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "traducoes": {
+        "es": {
+          "titulo": "Charla sobre Emprendimiento (Mes del Emprendimiento)",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Talk on Entrepreneurship (Entrepreneurship Month)",
+          "link_rotulo": "Official calendar"
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/palestra-sobre-empreendedorismo-2026-11-05/",
+      "imagem": null
+    },
+    {
+      "id": "festival-alegretense-da-cancao-2026-11-13",
+      "titulo": "Festival Alegretense da Canção (FAC)",
+      "categoria": "musica",
+      "situacao": "confirmado",
+      "data_inicio": "2026-11-13",
+      "hora_inicio": "12:00",
+      "data_fim": "2026-11-15",
+      "hora_fim": null,
+      "local": {
+        "nome": "Centro Cultural Adão Ortiz Houayek",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Um dos principais eventos da cena musical local, reúne compositores e intérpretes e dá visibilidade aos talentos da região.",
+      "gratuito": null,
+      "preco": null,
+      "organizador": null,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "traducoes": {
+        "es": {
+          "titulo": "Festival Alegretense de la Canción (FAC)",
+          "resumo": "Uno de los principales eventos de la escena musical local, reúne compositores e intérpretes y da visibilidad a los talentos de la región.",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Alegrete Song Festival (FAC)",
+          "resumo": "One of the local music scene's main events, bringing together composers and performers and spotlighting regional talent.",
+          "link_rotulo": "Official calendar"
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/festival-alegretense-da-cancao-2026-11-13/",
+      "imagem": null
+    },
+    {
+      "id": "3o-encontro-de-veiculos-antigos-2026-12-05",
+      "titulo": "3º Encontro de Veículos Antigos",
+      "categoria": "turismo",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-05",
+      "hora_inicio": null,
+      "data_fim": "2026-12-06",
+      "hora_fim": null,
+      "local": {
+        "nome": "Parque Dr. Lauro Dornelles",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": null,
+      "gratuito": null,
+      "preco": null,
+      "organizador": null,
+      "link": "https://eventos-alegrete.glide.page/dl/programacao",
+      "traducoes": {
+        "es": {
+          "titulo": "3.er Encuentro de Vehículos Antiguos",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "3rd Classic Vehicle Meet",
+          "link_rotulo": "Official calendar"
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/3o-encontro-de-veiculos-antigos-2026-12-05/",
+      "imagem": null
+    }
+  ]
 }

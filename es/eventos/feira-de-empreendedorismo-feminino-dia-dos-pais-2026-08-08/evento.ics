@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feria de Emprendimiento Femenino: especial Día del Padre
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:feira-de-empreendedorismo-feminino-dia-dos-pais-2026-08-08@agenda.alegr
+ ete.org
+DTSTAMP:20261129T000000Z
+DTSTART:20260808T170000Z
+DURATION:PT2H
+SUMMARY:Feria de Emprendimiento Femenino: especial Día del Padre
+LOCATION:Centro Cultural\, Alegrete - RS
+DESCRIPTION:Mais informações: https://agenda.alegrete.org/es/eventos/feir
+ a-de-empreendedorismo-feminino-dia-dos-pais-2026-08-08/
+URL:https://agenda.alegrete.org/es/eventos/feira-de-empreendedorismo-femini
+ no-dia-dos-pais-2026-08-08/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

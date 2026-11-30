@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Semana Farroupilha
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:semana-farroupilha-2026-09-20@agenda.alegrete.org
+DTSTAMP:20261129T000000Z
+DTSTART:20260920T100000Z
+DURATION:PT2H
+SUMMARY:Semana Farroupilha
+LOCATION:Centro de Alegrete\, Alegrete - RS
+DESCRIPTION:Encerramento da Semana Farroupilha com o tradicional Desfile de
+  Cavaleiros\, realizado desde 1954 e considerado um dos maiores do Brasil.
+ \nMais informações: https://agenda.alegrete.org/eventos/semana-farroupil
+ ha-2026-09-20/
+URL:https://agenda.alegrete.org/eventos/semana-farroupilha-2026-09-20/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
