@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Taller Trabajo en Equipo: entre relaciones\, desafíos y conex
+ iones
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:trabalho-em-equipe-2026-06-15@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260615T210000Z
+DURATION:PT2H
+SUMMARY:Taller Trabajo en Equipo: entre relaciones\, desafíos y conexiones
+LOCATION:CTG Farroupilha\, Oficina de Pátria\, Alegrete - RS
+DESCRIPTION:Taller con la psicóloga Bárbara Correia sobre comunicación y
+  cooperación en equipo\, para participantes del Programa Municipal de Tur
+ ismo Rural\, seguido de una cena con adhesión.\nValor: Taller gratuito\; 
+ cena con adhesión: R$ 15\,00 por persona\nMais informações: https://age
+ nda.alegrete.org/es/eventos/trabalho-em-equipe-2026-06-15/
+URL:https://agenda.alegrete.org/es/eventos/trabalho-em-equipe-2026-06-15/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

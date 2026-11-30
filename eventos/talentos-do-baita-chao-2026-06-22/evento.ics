@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Talentos do Baita Chão: exposição de obras de arte e leitur
+ a
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:talentos-do-baita-chao-2026-06-22@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260622T120000Z
+DTEND:20260626T210000Z
+SUMMARY:Talentos do Baita Chão: exposição de obras de arte e leitura
+LOCATION:CAT - Centro de Atendimento ao Turista\, Praça Getúlio Vargas\, 
+ Centro\, Alegrete - RS
+DESCRIPTION:Exposição de livros e obras de arte de talentos alegretenses 
+ no Centro de Atendimento ao Turista\, com os 15 anos do projeto Turminha L
+ egal de incentivo à leitura.\nMais informações: https://agenda.alegrete
+ .org/eventos/talentos-do-baita-chao-2026-06-22/
+URL:https://agenda.alegrete.org/eventos/talentos-do-baita-chao-2026-06-22/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

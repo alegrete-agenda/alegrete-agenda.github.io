@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Charla Reforma Tributaria en el Agronegocio y sus Impactos
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:reforma-tributaria-no-agronegocio-2026-07-13@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260713T110000Z
+DURATION:PT2H
+SUMMARY:Charla Reforma Tributaria en el Agronegocio y sus Impactos
+LOCATION:Sede do Sindicato Rural de Alegrete\, Alegrete - RS
+DESCRIPTION:Charla de Márcio Zimmermann sobre los cambios de la Reforma Tr
+ ibutaria para productores rurales\, empresas y toda la cadena del agro.\nM
+ ais informações: https://agenda.alegrete.org/es/eventos/reforma-tributar
+ ia-no-agronegocio-2026-07-13/
+URL:https://agenda.alegrete.org/es/eventos/reforma-tributaria-no-agronegoci
+ o-2026-07-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

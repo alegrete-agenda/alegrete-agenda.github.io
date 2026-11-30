@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Festival Mesa Gaúcha: Turismo em Movimento 2026
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:festival-mesa-gaucha-2026-06-23@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260623T163000Z
+DURATION:PT2H
+SUMMARY:Festival Mesa Gaúcha: Turismo em Movimento 2026
+LOCATION:Restaurante do Parque Dr. Lauro Dornelles\, Avenida Tiarajú\, 168
+ 5\, Alegrete - RS
+DESCRIPTION:Rio Grande do Sul Tourism Department festival with talks on tou
+ rism in the state and in Alegrete\, a food workshop\, a gastronomic pop-up
+  and tastings.\nMais informações: https://agenda.alegrete.org/en/eventos
+ /festival-mesa-gaucha-2026-06-23/
+URL:https://agenda.alegrete.org/en/eventos/festival-mesa-gaucha-2026-06-23/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

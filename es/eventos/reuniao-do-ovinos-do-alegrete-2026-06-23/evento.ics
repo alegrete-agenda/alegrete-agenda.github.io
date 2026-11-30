@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Reunión de Ovinos do Alegrete
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:reuniao-do-ovinos-do-alegrete-2026-06-23@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260623T210000Z
+DURATION:PT2H
+SUMMARY:Reunión de Ovinos do Alegrete
+LOCATION:Stand do Sindicato Rural de Alegrete\, Parque de Exposições Dr. 
+ Lauro Dornelles\, Alegrete - RS
+DESCRIPTION:Reunión abierta del grupo Ovinos do Alegrete para fortalecer l
+ a ovinocultura en el municipio: venta de corderos\, precios y calendario.\
+ nMais informações: https://agenda.alegrete.org/es/eventos/reuniao-do-ovi
+ nos-do-alegrete-2026-06-23/
+URL:https://agenda.alegrete.org/es/eventos/reuniao-do-ovinos-do-alegrete-20
+ 26-06-23/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

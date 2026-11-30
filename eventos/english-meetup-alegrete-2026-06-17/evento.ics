@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:English Meetup Alegrete
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:english-meetup-alegrete-2026-06-17@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260617T223000Z
+DTEND:20260618T003000Z
+SUMMARY:English Meetup Alegrete
+LOCATION:La Boqueria\, Alegrete - RS
+DESCRIPTION:Encontro para praticar inglês\, conhecer gente nova e conversa
+ r num ambiente leve e acolhedor.\nMais informações: https://agenda.alegr
+ ete.org/eventos/english-meetup-alegrete-2026-06-17/
+URL:https://agenda.alegrete.org/eventos/english-meetup-alegrete-2026-06-17/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

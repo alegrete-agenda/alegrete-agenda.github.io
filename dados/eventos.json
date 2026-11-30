@@ -2,18 +2,333 @@
   "versao": 1,
   "eventos": [
     {
+      "id": "fitopampa-da-planta-ao-bioinsumo-2026-06-15",
+      "titulo": "FitoPampa: da planta ao bioinsumo",
+      "categoria": "educacao",
+      "data_inicio": "2026-06-15",
+      "hora_inicio": "15:00",
+      "local": {
+        "nome": "CTG Farroupilha, Oficina de Pátria"
+      },
+      "resumo": "Palestra sobre os óleos essenciais do Bioma Pampa e seu uso em bioinsumos, com a Dra. Adriana Carla Dias Trevisan (UERGS), na reunião do COMTUR.",
+      "descricao": "Palestra do Programa Municipal de Turismo Rural e Agroturismo de Alegrete, integrada à pauta da reunião do COMTUR. Tema: os óleos essenciais do Bioma Pampa, inovação para agricultores e pecuaristas.\n\nPalestrante: Eng.ª Agr.ª Dr.ª Adriana Carla Dias Trevisan, professora da Universidade Estadual do Rio Grande do Sul (UERGS), campus Santana do Livramento.\n\nUma oportunidade para conhecer o potencial das espécies nativas do Pampa na produção de bioinsumos e de produtos agroindustrializados. Artesãos, produtores e empreendedores que trabalham com plantas, óleos essenciais, aromas e produtos naturais são especialmente convidados.",
+      "organizador": "Programa Municipal de Turismo Rural e Agroturismo de Alegrete",
+      "imagem": "img/eventos/fitopampa-da-planta-ao-bioinsumo-2026-06-15",
+      "imagem_largura": 960,
+      "imagem_altura": 1200,
+      "imagem_alt": "Cartaz da palestra FitoPampa: da planta ao bioinsumo, em 15 de junho de 2026, às 15h, no CTG Farroupilha, com a foto da palestrante Adriana Trevisan entre plantas nativas do Pampa",
+      "traducoes": {
+        "es": {
+          "titulo": "FitoPampa: de la planta al bioinsumo",
+          "resumo": "Charla sobre los aceites esenciales del Bioma Pampa y su uso en bioinsumos, con la Dra. Adriana Carla Dias Trevisan (UERGS), en la reunión del COMTUR.",
+          "descricao": "Charla del Programa Municipal de Turismo Rural y Agroturismo de Alegrete, integrada a la reunión del COMTUR. Tema: los aceites esenciales del Bioma Pampa, innovación para agricultores y ganaderos.\n\nDisertante: Ing. Agr. Dra. Adriana Carla Dias Trevisan, profesora de la Universidad Estatal de Rio Grande do Sul (UERGS), campus Santana do Livramento.\n\nUna oportunidad para conocer el potencial de las especies nativas del Pampa en la producción de bioinsumos y productos agroindustriales. Artesanos, productores y emprendedores que trabajan con plantas, aceites esenciales, aromas y productos naturales están especialmente invitados.",
+          "imagem_alt": "Cartel de la charla FitoPampa: de la planta al bioinsumo, el 15 de junio de 2026, a las 15 h, en el CTG Farroupilha, con la foto de la disertante Adriana Trevisan entre plantas nativas del Pampa"
+        },
+        "en": {
+          "titulo": "FitoPampa: from plant to bio-input",
+          "resumo": "Talk on essential oils from the Pampa biome and their use in agricultural bio-inputs, by Dr. Adriana Carla Dias Trevisan (UERGS), at the COMTUR meeting.",
+          "descricao": "Talk from the Alegrete Rural Tourism and Agritourism Program, held during the COMTUR tourism council meeting. Topic: essential oils from the Pampa biome, innovation for farmers and ranchers.\n\nSpeaker: Dr. Adriana Carla Dias Trevisan, agronomist and professor at the Rio Grande do Sul State University (UERGS), Santana do Livramento campus.\n\nA chance to learn about the potential of native Pampa species for bio-inputs and agro-industrial products. Artisans, growers and entrepreneurs working with plants, essential oils, scents and natural products are especially welcome.",
+          "imagem_alt": "Poster for the FitoPampa talk, June 15, 2026, 3 PM, at CTG Farroupilha, showing speaker Adriana Trevisan among native Pampa plants"
+        }
+      }
+    },
+    {
+      "id": "trabalho-em-equipe-2026-06-15",
+      "titulo": "Oficina Trabalho em Equipe: entre relações, desafios e conexões",
+      "categoria": "educacao",
+      "data_inicio": "2026-06-15",
+      "hora_inicio": "18:00",
+      "local": {
+        "nome": "CTG Farroupilha, Oficina de Pátria"
+      },
+      "resumo": "Oficina com a psicóloga Bárbara Correia sobre comunicação e cooperação em equipe, para participantes do Programa Municipal de Turismo Rural, seguida de jantar por adesão.",
+      "descricao": "Oficina voltada ao fortalecimento das relações interpessoais no trabalho, abordando a comunicação, a cooperação e a construção de conexões saudáveis para equipes mais integradas e eficientes. Instrutora: psicóloga Bárbara Correia.\n\nPúblico-alvo: participantes do Programa Municipal de Turismo Rural e Agroturismo.\n\nDepois da oficina, jantar de confraternização preparado pelo chefe de cozinha José Pedro Rosso Gomes, por adesão.",
+      "preco": "Oficina gratuita; jantar por adesão: R$ 15,00 por pessoa",
+      "organizador": "Programa Municipal de Turismo Rural e Agroturismo de Alegrete",
+      "contato": {
+        "whatsapp": "(55) 99931-4771"
+      },
+      "imagem": "img/eventos/trabalho-em-equipe-2026-06-15",
+      "imagem_largura": 960,
+      "imagem_altura": 1200,
+      "imagem_alt": "Cartaz da oficina Trabalho em Equipe, em 15 de junho de 2026, às 18h, no CTG Farroupilha, com a foto da instrutora, a psicóloga Bárbara Correia",
+      "traducoes": {
+        "es": {
+          "titulo": "Taller Trabajo en Equipo: entre relaciones, desafíos y conexiones",
+          "resumo": "Taller con la psicóloga Bárbara Correia sobre comunicación y cooperación en equipo, para participantes del Programa Municipal de Turismo Rural, seguido de una cena con adhesión.",
+          "descricao": "Taller dedicado a fortalecer las relaciones interpersonales en el trabajo, con foco en la comunicación, la cooperación y la construcción de vínculos sanos para equipos más integrados y eficientes. Instructora: psicóloga Bárbara Correia.\n\nPúblico: participantes del Programa Municipal de Turismo Rural y Agroturismo.\n\nDespués del taller, cena de confraternización preparada por el chef José Pedro Rosso Gomes, con adhesión.",
+          "preco": "Taller gratuito; cena con adhesión: R$ 15,00 por persona",
+          "imagem_alt": "Cartel del taller Trabajo en Equipo, el 15 de junio de 2026, a las 18 h, en el CTG Farroupilha, con la foto de la instructora, la psicóloga Bárbara Correia"
+        },
+        "en": {
+          "titulo": "Teamwork workshop: relationships, challenges and connections",
+          "resumo": "Workshop with psychologist Bárbara Correia on communication and cooperation in teams, for members of the Rural Tourism Program, followed by an optional dinner.",
+          "descricao": "A workshop on strengthening relationships at work, covering communication, cooperation and building healthy connections for more integrated and effective teams. Instructor: psychologist Bárbara Correia.\n\nAudience: members of the Alegrete Rural Tourism and Agritourism Program.\n\nAfterwards, an optional fellowship dinner prepared by chef José Pedro Rosso Gomes.",
+          "preco": "Free workshop; optional dinner: R$ 15.00 per person",
+          "imagem_alt": "Poster for the Teamwork workshop, June 15, 2026, 6 PM, at CTG Farroupilha, with a photo of instructor and psychologist Bárbara Correia"
+        }
+      }
+    },
+    {
+      "id": "english-meetup-alegrete-2026-06-17",
+      "titulo": "English Meetup Alegrete",
+      "categoria": "educacao",
+      "data_inicio": "2026-06-17",
+      "hora_inicio": "19:30",
+      "hora_fim": "21:30",
+      "local": {
+        "nome": "La Boqueria"
+      },
+      "resumo": "Encontro para praticar inglês, conhecer gente nova e conversar num ambiente leve e acolhedor.",
+      "descricao": "Quer praticar inglês, conhecer pessoas novas e participar de conversas descontraídas? Então venha para o Meetup Alegrete: inglês na prática, novas amizades e boas conversas. Chame os amigos!\n\nO encontro seguinte foi em 24 de junho, com noite de karaokê no Cocktails and Dreams.",
+      "organizador": "English Meetup Alegrete",
+      "imagem": "img/eventos/english-meetup-alegrete-2026-06-17",
+      "imagem_largura": 960,
+      "imagem_altura": 1200,
+      "imagem_alt": "Cartaz do English Meetup Alegrete de junho, com encontro em 17 de junho no La Boqueria e noite de karaokê em 24 de junho no Cocktails and Dreams, das 19h30 às 21h30",
+      "traducoes": {
+        "es": {
+          "titulo": "English Meetup Alegrete",
+          "resumo": "Encuentro para practicar inglés, conocer gente nueva y conversar en un ambiente relajado y acogedor.",
+          "descricao": "¿Querés practicar inglés, conocer gente nueva y charlar de forma distendida? Vení al Meetup Alegrete: inglés en la práctica, nuevas amistades y buenas conversaciones. ¡Traé a tus amigos!\n\nEl encuentro siguiente fue el 24 de junio, con noche de karaoke en Cocktails and Dreams.",
+          "imagem_alt": "Cartel del English Meetup Alegrete de junio, con encuentro el 17 de junio en La Boqueria y noche de karaoke el 24 de junio en Cocktails and Dreams, de 19.30 a 21.30"
+        },
+        "en": {
+          "titulo": "English Meetup Alegrete",
+          "resumo": "A relaxed, friendly get-together to practice English, meet new people and enjoy good conversation.",
+          "descricao": "Want to practice your English, meet new people and enjoy laid-back conversation? Come to Meetup Alegrete: English in practice, new friends and good talk. Bring your friends!\n\nThe next meetup was on June 24, a karaoke night at Cocktails and Dreams.",
+          "imagem_alt": "Poster for the June English Meetup Alegrete: a meetup on June 17 at La Boqueria and a karaoke night on June 24 at Cocktails and Dreams, 7:30 to 9:30 PM"
+        }
+      }
+    },
+    {
+      "id": "sabores-e-saberes-do-pampa-2026-06-20",
+      "titulo": "Oficina Sabores e Saberes do Pampa",
+      "categoria": "feiras",
+      "data_inicio": "2026-06-20",
+      "hora_inicio": "09:00",
+      "hora_fim": "17:00",
+      "local": {
+        "nome": "Quilombo Rincão da Chirca",
+        "endereco": "Rosário do Sul (RS)"
+      },
+      "resumo": "Segunda edição da oficina sobre como valorizar, produzir e vender produtos locais do Pampa, em Rosário do Sul. Participação gratuita.",
+      "descricao": "Segunda edição da Oficina Sabores e Saberes do Pampa, da Trilha Caminhos do Pampa, no Quilombo Rincão da Chirca, em Rosário do Sul. O encontro trata de formas de gerar renda com a alimentação, os produtos locais e os saberes do campo.\n\nTemas: boas práticas na preparação de alimentos, rotulagem, valorização de ingredientes e receitas da região, oportunidades de venda de produtos locais e alimentação para visitantes e caminhantes da trilha.\n\nPara produtores rurais, empreendedores locais e todas as pessoas interessadas em transformar conhecimentos e produtos em renda. Execução do Instituto Pró-Pampa.",
+      "organizador": "Caminhos do Pampa e Instituto Pró-Pampa",
+      "gratuito": true,
+      "link": "https://forms.gle/QdsJ7JwgeegqpcrC7",
+      "link_rotulo": "Inscrições",
+      "imagem": "img/eventos/sabores-e-saberes-do-pampa-2026-06-20",
+      "imagem_largura": 960,
+      "imagem_altura": 1200,
+      "imagem_alt": "Cartaz da oficina Sabores e Saberes do Pampa, em 20 de junho, das 9h às 17h, no Quilombo Rincão da Chirca, em Rosário do Sul, com potes de geleias e conservas sobre a mesa",
+      "traducoes": {
+        "es": {
+          "titulo": "Taller Sabores e Saberes do Pampa",
+          "resumo": "Segunda edición del taller sobre cómo valorar, producir y vender productos locales del Pampa, en Rosário do Sul. Participación gratuita.",
+          "descricao": "Segunda edición del Taller Sabores e Saberes do Pampa, del sendero Caminhos do Pampa, en el Quilombo Rincão da Chirca, en Rosário do Sul. El encuentro trata sobre cómo generar ingresos con la alimentación, los productos locales y los saberes del campo.\n\nTemas: buenas prácticas en la preparación de alimentos, rotulado, valorización de ingredientes y recetas de la región, oportunidades de venta de productos locales y alimentación para visitantes y caminantes del sendero.\n\nPara productores rurales, emprendedores locales y todas las personas interesadas en convertir conocimientos y productos en ingresos. Ejecución del Instituto Pró-Pampa.",
+          "link_rotulo": "Inscripciones",
+          "imagem_alt": "Cartel del taller Sabores e Saberes do Pampa, el 20 de junio, de 9 a 17 h, en el Quilombo Rincão da Chirca, en Rosário do Sul, con frascos de dulces y conservas sobre la mesa"
+        },
+        "en": {
+          "titulo": "Sabores e Saberes do Pampa workshop",
+          "resumo": "Second edition of the workshop on adding value to, producing and selling local Pampa products, in Rosário do Sul. Free.",
+          "descricao": "Second edition of the Sabores e Saberes do Pampa (Pampa Flavors and Know-how) workshop, from the Caminhos do Pampa trail, at Quilombo Rincão da Chirca in Rosário do Sul. The day covers ways to earn income from food, local products and rural know-how.\n\nTopics: good food-handling practices, labeling, showcasing regional ingredients and recipes, sales opportunities for local products, and food for trail visitors and hikers.\n\nFor rural producers, local entrepreneurs and anyone interested in turning their knowledge and products into income. Run by Instituto Pró-Pampa.",
+          "link_rotulo": "Sign up",
+          "imagem_alt": "Poster for the Sabores e Saberes do Pampa workshop, June 20, 9 AM to 5 PM, at Quilombo Rincão da Chirca in Rosário do Sul, with jars of jams and preserves on a table"
+        }
+      }
+    },
+    {
+      "id": "talentos-do-baita-chao-2026-06-22",
+      "titulo": "Talentos do Baita Chão: exposição de obras de arte e leitura",
+      "categoria": "cultura",
+      "data_inicio": "2026-06-22",
+      "data_fim": "2026-06-26",
+      "hora_inicio": "09:00",
+      "hora_fim": "18:00",
+      "local": {
+        "nome": "CAT - Centro de Atendimento ao Turista",
+        "endereco": "Praça Getúlio Vargas",
+        "bairro": "Centro"
+      },
+      "resumo": "Exposição de livros e obras de arte de talentos alegretenses no Centro de Atendimento ao Turista, com os 15 anos do projeto Turminha Legal de incentivo à leitura.",
+      "descricao": "O Centro de Atendimento ao Turista abre as portas para mais uma edição do projeto Talentos do Baita Chão, do programa Turismo Receptivo e de Acolhimento, com uma exposição de livros e obras de arte que valorizam a criatividade, a cultura e a identidade alegretense.\n\nExpositores: Bárbara Mossellim da Costa (artista visual) e Paulino Dorneles Fernandes Neto (escritor). A mostra celebra também os 15 anos do projeto Turminha Legal de incentivo à leitura.",
+      "organizador": "Secretaria Municipal de Desenvolvimento Econômico e Turismo",
+      "gratuito": true,
+      "imagem": "img/eventos/talentos-do-baita-chao-2026-06-22",
+      "imagem_largura": 960,
+      "imagem_altura": 1200,
+      "imagem_alt": "Cartaz da exposição Talentos do Baita Chão, de 22 a 26 de junho de 2026, das 9h às 18h, no CAT da Praça Getúlio Vargas, com quadros de paisagens do Pampa, um cão, um gato e livros do projeto Turminha Legal",
+      "traducoes": {
+        "es": {
+          "titulo": "Talentos do Baita Chão: exposición de obras de arte y lectura",
+          "resumo": "Exposición de libros y obras de arte de talentos de Alegrete en el Centro de Atención al Turista, con los 15 años del proyecto Turminha Legal de incentivo a la lectura.",
+          "descricao": "El Centro de Atención al Turista abre sus puertas a una nueva edición del proyecto Talentos do Baita Chão, del programa Turismo Receptivo y de Acogida, con una exposición de libros y obras de arte que valoran la creatividad, la cultura y la identidad de Alegrete.\n\nExpositores: Bárbara Mossellim da Costa (artista visual) y Paulino Dorneles Fernandes Neto (escritor). La muestra celebra también los 15 años del proyecto Turminha Legal de incentivo a la lectura.",
+          "imagem_alt": "Cartel de la exposición Talentos do Baita Chão, del 22 al 26 de junio de 2026, de 9 a 18 h, en el CAT de la Praça Getúlio Vargas, con cuadros de paisajes del Pampa, un perro, un gato y libros del proyecto Turminha Legal"
+        },
+        "en": {
+          "titulo": "Talentos do Baita Chão: art and reading exhibition",
+          "resumo": "Books and artworks by local talent at the Tourist Information Center, celebrating 15 years of the Turminha Legal reading project.",
+          "descricao": "The Tourist Information Center hosts a new edition of the Talentos do Baita Chão project, part of the Welcoming Tourism program, with an exhibition of books and artworks that celebrate the creativity, culture and identity of Alegrete.\n\nExhibitors: Bárbara Mossellim da Costa (visual artist) and Paulino Dorneles Fernandes Neto (writer). The show also marks 15 years of the Turminha Legal reading project.",
+          "imagem_alt": "Poster for the Talentos do Baita Chão exhibition, June 22 to 26, 2026, 9 AM to 6 PM, at the CAT tourist center on Praça Getúlio Vargas, with paintings of Pampa landscapes, a dog, a cat and books from the Turminha Legal project"
+        }
+      }
+    },
+    {
+      "id": "reuniao-do-ovinos-do-alegrete-2026-06-23",
+      "titulo": "Reunião do Ovinos do Alegrete",
+      "categoria": "comunidade",
+      "data_inicio": "2026-06-23",
+      "hora_inicio": "18:00",
+      "local": {
+        "nome": "Stand do Sindicato Rural de Alegrete, Parque de Exposições Dr. Lauro Dornelles"
+      },
+      "resumo": "Reunião aberta do grupo Ovinos do Alegrete para fortalecer a ovinocultura no município: comercialização de cordeiros, preços e calendário.",
+      "descricao": "Todos estão convidados. A participação é muito importante para o fortalecimento da ovinocultura em Alegrete.\n\nPauta:\na) levantamento do número de cordeiros (magros e gordos) para comercialização na primavera (outubro a dezembro);\nb) relato sobre a venda coletiva e a possibilidade de comercializações futuras;\nc) apresentação de preços (frigoríficos e invernadores);\nd) apresentação e depoimentos sobre a participação nos eventos de Santa Margarida e Uruguaiana;\ne) calendário de reuniões de 2026.",
+      "organizador": "Ovinos do Alegrete e Sindicato Rural de Alegrete",
+      "imagem": "img/eventos/reuniao-do-ovinos-do-alegrete-2026-06-23",
+      "imagem_largura": 1056,
+      "imagem_altura": 992,
+      "imagem_alt": "Cartaz da Reunião do Ovinos do Alegrete, em 23 de junho, às 18h, no stand do Sindicato Rural no Parque de Exposições Dr. Lauro Dornelles, sobre um campo com ovelhas",
+      "traducoes": {
+        "es": {
+          "titulo": "Reunión de Ovinos do Alegrete",
+          "resumo": "Reunión abierta del grupo Ovinos do Alegrete para fortalecer la ovinocultura en el municipio: venta de corderos, precios y calendario.",
+          "descricao": "Todos están invitados. La participación es muy importante para fortalecer la ovinocultura en Alegrete.\n\nTemario:\na) relevamiento de la cantidad de corderos (flacos y gordos) para la venta en primavera (octubre a diciembre);\nb) informe sobre la venta colectiva y la posibilidad de ventas futuras;\nc) presentación de precios (frigoríficos e invernadores);\nd) presentación y testimonios sobre la participación en los eventos de Santa Margarida y Uruguaiana;\ne) calendario de reuniones de 2026.",
+          "imagem_alt": "Cartel de la reunión de Ovinos do Alegrete, el 23 de junio, a las 18 h, en el stand del Sindicato Rural en el Parque de Exposiciones Dr. Lauro Dornelles, sobre un campo con ovejas"
+        },
+        "en": {
+          "titulo": "Ovinos do Alegrete meeting",
+          "resumo": "Open meeting of the Ovinos do Alegrete sheep farmers group: lamb sales, prices and the meeting calendar.",
+          "descricao": "Everyone is welcome. Your participation matters for strengthening sheep farming in Alegrete.\n\nAgenda:\na) count of lambs (lean and finished) for sale in spring (October to December);\nb) report on the joint sale and possible future sales;\nc) price overview (meatpackers and finishers);\nd) presentations and accounts of the events in Santa Margarida and Uruguaiana;\ne) 2026 meeting calendar.",
+          "imagem_alt": "Poster for the Ovinos do Alegrete meeting, June 23, 6 PM, at the Rural Union stand in the Dr. Lauro Dornelles Exhibition Park, over a field with sheep"
+        }
+      }
+    },
+    {
+      "id": "festival-mesa-gaucha-2026-06-23",
+      "titulo": "Festival Mesa Gaúcha: Turismo em Movimento 2026",
+      "categoria": "feiras",
+      "data_inicio": "2026-06-23",
+      "hora_inicio": "13:30",
+      "local": {
+        "nome": "Restaurante do Parque Dr. Lauro Dornelles",
+        "endereco": "Avenida Tiarajú, 1685"
+      },
+      "resumo": "Festival da Secretaria de Turismo do RS com palestras sobre o turismo gaúcho e em Alegrete, workshop de gastronomia, pop-up gastronômico e degustações.",
+      "descricao": "A Secretaria de Turismo do Estado do Rio Grande do Sul apresenta o Festival Mesa Gaúcha e a missão técnica Turismo em Movimento 2026, em Alegrete.\n\nProgramação:\n13h30: abertura\n14h: Conquistas do Turismo Gaúcho (SETUR RS)\n14h30: case Portal Alegrete, com Diego Kreutz\n14h45: Empreender Turismo e Visit Alegrete (Sedetur Alegrete)\n15h: workshop Festival Mesa Gaúcha, com Diogo Carvalho e Lela Zaniol\n16h20: coffee e degustações\n\nPop-up gastronômico em parceria com os Produtores Gaúchos Unidos.",
+      "organizador": "Secretaria de Turismo do Estado do Rio Grande do Sul",
+      "link": "https://forms.gle/7e9soJjXH8yfB6zBA",
+      "link_rotulo": "Inscrições",
+      "imagem": "img/eventos/festival-mesa-gaucha-2026-06-23",
+      "imagem_largura": 892,
+      "imagem_altura": 1200,
+      "imagem_alt": "Cartaz do Festival Mesa Gaúcha, Turismo em Movimento 2026, em 23 de junho de 2026, no restaurante do Parque Dr. Lauro Dornelles, com a programação da tarde",
+      "traducoes": {
+        "es": {
+          "titulo": "Festival Mesa Gaúcha: Turismo em Movimento 2026",
+          "resumo": "Festival de la Secretaría de Turismo de Rio Grande do Sul con charlas sobre el turismo gaúcho y en Alegrete, taller de gastronomía, pop-up gastronómico y degustaciones.",
+          "descricao": "La Secretaría de Turismo del Estado de Rio Grande do Sul presenta el Festival Mesa Gaúcha y la misión técnica Turismo em Movimento 2026, en Alegrete.\n\nPrograma:\n13.30: apertura\n14.00: Logros del Turismo Gaúcho (SETUR RS)\n14.30: caso Portal Alegrete, con Diego Kreutz\n14.45: Emprender Turismo y Visit Alegrete (Sedetur Alegrete)\n15.00: taller Festival Mesa Gaúcha, con Diogo Carvalho y Lela Zaniol\n16.20: café y degustaciones\n\nPop-up gastronómico en alianza con los Produtores Gaúchos Unidos.",
+          "link_rotulo": "Inscripciones",
+          "imagem_alt": "Cartel del Festival Mesa Gaúcha, Turismo em Movimento 2026, el 23 de junio de 2026, en el restaurante del Parque Dr. Lauro Dornelles, con el programa de la tarde"
+        },
+        "en": {
+          "titulo": "Festival Mesa Gaúcha: Turismo em Movimento 2026",
+          "resumo": "Rio Grande do Sul Tourism Department festival with talks on tourism in the state and in Alegrete, a food workshop, a gastronomic pop-up and tastings.",
+          "descricao": "The Rio Grande do Sul State Tourism Department presents the Festival Mesa Gaúcha and the Turismo em Movimento 2026 technical mission in Alegrete.\n\nProgram:\n1:30 PM: opening\n2:00 PM: Achievements of Tourism in Rio Grande do Sul (SETUR RS)\n2:30 PM: the Portal Alegrete case, with Diego Kreutz\n2:45 PM: Tourism entrepreneurship and Visit Alegrete (Sedetur Alegrete)\n3:00 PM: Festival Mesa Gaúcha workshop, with Diogo Carvalho and Lela Zaniol\n4:20 PM: coffee and tastings\n\nGastronomic pop-up in partnership with Produtores Gaúchos Unidos.",
+          "link_rotulo": "Sign up",
+          "imagem_alt": "Poster for the Festival Mesa Gaúcha, Turismo em Movimento 2026, June 23, 2026, at the Dr. Lauro Dornelles Park restaurant, with the afternoon program"
+        }
+      }
+    },
+    {
+      "id": "english-meetup-alegrete-noite-de-karaoke-2026-06-24",
+      "titulo": "English Meetup Alegrete: noite de karaokê",
+      "categoria": "educacao",
+      "data_inicio": "2026-06-24",
+      "hora_inicio": "19:30",
+      "hora_fim": "21:30",
+      "local": {
+        "nome": "Cocktails and Dreams"
+      },
+      "resumo": "Noite de karaokê do English Meetup Alegrete: inglês na prática, música e novas amizades.",
+      "descricao": "O English Meetup Alegrete fecha junho com uma noite de karaokê no Cocktails and Dreams. Inglês na prática, novas amizades e muita diversão, num ambiente leve e acolhedor. Chame os amigos!",
+      "organizador": "English Meetup Alegrete",
+      "imagem": "img/eventos/english-meetup-alegrete-noite-de-karaoke-2026-06-24",
+      "imagem_largura": 960,
+      "imagem_altura": 1200,
+      "imagem_alt": "Cartaz do English Meetup Alegrete de junho, com encontro em 17 de junho no La Boqueria e noite de karaokê em 24 de junho no Cocktails and Dreams, das 19h30 às 21h30",
+      "traducoes": {
+        "es": {
+          "titulo": "English Meetup Alegrete: noche de karaoke",
+          "resumo": "Noche de karaoke del English Meetup Alegrete: inglés en la práctica, música y nuevas amistades.",
+          "descricao": "El English Meetup Alegrete cierra junio con una noche de karaoke en Cocktails and Dreams. Inglés en la práctica, nuevas amistades y mucha diversión, en un ambiente relajado y acogedor. ¡Traé a tus amigos!",
+          "imagem_alt": "Cartel del English Meetup Alegrete de junio, con encuentro el 17 de junio en La Boqueria y noche de karaoke el 24 de junio en Cocktails and Dreams, de 19.30 a 21.30"
+        },
+        "en": {
+          "titulo": "English Meetup Alegrete: karaoke night",
+          "resumo": "Karaoke night at English Meetup Alegrete: English in practice, music and new friends.",
+          "descricao": "English Meetup Alegrete wraps up June with a karaoke night at Cocktails and Dreams. English in practice, new friends and lots of fun in a relaxed, friendly setting. Bring your friends!",
+          "imagem_alt": "Poster for the June English Meetup Alegrete: a meetup on June 17 at La Boqueria and a karaoke night on June 24 at Cocktails and Dreams, 7:30 to 9:30 PM"
+        }
+      }
+    },
+    {
       "id": "14a-festa-italiana-lions-clube-ibirapuita-2026-06-27",
       "titulo": "14ª Festa Italiana do Lions Clube Alegrete Ibirapuitã",
       "categoria": "feiras",
       "data_inicio": "2026-06-27",
       "hora_inicio": "19:30",
-      "local": { "nome": "Lions Clube Alegrete Ibirapuitã" },
+      "local": {
+        "nome": "Lions Clube Alegrete Ibirapuitã"
+      },
       "organizador": "Lions Clube Alegrete Ibirapuitã",
       "link": "https://eventos-alegrete.glide.page/dl/programacao",
       "link_rotulo": "Agenda oficial",
       "traducoes": {
-        "es": { "titulo": "14ª Fiesta Italiana del Lions Club Alegrete Ibirapuitã", "link_rotulo": "Agenda oficial" },
-        "en": { "titulo": "14th Italian Festival of the Lions Club Alegrete Ibirapuitã", "link_rotulo": "Official calendar" }
+        "es": {
+          "titulo": "14ª Fiesta Italiana del Lions Club Alegrete Ibirapuitã",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "14th Italian Festival of the Lions Club Alegrete Ibirapuitã",
+          "link_rotulo": "Official calendar"
+        }
+      }
+    },
+    {
+      "id": "reforma-tributaria-no-agronegocio-2026-07-13",
+      "titulo": "Palestra Reforma Tributária no Agronegócio e seus Impactos",
+      "categoria": "educacao",
+      "data_inicio": "2026-07-13",
+      "hora_inicio": "08:00",
+      "local": {
+        "nome": "Sede do Sindicato Rural de Alegrete"
+      },
+      "resumo": "Palestra de Márcio Zimmermann sobre as mudanças da Reforma Tributária para produtores rurais, empresas e toda a cadeia do agro.",
+      "descricao": "A Reforma Tributária traz mudanças importantes para produtores rurais, empresas e toda a cadeia do agronegócio. A palestra explica os impactos, esclarece dúvidas e ajuda a se preparar para o novo cenário.\n\nPalestrante: Márcio Zimmermann. Realização do Sindicato Rural de Alegrete e do SENAR Rio Grande do Sul.\n\nInscrições pelo WhatsApp do Sindicato Rural.",
+      "organizador": "Sindicato Rural de Alegrete e SENAR-RS",
+      "contato": {
+        "whatsapp": "(55) 99631-0916"
+      },
+      "imagem": "img/eventos/reforma-tributaria-no-agronegocio-2026-07-13",
+      "imagem_largura": 960,
+      "imagem_altura": 1200,
+      "imagem_alt": "Cartaz da palestra Reforma Tributária no Agronegócio e seus Impactos, com Márcio Zimmermann, em 13 de julho, às 8h, na sede do Sindicato Rural de Alegrete, com gado no campo e um gráfico em alta",
+      "traducoes": {
+        "es": {
+          "titulo": "Charla Reforma Tributaria en el Agronegocio y sus Impactos",
+          "resumo": "Charla de Márcio Zimmermann sobre los cambios de la Reforma Tributaria para productores rurales, empresas y toda la cadena del agro.",
+          "descricao": "La Reforma Tributaria trae cambios importantes para productores rurales, empresas y toda la cadena del agronegocio. La charla explica los impactos, aclara dudas y ayuda a prepararse para el nuevo escenario.\n\nDisertante: Márcio Zimmermann. Organizan el Sindicato Rural de Alegrete y el SENAR Rio Grande do Sul.\n\nInscripciones por el WhatsApp del Sindicato Rural.",
+          "imagem_alt": "Cartel de la charla Reforma Tributaria en el Agronegocio y sus Impactos, con Márcio Zimmermann, el 13 de julio, a las 8 h, en la sede del Sindicato Rural de Alegrete, con ganado en el campo y un gráfico en alza"
+        },
+        "en": {
+          "titulo": "Talk: Tax Reform in Agribusiness and its Impacts",
+          "resumo": "Márcio Zimmermann explains what Brazil's Tax Reform changes for rural producers, businesses and the whole agribusiness chain.",
+          "descricao": "Brazil's Tax Reform brings major changes for rural producers, businesses and the entire agribusiness chain. The talk explains the impacts, answers questions and helps attendees prepare.\n\nSpeaker: Márcio Zimmermann. Organized by the Alegrete Rural Union and SENAR Rio Grande do Sul.\n\nRegistration via the Rural Union's WhatsApp.",
+          "imagem_alt": "Poster for the talk on Tax Reform in Agribusiness, with Márcio Zimmermann, July 13, 8 AM, at the Alegrete Rural Union, with cattle in a field and a rising chart"
+        }
       }
     },
     {
@@ -22,12 +337,20 @@
       "categoria": "feiras",
       "data_inicio": "2026-08-08",
       "hora_inicio": "14:00",
-      "local": { "nome": "Centro Cultural" },
+      "local": {
+        "nome": "Centro Cultural"
+      },
       "link": "https://eventos-alegrete.glide.page/dl/programacao",
       "link_rotulo": "Agenda oficial",
       "traducoes": {
-        "es": { "titulo": "Feria de Emprendimiento Femenino: especial Día del Padre", "link_rotulo": "Agenda oficial" },
-        "en": { "titulo": "Women's Entrepreneurship Fair: Father's Day special", "link_rotulo": "Official calendar" }
+        "es": {
+          "titulo": "Feria de Emprendimiento Femenino: especial Día del Padre",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Women's Entrepreneurship Fair: Father's Day special",
+          "link_rotulo": "Official calendar"
+        }
       }
     },
     {
@@ -37,14 +360,24 @@
       "data_inicio": "2026-09-18",
       "data_fim": "2026-09-25",
       "hora_inicio": "08:00",
-      "local": { "nome": "Alegrete (vários locais)" },
+      "local": {
+        "nome": "Alegrete (vários locais)"
+      },
       "resumo": "Blitze educativas, palestras, atividades comunitárias e mobilizações.",
       "gratuito": true,
       "link": "https://eventos-alegrete.glide.page/dl/programacao",
       "link_rotulo": "Agenda oficial",
       "traducoes": {
-        "es": { "titulo": "Semana Nacional del Tránsito", "resumo": "Operativos educativos, charlas, actividades comunitarias y movilizaciones.", "link_rotulo": "Agenda oficial" },
-        "en": { "titulo": "National Traffic Safety Week", "resumo": "Educational checkpoints, talks, community activities and mobilizations.", "link_rotulo": "Official calendar" }
+        "es": {
+          "titulo": "Semana Nacional del Tránsito",
+          "resumo": "Operativos educativos, charlas, actividades comunitarias y movilizaciones.",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "National Traffic Safety Week",
+          "resumo": "Educational checkpoints, talks, community activities and mobilizations.",
+          "link_rotulo": "Official calendar"
+        }
       }
     },
     {
@@ -53,14 +386,24 @@
       "categoria": "tradicionalismo",
       "data_inicio": "2026-09-20",
       "hora_inicio": "07:00",
-      "local": { "nome": "Centro de Alegrete" },
+      "local": {
+        "nome": "Centro de Alegrete"
+      },
       "resumo": "Encerramento da Semana Farroupilha com o tradicional Desfile de Cavaleiros, realizado desde 1954 e considerado um dos maiores do Brasil.",
       "gratuito": true,
       "link": "https://eventos-alegrete.glide.page/dl/programacao",
       "link_rotulo": "Agenda oficial",
       "traducoes": {
-        "es": { "titulo": "Semana Farroupilha", "resumo": "Cierre de la Semana Farroupilha con el tradicional Desfile de Jinetes, realizado desde 1954 y uno de los mayores de Brasil.", "link_rotulo": "Agenda oficial" },
-        "en": { "titulo": "Farroupilha Week", "resumo": "Closing of Farroupilha Week with the traditional Horsemen's Parade, held since 1954 and one of Brazil's largest.", "link_rotulo": "Official calendar" }
+        "es": {
+          "titulo": "Semana Farroupilha",
+          "resumo": "Cierre de la Semana Farroupilha con el tradicional Desfile de Jinetes, realizado desde 1954 y uno de los mayores de Brasil.",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Farroupilha Week",
+          "resumo": "Closing of Farroupilha Week with the traditional Horsemen's Parade, held since 1954 and one of Brazil's largest.",
+          "link_rotulo": "Official calendar"
+        }
       }
     },
     {
@@ -70,12 +413,20 @@
       "data_inicio": "2026-11-02",
       "data_fim": "2026-11-30",
       "hora_inicio": "08:00",
-      "local": { "nome": "Alegrete (vários locais)" },
+      "local": {
+        "nome": "Alegrete (vários locais)"
+      },
       "link": "https://eventos-alegrete.glide.page/dl/programacao",
       "link_rotulo": "Agenda oficial",
       "traducoes": {
-        "es": { "titulo": "Mes del Emprendimiento", "link_rotulo": "Agenda oficial" },
-        "en": { "titulo": "Entrepreneurship Month", "link_rotulo": "Official calendar" }
+        "es": {
+          "titulo": "Mes del Emprendimiento",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Entrepreneurship Month",
+          "link_rotulo": "Official calendar"
+        }
       }
     },
     {
@@ -84,12 +435,20 @@
       "categoria": "educacao",
       "data_inicio": "2026-11-05",
       "hora_inicio": "19:30",
-      "local": { "nome": "Alegrete" },
+      "local": {
+        "nome": "Alegrete"
+      },
       "link": "https://eventos-alegrete.glide.page/dl/programacao",
       "link_rotulo": "Agenda oficial",
       "traducoes": {
-        "es": { "titulo": "Charla sobre Emprendimiento (Mes del Emprendimiento)", "link_rotulo": "Agenda oficial" },
-        "en": { "titulo": "Talk on Entrepreneurship (Entrepreneurship Month)", "link_rotulo": "Official calendar" }
+        "es": {
+          "titulo": "Charla sobre Emprendimiento (Mes del Emprendimiento)",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Talk on Entrepreneurship (Entrepreneurship Month)",
+          "link_rotulo": "Official calendar"
+        }
       }
     },
     {
@@ -99,14 +458,26 @@
       "data_inicio": "2026-11-13",
       "data_fim": "2026-11-15",
       "hora_inicio": "12:00",
-      "local": { "nome": "Centro Cultural Adão Ortiz Houayek" },
+      "local": {
+        "nome": "Centro Cultural Adão Ortiz Houayek"
+      },
       "resumo": "Um dos principais eventos da cena musical local, reúne compositores e intérpretes e dá visibilidade aos talentos da região.",
-      "contato": { "instagram": "@fac.alegrete" },
+      "contato": {
+        "instagram": "@fac.alegrete"
+      },
       "link": "https://eventos-alegrete.glide.page/dl/programacao",
       "link_rotulo": "Agenda oficial",
       "traducoes": {
-        "es": { "titulo": "Festival Alegretense de la Canción (FAC)", "resumo": "Uno de los principales eventos de la escena musical local, reúne compositores e intérpretes y da visibilidad a los talentos de la región.", "link_rotulo": "Agenda oficial" },
-        "en": { "titulo": "Alegrete Song Festival (FAC)", "resumo": "One of the local music scene's main events, bringing together composers and performers and spotlighting regional talent.", "link_rotulo": "Official calendar" }
+        "es": {
+          "titulo": "Festival Alegretense de la Canción (FAC)",
+          "resumo": "Uno de los principales eventos de la escena musical local, reúne compositores e intérpretes y da visibilidad a los talentos de la región.",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "Alegrete Song Festival (FAC)",
+          "resumo": "One of the local music scene's main events, bringing together composers and performers and spotlighting regional talent.",
+          "link_rotulo": "Official calendar"
+        }
       }
     },
     {
@@ -115,13 +486,21 @@
       "categoria": "turismo",
       "data_inicio": "2026-12-05",
       "data_fim": "2026-12-06",
-      "local": { "nome": "Parque Dr. Lauro Dornelles" },
+      "local": {
+        "nome": "Parque Dr. Lauro Dornelles"
+      },
       "destaque": true,
       "link": "https://eventos-alegrete.glide.page/dl/programacao",
       "link_rotulo": "Agenda oficial",
       "traducoes": {
-        "es": { "titulo": "3.er Encuentro de Vehículos Antiguos", "link_rotulo": "Agenda oficial" },
-        "en": { "titulo": "3rd Classic Vehicle Meet", "link_rotulo": "Official calendar" }
+        "es": {
+          "titulo": "3.er Encuentro de Vehículos Antiguos",
+          "link_rotulo": "Agenda oficial"
+        },
+        "en": {
+          "titulo": "3rd Classic Vehicle Meet",
+          "link_rotulo": "Official calendar"
+        }
       }
     }
   ]

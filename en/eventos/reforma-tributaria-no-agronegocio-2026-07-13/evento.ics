@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Talk: Tax Reform in Agribusiness and its Impacts
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:reforma-tributaria-no-agronegocio-2026-07-13@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260713T110000Z
+DURATION:PT2H
+SUMMARY:Talk: Tax Reform in Agribusiness and its Impacts
+LOCATION:Sede do Sindicato Rural de Alegrete\, Alegrete - RS
+DESCRIPTION:Márcio Zimmermann explains what Brazil's Tax Reform changes fo
+ r rural producers\, businesses and the whole agribusiness chain.\nMais inf
+ ormações: https://agenda.alegrete.org/en/eventos/reforma-tributaria-no-a
+ gronegocio-2026-07-13/
+URL:https://agenda.alegrete.org/en/eventos/reforma-tributaria-no-agronegoci
+ o-2026-07-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

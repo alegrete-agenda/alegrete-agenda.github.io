@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Oficina Trabalho em Equipe: entre relações\, desafios e cone
+ xões
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:trabalho-em-equipe-2026-06-15@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260615T210000Z
+DURATION:PT2H
+SUMMARY:Oficina Trabalho em Equipe: entre relações\, desafios e conexões
+LOCATION:CTG Farroupilha\, Oficina de Pátria\, Alegrete - RS
+DESCRIPTION:Oficina com a psicóloga Bárbara Correia sobre comunicação e
+  cooperação em equipe\, para participantes do Programa Municipal de Turi
+ smo Rural\, seguida de jantar por adesão.\nValor: Oficina gratuita\; jant
+ ar por adesão: R$ 15\,00 por pessoa\nMais informações: https://agenda.a
+ legrete.org/eventos/trabalho-em-equipe-2026-06-15/
+URL:https://agenda.alegrete.org/eventos/trabalho-em-equipe-2026-06-15/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

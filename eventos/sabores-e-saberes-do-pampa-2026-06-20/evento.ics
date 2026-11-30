@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Oficina Sabores e Saberes do Pampa
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:sabores-e-saberes-do-pampa-2026-06-20@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260620T120000Z
+DTEND:20260620T200000Z
+SUMMARY:Oficina Sabores e Saberes do Pampa
+LOCATION:Quilombo Rincão da Chirca\, Rosário do Sul (RS)\, Alegrete - RS
+DESCRIPTION:Segunda edição da oficina sobre como valorizar\, produzir e v
+ ender produtos locais do Pampa\, em Rosário do Sul. Participação gratui
+ ta.\nMais informações: https://agenda.alegrete.org/eventos/sabores-e-sab
+ eres-do-pampa-2026-06-20/
+URL:https://agenda.alegrete.org/eventos/sabores-e-saberes-do-pampa-2026-06-
+ 20/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

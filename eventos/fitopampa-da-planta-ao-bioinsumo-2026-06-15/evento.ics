@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:FitoPampa: da planta ao bioinsumo
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:fitopampa-da-planta-ao-bioinsumo-2026-06-15@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260615T180000Z
+DURATION:PT2H
+SUMMARY:FitoPampa: da planta ao bioinsumo
+LOCATION:CTG Farroupilha\, Oficina de Pátria\, Alegrete - RS
+DESCRIPTION:Palestra sobre os óleos essenciais do Bioma Pampa e seu uso em
+  bioinsumos\, com a Dra. Adriana Carla Dias Trevisan (UERGS)\, na reunião
+  do COMTUR.\nMais informações: https://agenda.alegrete.org/eventos/fitop
+ ampa-da-planta-ao-bioinsumo-2026-06-15/
+URL:https://agenda.alegrete.org/eventos/fitopampa-da-planta-ao-bioinsumo-20
+ 26-06-15/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

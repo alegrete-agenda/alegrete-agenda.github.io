@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Teamwork workshop: relationships\, challenges and connections
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:trabalho-em-equipe-2026-06-15@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260615T210000Z
+DURATION:PT2H
+SUMMARY:Teamwork workshop: relationships\, challenges and connections
+LOCATION:CTG Farroupilha\, Oficina de Pátria\, Alegrete - RS
+DESCRIPTION:Workshop with psychologist Bárbara Correia on communication an
+ d cooperation in teams\, for members of the Rural Tourism Program\, follow
+ ed by an optional dinner.\nValor: Free workshop\; optional dinner: R$ 15.0
+ 0 per person\nMais informações: https://agenda.alegrete.org/en/eventos/t
+ rabalho-em-equipe-2026-06-15/
+URL:https://agenda.alegrete.org/en/eventos/trabalho-em-equipe-2026-06-15/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

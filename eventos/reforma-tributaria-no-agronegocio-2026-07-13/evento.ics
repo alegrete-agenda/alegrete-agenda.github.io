@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Palestra Reforma Tributária no Agronegócio e seus Impactos
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:reforma-tributaria-no-agronegocio-2026-07-13@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260713T110000Z
+DURATION:PT2H
+SUMMARY:Palestra Reforma Tributária no Agronegócio e seus Impactos
+LOCATION:Sede do Sindicato Rural de Alegrete\, Alegrete - RS
+DESCRIPTION:Palestra de Márcio Zimmermann sobre as mudanças da Reforma Tr
+ ibutária para produtores rurais\, empresas e toda a cadeia do agro.\nMais
+  informações: https://agenda.alegrete.org/eventos/reforma-tributaria-no-
+ agronegocio-2026-07-13/
+URL:https://agenda.alegrete.org/eventos/reforma-tributaria-no-agronegocio-2
+ 026-07-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

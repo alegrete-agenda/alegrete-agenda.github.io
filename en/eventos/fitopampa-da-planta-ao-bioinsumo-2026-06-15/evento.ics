@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:FitoPampa: from plant to bio-input
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:fitopampa-da-planta-ao-bioinsumo-2026-06-15@agenda.alegrete.org
+DTSTAMP:20261130T000000Z
+DTSTART:20260615T180000Z
+DURATION:PT2H
+SUMMARY:FitoPampa: from plant to bio-input
+LOCATION:CTG Farroupilha\, Oficina de Pátria\, Alegrete - RS
+DESCRIPTION:Talk on essential oils from the Pampa biome and their use in ag
+ ricultural bio-inputs\, by Dr. Adriana Carla Dias Trevisan (UERGS)\, at th
+ e COMTUR meeting.\nMais informações: https://agenda.alegrete.org/en/even
+ tos/fitopampa-da-planta-ao-bioinsumo-2026-06-15/
+URL:https://agenda.alegrete.org/en/eventos/fitopampa-da-planta-ao-bioinsumo
+ -2026-06-15/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
