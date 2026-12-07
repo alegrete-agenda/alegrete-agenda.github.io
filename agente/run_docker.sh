@@ -125,7 +125,7 @@ Configuração:
   configurar    passo a passo (também "config"): Claude, GitHub, WhatsApp,
                 grupos, operadores e modo, nessa ordem
   configurar whatsapp    número do agente e pareamento
-  configurar grupos      escolhe, pelo nome, os grupos cujos pedidos vão à Agenda
+  configurar grupos      escolhe, pelo número, o grupo de publicação da Agenda
   configurar operadores  inclui, ativa, inativa e remove operadores
   configurar claude      credencial do Claude (o mesmo que "token claude")
   configurar github      repositório, token e conferência da permissão de envio

@@ -5,7 +5,7 @@
 //   node src/cli.js pessoas
 //   node src/cli.js ativar QUEM | inativar QUEM | remover QUEM
 //   node src/cli.js operadores          assistente interativo (incluir, inativar)
-//   node src/cli.js grupos              assistente: escolher grupos pelo nome (app em execução)
+//   node src/cli.js grupos              assistente: escolher grupos pelo número (app em execução)
 
 import fs from 'node:fs';
 import readline from 'node:readline/promises';
@@ -95,6 +95,15 @@ async function assistenteOperadores() {
   }
 }
 
+/** Lê o número digitado como posição (base 0) numa lista de `total` itens. */
+export function escolherNumero(texto, total) {
+  const t = String(texto || '').trim();
+  if (!/^\d+$/.test(t)) return { erro: 'Digite um único número da lista.' };
+  const n = Number(t);
+  if (n < 1 || n > total) return { erro: `${n} está fora da lista (1 a ${total}).` };
+  return { indice: n - 1 };
+}
+
 async function assistenteGrupos() {
   const s = carregar();
   let disponiveis;
@@ -107,25 +116,24 @@ async function assistenteGrupos() {
   }
   if (!disponiveis.length) throw new Error('o número do agente não está em nenhum grupo. Adicione-o ao grupo de divulgação e tente de novo.');
   disponiveis.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-  const marcados = new Set(s.grupos.map((g) => g.jid));
+  const ligado = s.grupos[0] && s.grupos[0].jid;
+  console.log('\nGrupos do WhatsApp do agente (a Agenda usa um único grupo de publicação):');
+  disponiveis.forEach((g, i) => console.log(`${String(i + 1).padStart(3)}. ${g.nome}${g.jid === ligado ? '  (ligado hoje)' : ''}`));
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  let r;
   try {
-    for (;;) {
-      console.log('\nGrupos do WhatsApp do agente ([x] = pedidos deste grupo vão para a Agenda):');
-      disponiveis.forEach((g, i) => console.log(`${String(i + 1).padStart(3)}. [${marcados.has(g.jid) ? 'x' : ' '}] ${g.nome}`));
-      const r = (await rl.question('\nNúmero do grupo para marcar ou desmarcar ([enter] conclui): ')).trim();
-      if (!r) break;
-      const g = disponiveis[Number(r) - 1];
-      if (!g) console.log('  Número fora da lista.');
-      else if (marcados.has(g.jid)) marcados.delete(g.jid);
-      else marcados.add(g.jid);
-    }
+    r = await perguntar(rl, '\nNúmero do grupo de publicação ([enter] mantém como está): ', (t) => (t ? escolherNumero(t, disponiveis.length).erro : null));
   } finally {
     rl.close();
   }
-  s.grupos = disponiveis.filter((g) => marcados.has(g.jid)).map((g) => ({ jid: g.jid, nome: g.nome }));
+  if (!r) {
+    console.log('Nada mudou.');
+    return;
+  }
+  const g = disponiveis[escolherNumero(r, disponiveis.length).indice];
+  s.grupos = [{ jid: g.jid, nome: g.nome }];
   gravarSetup(s);
-  console.log(`${s.grupos.length} grupo(s) ligado(s) à Agenda.`);
+  console.log(`Grupo de publicação: ${g.nome}.`);
 }
 
 /** Confere a credencial do Claude com uma pergunta mínima (usado pelo token claude). */

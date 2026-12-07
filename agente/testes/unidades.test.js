@@ -11,7 +11,7 @@ import { semTravessao, cartaoPedido, quando } from '../src/textos.js';
 import { Agrupador } from '../src/agrupador.js';
 import { Armazem } from '../src/armazem.js';
 import { argumentos, lerSaida, ErroClaude } from '../src/claude.js';
-import { acharPessoa } from '../src/cli.js';
+import { acharPessoa, escolherNumero } from '../src/cli.js';
 
 test('comandos: formatos aceitos, com acentos, negrito e motivos preservados', () => {
   assert.deepEqual(analisarComando('aprovar 12'), { acao: 'aprovar', numero: 12 });
@@ -178,4 +178,13 @@ test('ilustração: só aceita cena e alt completos, sem credencial, e nunca par
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('configurar grupos: escolhe um único grupo pelo número', () => {
+  assert.deepEqual(escolherNumero('2', 3), { indice: 1 });
+  assert.deepEqual(escolherNumero(' 3 ', 3), { indice: 2 });
+  assert.ok(escolherNumero('0', 3).erro);
+  assert.ok(escolherNumero('4', 3).erro);
+  assert.ok(escolherNumero('1 2', 3).erro);
+  assert.ok(escolherNumero('x', 3).erro);
 });

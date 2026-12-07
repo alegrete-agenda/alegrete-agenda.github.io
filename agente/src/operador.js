@@ -313,7 +313,7 @@ export class ComandosOperador {
     const d = this.armazem.dados;
     const linhas = [
       '*Situação da Agenda*',
-      `Modo: ${config.modo === 'real' ? 'real (publica no GitHub)' : 'teste (só cópia local)'}`,
+      `Modo: ${config.modo === 'real' ? 'real (publica no GitHub)' : 'teste (eventos só na cópia local; prévias no GitHub Pages)'}`,
       `WhatsApp: ${estadoWhatsapp.situacao}`,
       `Pedidos aguardando aprovação: ${this.armazem.pendentes().length}`,
       `Eventos por vir no site: ${this.proximos().length}`,

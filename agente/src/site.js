@@ -46,6 +46,11 @@ export function emSerie(tarefa) {
   return proxima;
 }
 
+/** Arquivos que uma prévia pode criar, mudar ou apagar (e só eles). */
+export function ehArquivoDePrevia(caminho) {
+  return caminho === 'dados/previas.json' || caminho.startsWith('previa/') || /^img\/eventos\/previa-[^/]+$/.test(caminho);
+}
+
 export class Site {
   constructor(armazem) {
     this.armazem = armazem;
@@ -96,23 +101,23 @@ export class Site {
     return JSON.parse(fs.readFileSync(this.caminho('dados', 'eventos.json'), 'utf8')).eventos;
   }
 
-  lerPrevias() {
-    const arquivo = this.caminho('dados', 'previas.json');
+  lerPrevias(dir = this.dir) {
+    const arquivo = path.join(dir, 'dados', 'previas.json');
     return fs.existsSync(arquivo) ? JSON.parse(fs.readFileSync(arquivo, 'utf8')).previas || [] : [];
   }
 
-  #gravarPrevias(previas) {
-    const destino = this.caminho('dados', 'previas.json');
+  #gravarPrevias(previas, dir) {
+    const destino = path.join(dir, 'dados', 'previas.json');
     fs.writeFileSync(`${destino}.part`, `${JSON.stringify({ versao: 1, previas }, null, 2)}\n`);
     fs.renameSync(`${destino}.part`, destino);
   }
 
   /** Tira a prévia da lista e apaga o cartaz dela (a página some na geração seguinte). */
-  #tirarPrevia(token) {
+  #tirarPrevia(token, dir) {
     if (!token) return;
-    const previas = this.lerPrevias();
-    if (previas.some((p) => p.token === token)) this.#gravarPrevias(previas.filter((p) => p.token !== token));
-    for (const ext of ['.jpg', '.webp', '-640.webp']) fs.rmSync(this.caminho('img', 'eventos', `previa-${token}${ext}`), { force: true });
+    const previas = this.lerPrevias(dir);
+    if (previas.some((p) => p.token === token)) this.#gravarPrevias(previas.filter((p) => p.token !== token), dir);
+    for (const ext of ['.jpg', '.webp', '-640.webp']) fs.rmSync(path.join(dir, 'img', 'eventos', `previa-${token}${ext}`), { force: true });
   }
 
   async #desfazer() {
@@ -122,22 +127,45 @@ export class Site {
 
   /**
    * Grava (ou troca) a prévia não listada de um pedido em previa/<token>/ e
-   * publica. `converter(origem, destinoBase)` prepara o cartaz.
+   * publica no GitHub Pages (nos dois modos). `converter(origem, destinoBase)`
+   * prepara o cartaz.
    */
   publicarPrevia({ token, numero, revisao, evento, cartaz, whatsapp }, converter, mensagem) {
-    return emSerie(async () => {
-      await this.sincronizar();
+    return this.#mudarPrevias(async (dir) => {
       const ev = { ...evento };
       delete ev.imagem;
+      if (cartaz && fs.existsSync(cartaz)) {
+        const dim = await converter(cartaz, path.join(dir, 'img', 'eventos', `previa-${token}`));
+        Object.assign(ev, { imagem: `img/eventos/previa-${token}`, imagem_largura: dim.largura, imagem_altura: dim.altura });
+      }
+      const previas = this.lerPrevias(dir).filter((p) => p.token !== token);
+      this.#gravarPrevias([...previas, { token, numero, revisao, whatsapp: whatsapp || null, evento: ev }], dir);
+      const saida = await this.gerar(dir);
+      if (saida.includes(`prévia ${token}:`)) throw new Error(`o gerador não montou a prévia: ${saida.slice(0, 300)}`);
+    }, mensagem);
+  }
+
+  /** Remove a prévia de um pedido decidido (rejeitado) e publica. */
+  descartarPrevia(token, mensagem) {
+    return this.#mudarPrevias(async (dir) => {
+      this.#tirarPrevia(token, dir);
+      await this.gerar(dir);
+    }, mensagem);
+  }
+
+  /**
+   * Prévias vão sempre ao GitHub Pages, porque os operadores aprovam pelo
+   * celular. No modo real, pelo caminho de sempre. No modo teste, a cópia
+   * local guarda commits que não podem sair (eventos aprovados em teste):
+   * a prévia é montada numa árvore à parte, a partir do que está no GitHub,
+   * e só os arquivos de prévia entram no commit enviado.
+   */
+  #mudarPrevias(alterar, mensagem) {
+    return emSerie(async () => {
+      if (config.modo !== 'real') return this.#previasNoGitHub(alterar, mensagem);
+      await this.sincronizar();
       try {
-        if (cartaz && fs.existsSync(cartaz)) {
-          const dim = await converter(cartaz, this.caminho('img', 'eventos', `previa-${token}`));
-          Object.assign(ev, { imagem: `img/eventos/previa-${token}`, imagem_largura: dim.largura, imagem_altura: dim.altura });
-        }
-        const previas = this.lerPrevias().filter((p) => p.token !== token);
-        this.#gravarPrevias([...previas, { token, numero, revisao, whatsapp: whatsapp || null, evento: ev }]);
-        const saida = await this.gerar();
-        if (saida.includes(`prévia ${token}:`)) throw new Error(`o gerador não montou a prévia: ${saida.slice(0, 300)}`);
+        await alterar(this.dir);
       } catch (e) {
         await this.#desfazer();
         throw e;
@@ -146,19 +174,34 @@ export class Site {
     });
   }
 
-  /** Remove a prévia de um pedido decidido (rejeitado) e publica. */
-  descartarPrevia(token, mensagem) {
-    return emSerie(async () => {
-      await this.sincronizar();
-      this.#tirarPrevia(token);
+  async #previasNoGitHub(alterar, mensagem) {
+    const dir = path.join(config.dirModificacoes, 'previas-github');
+    let motivo = '';
+    for (let tentativa = 1; tentativa <= 3; tentativa += 1) {
+      await git(['fetch', '--quiet', 'origin', config.repoRamo]);
+      await this.#novaArvore(dir, `origin/${config.repoRamo}`);
       try {
-        await this.gerar();
-      } catch (e) {
-        await this.#desfazer();
-        throw e;
+        await alterar(dir);
+        const status = await git(['status', '--porcelain', '-z', '--untracked-files=all'], dir);
+        const caminhos = status.split('\0').filter(Boolean).map((linha) => linha.slice(3)).filter(ehArquivoDePrevia);
+        if (caminhos.length === 0) return { commit: null, enviado: false };
+        await git(['add', '-A', '--', ...caminhos], dir);
+        await git(['commit', '--quiet', '-m', mensagem], dir);
+        const commit = await git(['rev-parse', '--short', 'HEAD'], dir);
+        try {
+          await git(['push', '--quiet', 'origin', `HEAD:${config.repoRamo}`], dir);
+        } catch (e) {
+          motivo = e.message.split('\n')[0];
+          log.aviso(`push da prévia recusado (tentativa ${tentativa}):`, motivo);
+          continue;
+        }
+        await this.sincronizar();
+        return { commit, enviado: true };
+      } finally {
+        await this.descartarCopia(dir);
       }
-      return this.#commitEEnviar(mensagem);
-    });
+    }
+    throw new Error(`o GitHub recusou o envio da prévia: ${motivo}`);
   }
 
   #gravarEventos(eventos) {
@@ -188,15 +231,23 @@ export class Site {
       const antes = this.lerEventos();
       const depois = await mutacao(structuredClone(antes));
       this.#gravarEventos(depois);
-      // Pedido aprovado: a prévia sai no mesmo commit em que o evento entra.
-      this.#tirarPrevia(tirarPrevia);
+      // Pedido aprovado: no modo real, a prévia sai no mesmo commit em que o
+      // evento entra; no modo teste, ela está no GitHub e sai de lá à parte.
+      if (config.modo === 'real') this.#tirarPrevia(tirarPrevia, this.dir);
       try {
         await this.gerar();
       } catch (e) {
         await this.#desfazer();
         throw e;
       }
-      return this.#commitEEnviar(mensagem);
+      const r = await this.#commitEEnviar(mensagem);
+      if (config.modo !== 'real' && tirarPrevia) {
+        await this.#previasNoGitHub(async (dir) => {
+          this.#tirarPrevia(tirarPrevia, dir);
+          await this.gerar(dir);
+        }, `Remove a prévia ${tirarPrevia.slice(0, 8)} (pedido aprovado)`).catch((e) => log.aviso('não consegui tirar a prévia do GitHub:', e.message));
+      }
+      return r;
     });
   }
 
@@ -271,16 +322,21 @@ export class Site {
     const dir = path.join(config.dirModificacoes, String(numero));
     await emSerie(async () => {
       await this.sincronizar();
-      fs.rmSync(dir, { recursive: true, force: true });
-      try {
-        await git(['worktree', 'prune']);
-      } catch {
-        // Nada a limpar.
-      }
-      fs.mkdirSync(config.dirModificacoes, { recursive: true });
-      await git(['worktree', 'add', '--detach', '--quiet', dir, 'HEAD']);
+      await this.#novaArvore(dir, 'HEAD');
     });
     return dir;
+  }
+
+  /** Árvore de trabalho descartável (git worktree) em `dir`, no commit `ref`. */
+  async #novaArvore(dir, ref) {
+    fs.rmSync(dir, { recursive: true, force: true });
+    try {
+      await git(['worktree', 'prune']);
+    } catch {
+      // Nada a limpar.
+    }
+    fs.mkdirSync(path.dirname(dir), { recursive: true });
+    await git(['worktree', 'add', '--detach', '--quiet', dir, ref]);
   }
 
   /** Gera a cópia, roda os testes do gerador e devolve o resumo das mudanças. */

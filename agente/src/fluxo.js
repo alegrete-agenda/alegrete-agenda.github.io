@@ -303,8 +303,8 @@ export class Agente {
 
   // ------------------------------------------------------------ prévia
 
+  /** Sempre no GitHub Pages, também no modo teste: os operadores abrem pelo celular. */
   urlPrevia(token) {
-    if (config.modo !== 'real') return `http://127.0.0.1:${config.portaHost}/previa/previa/${token}/`;
     return `${config.siteUrl}/previa/${token}/`;
   }
 
@@ -334,7 +334,7 @@ export class Agente {
     this.vigiarPrevia(pedido.numero);
   }
 
-  /** A prévia já responde com a revisão atual? (no GitHub Pages ou, no modo teste, na cópia local) */
+  /** A prévia já responde com a revisão atual no GitHub Pages? ('local': só nos testes automáticos) */
   async previaNoAr(previa) {
     if (config.previaConfere === 'local') {
       const arquivo = this.site.caminho('previa', previa.token, 'index.html');

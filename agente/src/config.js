@@ -56,9 +56,10 @@ export const config = {
   githubToken: lerSegredo(env.ALEGRETE_GITHUB_TOKEN_ARQUIVO || '/run/secrets/github_token'),
   siteUrl: env.ALEGRETE_SITE_URL || 'https://alegrete-agenda.github.io',
   portaHost: inteiro(env.ALEGRETE_PORTA_HOST, 8098),
-  // Prévia dos pedidos: como conferir que entrou no ar ('url' no GitHub
-  // Pages; 'local' na cópia do site, no modo teste) e de quanto em quanto tempo.
-  previaConfere: env.ALEGRETE_PREVIA_CONFERE || (env.ALEGRETE_MODO === 'real' ? 'url' : 'local'),
+  // Prévia dos pedidos: vai sempre ao GitHub Pages, nos dois modos. Como
+  // conferir que entrou no ar ('url'; 'local' só nos testes automáticos) e de
+  // quanto em quanto tempo.
+  previaConfere: env.ALEGRETE_PREVIA_CONFERE || 'url',
   previaIntervaloMs: inteiro(env.ALEGRETE_PREVIA_INTERVALO_MS, 15000),
   previaTentativas: inteiro(env.ALEGRETE_PREVIA_TENTATIVAS, 40),
   previaAtrasoMinutos: inteiro(env.ALEGRETE_PREVIA_ATRASO_MINUTOS, 30),
