@@ -66,7 +66,12 @@ export const config = {
 
   claudeModelo: env.ALEGRETE_CLAUDE_MODELO || 'claude-opus-5-5',
   claudeEsforco: env.ALEGRETE_CLAUDE_ESFORCO || 'medium',
-  claudeToken: lerSegredo(env.ALEGRETE_CLAUDE_TOKEN_ARQUIVO || '/run/secrets/claude_token'),
+  // Lido a cada uso, não só na partida: com a credencial do Claude Code do
+  // hospedeiro ("./run_docker.sh claude-local"), o token de acesso é
+  // renovado lá fora de poucas em poucas horas e regravado neste arquivo.
+  get claudeToken() {
+    return lerSegredo(env.ALEGRETE_CLAUDE_TOKEN_ARQUIVO || '/run/secrets/claude_token');
+  },
   claudeLimiteSegundos: inteiro(env.ALEGRETE_CLAUDE_LIMITE_SEGUNDOS, 300),
   claudeEsperaMs: inteiro(env.ALEGRETE_CLAUDE_ESPERA_MS, 5000),
 

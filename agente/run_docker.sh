@@ -74,7 +74,7 @@ USUARIO_HOST="$(id -u):$(id -g)"
 # --- Segredos (arquivos em secrets/, montados só leitura) ----------------------
 # Nome|arquivo|destino no container|variável que aponta para ele|como obter.
 SEGREDOS=(
-  "claude|secrets/claude_token|/run/secrets/claude_token|ALEGRETE_CLAUDE_TOKEN_ARQUIVO|rode 'claude setup-token' numa máquina com o Claude Code logado (assinatura) ou crie uma chave em console.anthropic.com (sk-ant-api...)"
+  "claude|secrets/claude_token|/run/secrets/claude_token|ALEGRETE_CLAUDE_TOKEN_ARQUIVO|o mais simples é '$0 claude-local' (usa o login do Claude Code desta máquina); ou rode 'claude setup-token' ou crie uma chave em console.anthropic.com (sk-ant-api...)"
   "github|secrets/github_token|/run/secrets/github_token|ALEGRETE_GITHUB_TOKEN_ARQUIVO|crie um token fine-grained em github.com/settings/personal-access-tokens com Contents: Read and write só no repositório do site"
 )
 # Sem agentes externos: o projeto é auto-contido (WhatsApp próprio, Claude e
@@ -109,6 +109,8 @@ Comandos:
   testar-tudo   testa tudo, com placar OK/FALHA/PULO no fim
   publicar-agora
                 regera o site e envia ao GitHub já (sem esperar a rotina diária)
+  rodar-agora   executa já a tarefa completa (a mesma do publicar-agora), no modo
+                do .env, subindo o agente antes se estiver parado (apelidos: agora, run-now)
   previa        mostra o endereço da prévia local do site
   whatsapp parear
                 sobe o agente e segue o log com o código de pareamento
@@ -118,7 +120,15 @@ Comandos:
   pessoas       lista os operadores, numerados, com a situação de cada um
   ativar QUEM   reativa um operador (QUEM: número da lista, parte do nome ou telefone)
   inativar QUEM inativa um operador sem apagar o cadastro
-  token claude  grava a credencial do Claude em secrets/ (lida sem eco e testada)
+  claude-local  usa o login do Claude Code desta máquina, sem token novo: copia o
+                token de acesso, testa e instala a renovação no cron
+  claude-local estado
+                mostra se está ligado e por quanto tempo o token atual vale
+  claude-local sincronizar
+                renova e copia já (é o que o cron roda a cada 2 min)
+  claude-local desligar
+                tira a renovação do cron (para voltar a um token próprio)
+  token claude  grava uma credencial própria do Claude em secrets/ (lida sem eco e testada)
   token github  grava o token do GitHub em secrets/ (lido sem eco e conferido)
 
 Configuração:
@@ -127,7 +137,7 @@ Configuração:
   configurar whatsapp    número do agente e pareamento
   configurar grupos      escolhe, pelo número, o grupo de publicação da Agenda
   configurar operadores  inclui, ativa, inativa e remove operadores
-  configurar claude      credencial do Claude (o mesmo que "token claude")
+  configurar claude      credencial do Claude: o login desta máquina (claude-local) ou um token
   configurar github      repositório, token e conferência da permissão de envio
   configurar modo        teste ou real
   configurar mostrar     mostra toda a configuração, sem segredos
@@ -184,6 +194,7 @@ while [ $# -gt 0 ]; do
       definir_cmd "$1"
       if [[ "${2:-}" =~ ^[0-9]+$ ]]; then LOG_LINHAS="$2"; shift; fi ;;
     testar) definir_cmd testar-tudo ;;
+    rodar-agora|agora|run-now) definir_cmd rodar-agora ;;
     # start/stop são apelidos: o restart recria o container (nunca
     # "docker start", que religaria com a configuração antiga) e o down remove.
     start) definir_cmd restart ;;
@@ -206,6 +217,13 @@ while [ $# -gt 0 ]; do
       definir_cmd "$1"
       [ $# -ge 2 ] || erro "$1 exige QUEM (número da lista, parte do nome ou telefone; veja $0 pessoas)."
       ARG_CMD="$2"; shift ;;
+    claude-local)
+      definir_cmd claude-local
+      case "${2:-}" in
+        sincronizar|estado|desligar) ARG_CMD="$2"; shift ;;
+        ""|-*) ;;
+        *) echo "Use: $0 claude-local [estado|sincronizar|desligar] (veja $0 --help)." >&2; exit 2 ;;
+      esac ;;
     token)
       definir_cmd "$1"
       [ $# -ge 2 ] || erro "token exige o nome: claude ou github."
@@ -964,7 +982,12 @@ passo_whatsapp() {
 
 passo_claude() {
   titulo_passo "Claude (interpreta textos, áudios, cartazes, PDFs e links)"
-  if [ -s secrets/claude_token ] && ! confirmar "Já há uma credencial do Claude. Trocar?" n; then return 0; fi
+  if [ -f "${CLAUDE_LOCAL_MARCA}" ] && ! confirmar "O agente já usa o login do Claude Code desta máquina. Trocar?" n; then return 0; fi
+  if [ ! -f "${CLAUDE_LOCAL_MARCA}" ] && [ -s secrets/claude_token ] && ! confirmar "Já há uma credencial do Claude. Trocar?" n; then return 0; fi
+  if [ -s "${CLAUDE_CREDENCIAIS}" ] && confirmar "Usar o login do Claude Code desta máquina (sem token novo)?" s; then
+    cmd_claude_local_ligar
+    return 0
+  fi
   ARG_CMD=claude cmd_token
 }
 
@@ -1092,6 +1115,10 @@ cmd_token() {
   fi
   mv -f "${TOKEN_PROVISORIO}" "${SG_ARQ}"
   trap - EXIT
+  # Token próprio do Claude: o cron do claude-local não pode mais sobrescrevê-lo.
+  if [ "${SG_NOME}" = claude ] && [ -f "${CLAUDE_LOCAL_MARCA}" ]; then
+    cmd_claude_local_desligar
+  fi
   info "Gravado em ${SG_ARQ} (fora do git)."
   if container_rodando; then
     info "Rode '$0 restart' para o container passar a usar o novo."
@@ -1127,6 +1154,174 @@ conferir_github() {
   fi
   echo "GitHub: o token NÃO tem permissão de envio em ${repo} (ou o repositório não existe). Resposta: $(printf '%s' "${resposta}" | head -c 200)" >&2
   return 1
+}
+
+# --- Claude local (credencial do Claude Code já logado nesta máquina) ----------------
+# Em vez de um token novo, o agente usa o login do Claude Code do hospedeiro.
+# Só o token de ACESSO (vale algumas horas) vai para secrets/claude_token; o
+# token de renovação fica no hospedeiro, e quem renova é sempre o Claude Code
+# daqui (se o contêiner renovasse, a troca do token de renovação derrubaria o
+# login desta máquina). O cron roda "claude-local sincronizar" a cada 2 min:
+# perto do vencimento, uma chamada mínima do Claude do hospedeiro renova o
+# login, e o token novo é regravado no lugar (mesmo inode, porque o arquivo
+# entra no contêiner como bind mount de arquivo; um mv não seria visto lá).
+CLAUDE_CREDENCIAIS="${CLAUDE_CREDENCIAIS:-${HOME}/.claude/.credentials.json}"
+CLAUDE_LOCAL_MARCA="secrets/claude_origem_local"
+CLAUDE_LOCAL_MARGEM="${CLAUDE_LOCAL_MARGEM:-600}"   # segundos antes do vencimento para renovar
+CLAUDE_LOCAL_TAG="# agenda-alegrete: credencial do Claude local"
+CLAUDE_LOCAL_LOG="data/claude-local.log"
+
+# Dias até o login do Claude Code desta máquina vencer de vez (o token de
+# renovação tem prazo; renovar não o adia). Vazio se não der para saber.
+claude_local_dias_login() {
+  python3 -I -c 'import json, sys, time
+try:
+    fim = json.load(open(sys.argv[1], encoding="utf-8"))["claudeAiOauth"]["refreshTokenExpiresAt"]
+    print(int((fim / 1000 - time.time()) // 86400))
+except (OSError, ValueError, KeyError, TypeError):
+    pass' "${CLAUDE_CREDENCIAIS}" 2>/dev/null || true
+}
+
+claude_host_bin() { command -v claude 2>/dev/null || echo "${HOME}/.local/bin/claude"; }
+
+# Copia o token de acesso para secrets/claude_token (só se mudou) e imprime
+# os segundos que faltam para ele vencer. Sai com 3 se já venceu, 1 se não há
+# login do Claude Code nesta máquina.
+claude_local_copiar() {
+  [ -s "${CLAUDE_CREDENCIAIS}" ] || { echo "sem login do Claude Code nesta máquina (${CLAUDE_CREDENCIAIS}); rode 'claude' e faça /login" >&2; return 1; }
+  mkdir -p secrets && chmod 700 secrets
+  python3 -I - "${CLAUDE_CREDENCIAIS}" secrets/claude_token <<'PY'
+import json, os, sys, time
+
+origem, destino = sys.argv[1], sys.argv[2]
+try:
+    oauth = json.load(open(origem, encoding="utf-8"))["claudeAiOauth"]
+    token = oauth["accessToken"].strip()
+    restante = int(oauth["expiresAt"] / 1000 - time.time())
+except (OSError, ValueError, KeyError, TypeError) as erro:
+    print(f"credencial do Claude Code ilegível: {type(erro).__name__}", file=sys.stderr)
+    sys.exit(1)
+print(restante)
+if restante <= 0:
+    sys.exit(3)
+try:
+    with open(destino, encoding="utf-8") as atual:
+        igual = atual.read().strip() == token
+except FileNotFoundError:
+    igual = False
+if not igual:
+    # Escreve por cima e só então corta: o arquivo nunca fica vazio para
+    # quem o lê no contêiner, e o inode do bind mount é mantido.
+    fd = os.open(destino, os.O_WRONLY | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, token.encode())
+        os.ftruncate(fd, len(token))
+    finally:
+        os.close(fd)
+    os.chmod(destino, 0o644)
+PY
+}
+
+# Chamada mínima do Claude do hospedeiro, só para ele renovar o próprio login.
+claude_local_renovar() {
+  local pasta
+  pasta="$(mktemp -d)"
+  (cd "${pasta}" && timeout --kill-after=10 180 "$(claude_host_bin)" -p --model haiku \
+     --setting-sources '' --strict-mcp-config --no-session-persistence --tools '' \
+     -- 'Responda apenas: ok' >/dev/null 2>&1) || true
+  rmdir "${pasta}" 2>/dev/null || true
+}
+
+claude_local_cron_instalado() { crontab -l 2>/dev/null | grep -F "${CLAUDE_LOCAL_TAG}" >/dev/null; }
+
+claude_local_cron_instalar() {
+  local linha
+  linha="*/2 * * * * cd $(pwd) && PATH=$(dirname "$(claude_host_bin)"):/usr/local/bin:/usr/bin:/bin ./run_docker.sh claude-local sincronizar >> ${CLAUDE_LOCAL_LOG} 2>&1  ${CLAUDE_LOCAL_TAG}"
+  { crontab -l 2>/dev/null | grep -vF "${CLAUDE_LOCAL_TAG}" || true; echo "${linha}"; } | crontab -
+}
+
+claude_local_cron_remover() {
+  claude_local_cron_instalado || return 0
+  { crontab -l 2>/dev/null | grep -vF "${CLAUDE_LOCAL_TAG}" || true; } | crontab -
+}
+
+# Rodado pelo cron: só escreve no log quando algo acontece.
+cmd_claude_local_sincronizar() {
+  local restante rc=0 quando
+  [ -f "${CLAUDE_LOCAL_MARCA}" ] || return 0
+  mkdir -p data
+  exec 9>data/.claude-local.lock
+  flock -n 9 || return 0
+  quando="$(date '+%Y-%m-%d %H:%M:%S')"
+  restante="$(claude_local_copiar 2>/dev/null)" || rc=$?
+  if [ "${rc}" -ne 0 ] || [ "${restante:-0}" -lt "${CLAUDE_LOCAL_MARGEM}" ]; then
+    echo "${quando} renovando o login do Claude Code (restavam ${restante:-?} s)"
+    claude_local_renovar
+    rc=0
+    restante="$(claude_local_copiar)" || rc=$?
+    if [ "${rc}" -ne 0 ]; then
+      echo "${quando} FALHA: credencial do Claude local não renovada (código ${rc}); confira 'claude' nesta máquina"
+      return 1
+    fi
+    echo "${quando} token válido por mais $((restante / 60)) min"
+  fi
+}
+
+cmd_claude_local_estado() {
+  local restante dias
+  if [ ! -f "${CLAUDE_LOCAL_MARCA}" ]; then
+    echo "Claude local: desligado (credencial própria em secrets/claude_token ou nenhuma). Para ligar: $0 claude-local"
+    return 0
+  fi
+  restante="$(claude_local_copiar 2>/dev/null)" || restante=0
+  echo "Claude local: ligado; token atual válido por mais $((restante / 60)) min."
+  dias="$(claude_local_dias_login)"
+  [ -z "${dias}" ] || echo "Login do Claude Code desta máquina: vence em cerca de ${dias} dia(s); antes disso, rode 'claude auth login' aqui."
+  if claude_local_cron_instalado; then
+    echo "Renovação: cron a cada 2 min (log em ${CLAUDE_LOCAL_LOG})."
+  else
+    echo "Renovação: o cron NÃO está instalado; rode: $0 claude-local"
+  fi
+}
+
+cmd_claude_local_ligar() {
+  local restante montado=""
+  restante="$(claude_local_copiar)" || {
+    claude_local_renovar
+    restante="$(claude_local_copiar)" || erro "não consegui usar o login do Claude Code desta máquina; abra 'claude', faça /login e tente de novo."
+  }
+  if [ "${restante}" -lt "${CLAUDE_LOCAL_MARGEM}" ]; then
+    claude_local_renovar
+    restante="$(claude_local_copiar)"
+  fi
+  info "Token do Claude Code desta máquina copiado (vale por mais $((restante / 60)) min; o cron renova)."
+  testar_segredo claude secrets/claude_token || erro "o Claude não aceitou a credencial local."
+  : > "${CLAUDE_LOCAL_MARCA}"
+  claude_local_cron_instalar
+  info "Renovação automática instalada no cron (a cada 2 min; log em ${CLAUDE_LOCAL_LOG})."
+  if container_rodando; then
+    docker inspect -f '{{range .Mounts}}{{.Destination}} {{end}}' "${CONTAINER}" 2>/dev/null | grep -F /run/secrets/claude_token >/dev/null && montado=1
+    if [ -n "${montado}" ]; then
+      info "O agente no ar já lê o token novo a cada pedido; não precisa reiniciar."
+    else
+      info "O agente no ar subiu sem credencial do Claude; recrie-o: $0 restart"
+    fi
+  fi
+}
+
+cmd_claude_local_desligar() {
+  claude_local_cron_remover
+  rm -f "${CLAUDE_LOCAL_MARCA}"
+  info "Claude local desligado: o cron não renova mais o token. Para usar um token próprio: $0 token claude"
+}
+
+cmd_claude_local() {
+  case "${ARG_CMD}" in
+    sincronizar) cmd_claude_local_sincronizar ;;
+    estado) cmd_claude_local_estado ;;
+    desligar) cmd_claude_local_desligar ;;
+    *) cmd_claude_local_ligar ;;
+  esac
 }
 
 # --- WhatsApp, operadores e ações -------------------------------------------------------
@@ -1218,6 +1413,14 @@ cmd_publicar_agora() {
   echo "${resp}"
 }
 
+# A tarefa completa da app é a rotina de publicação (regerar e enviar o site),
+# no modo gravado no .env; sobe o agente antes, se estiver parado.
+cmd_rodar_agora() {
+  garantir_docker
+  container_rodando || cmd_up
+  cmd_publicar_agora
+}
+
 cmd_previa() {
   echo "Prévia do site (cópia local do agente): ${URL}/previa/"
 }
@@ -1275,6 +1478,24 @@ t_segredos() {
       t_falha "segredo ${SG_NOME}: ausente (rode: $0 token ${SG_NOME})"
     fi
   done
+  t_claude_local
+}
+
+# Com o login do Claude Code desta máquina, o token só vale se o cron o renova.
+t_claude_local() {
+  local restante dias
+  [ -f "${CLAUDE_LOCAL_MARCA}" ] || return 0
+  if ! claude_local_cron_instalado; then
+    t_falha "Claude local: renovação fora do cron (rode: $0 claude-local)"
+  elif restante="$(claude_local_copiar 2>/dev/null)"; then
+    t_ok "Claude local: token válido por mais $((restante / 60)) min, renovado pelo cron"
+    dias="$(claude_local_dias_login)"
+    if [ -n "${dias}" ] && [ "${dias}" -lt 2 ]; then
+      t_falha "Claude local: o login desta máquina vence em ${dias} dia(s); rode 'claude auth login' aqui"
+    fi
+  else
+    t_falha "Claude local: token vencido ou login ausente (rode: $0 claude-local sincronizar)"
+  fi
 }
 
 t_setup() {
@@ -1398,6 +1619,7 @@ case "${CMD}" in
   autoteste)      cmd_autoteste ;;
   testar-tudo)    cmd_testar_tudo ;;
   token)          cmd_token ;;
+  claude-local)   cmd_claude_local ;;
   configurar)     cmd_configurar ;;
   simular)        cmd_simular ;;
   producao)       cmd_producao ;;
@@ -1405,5 +1627,6 @@ case "${CMD}" in
   pessoas)        cmd_pessoas ;;
   ativar|inativar) cmd_ativar_inativar ;;
   publicar-agora) cmd_publicar_agora ;;
+  rodar-agora)    cmd_rodar_agora ;;
   previa)         cmd_previa ;;
 esac
