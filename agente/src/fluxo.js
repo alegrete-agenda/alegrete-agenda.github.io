@@ -32,6 +32,27 @@ function msgTrivial({ texto, anexo }) {
   return !anexo && !RE_LINK.test(t) && t.length < 25;
 }
 
+// Indícios de divulgação de evento num texto do grupo: horário, data, dia da
+// semana, mês ou palavra típica de evento. Sem nenhum deles, é conversa.
+const RE_INDICIO_EVENTO = new RegExp(
+  '(?<![\\p{L}\\d])(?:\\d{1,2}\\s*(?:h|hs|horas?)|\\d{1,2}[:h]\\d{2}|\\d{1,2}\\/\\d{1,2}|dia\\s+\\d{1,2}|hoje|amanhã|amanha|domingo|segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|feriado|janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|eventos?|shows?|festas?|feiras?|festivais|festival|encontros?|palestras?|cursos?|oficinas?|apresentaç(?:ão|ões)|espetáculos?|ingressos?|inscriç(?:ão|ões)|programação|exposiç(?:ão|ões)|torneios?|campeonatos?|missas?|cultos?|baile|rodeios?)(?![\\p{L}\\d])',
+  'iu',
+);
+const TIPOS_DE_PUBLICACAO = new Set(['imagem', 'video', 'documento']);
+
+/**
+ * No grupo, só publicações de eventos contam (pedido do Operador): imagem,
+ * vídeo, documento, link ou texto com indício de evento. Áudio e conversa
+ * são descartados em silêncio.
+ */
+export function pareceEvento(msg) {
+  if (msg.tipo === 'audio') return false;
+  if (msg.anexo && TIPOS_DE_PUBLICACAO.has(msg.tipo)) return true;
+  const t = String(msg.texto || '').trim();
+  if (RE_LINK.test(t)) return true;
+  return t.length >= 25 && RE_INDICIO_EVENTO.test(t);
+}
+
 /** Fila em série: uma tarefa de cada vez, na ordem de chegada. */
 export class Fila {
   constructor() {
@@ -99,6 +120,11 @@ export class Agente {
       const g = this.grupo(msg.chat);
       if (!g) return;
       msg.grupoNome = g.nome;
+      // Áudio no grupo é conversa: descartado em silêncio, sem análise.
+      if (msg.tipo === 'audio') {
+        log.info(`áudio de ${msg.autorNome || msg.autor} no grupo descartado (conversa)`);
+        return;
+      }
       if (this.armazem.registrarEntrada(msg)) {
         this.agrupador.adicionar(msg);
         this.avisarRecebimento(msg);
@@ -125,7 +151,7 @@ export class Agente {
    * operadores. Texto fixo, sem nada vindo do Claude.
    */
   avisarRecebimento(msg) {
-    if (msgTrivial(msg) || !this.agrupador.marcarAviso(msg)) return;
+    if (!pareceEvento(msg) || !this.agrupador.marcarAviso(msg)) return;
     const origem = { chat: msg.chat, autor: msg.autor, autorNome: msg.autorNome, grupoNome: msg.grupoNome, citar: { chave: msg.chave, texto: (msg.texto || '').slice(0, 120) } };
     this.responderAutor(origem, AVISO_RECEBIDO).catch((e) => log.aviso('aviso de recebimento:', e.message));
   }
@@ -136,6 +162,8 @@ export class Agente {
     try {
       if (opcoes.imagem && fs.existsSync(opcoes.imagem)) await this.wa.enviarImagem(destino, opcoes.imagem, texto);
       else await this.wa.enviarTexto(destino, texto, opcoes);
+      // Registro do que sai nos grupos, para conferir depois se a resposta saiu.
+      if (String(destino).endsWith('@g.us')) log.info(`enviado ao grupo ${destino}: "${String(texto).slice(0, 60)}"`);
       return true;
     } catch (e) {
       log.erro(`falha ao enviar para ${destino}:`, e.message);
@@ -183,6 +211,8 @@ export class Agente {
 
   ehTrivial(msgs, aberto) {
     if (aberto) return false;
+    // No grupo, pacote sem nenhuma publicação de evento é conversa.
+    if (msgs[0].grupo) return !msgs.some(pareceEvento);
     const texto = msgs.map((m) => m.texto || '').join(' ').trim();
     return msgTrivial({ texto, anexo: msgs.some((m) => m.anexo) });
   }
