@@ -1189,7 +1189,7 @@ claude_host_bin() { command -v claude 2>/dev/null || echo "${HOME}/.local/bin/cl
 # login do Claude Code nesta máquina.
 claude_local_copiar() {
   [ -s "${CLAUDE_CREDENCIAIS}" ] || { echo "sem login do Claude Code nesta máquina (${CLAUDE_CREDENCIAIS}); rode 'claude' e faça /login" >&2; return 1; }
-  mkdir -p secrets && chmod 700 secrets
+  mkdir -p secrets && chmod 700 secrets || return 1
   python3 -I - "${CLAUDE_CREDENCIAIS}" secrets/claude_token <<'PY'
 import json, os, sys, time
 
@@ -1212,13 +1212,14 @@ except FileNotFoundError:
 if not igual:
     # Escreve por cima e só então corta: o arquivo nunca fica vazio para
     # quem o lê no contêiner, e o inode do bind mount é mantido.
-    fd = os.open(destino, os.O_WRONLY | os.O_CREAT, 0o644)
+    # Só do dono: o contêiner roda com o mesmo UID (--user do hospedeiro).
+    fd = os.open(destino, os.O_WRONLY | os.O_CREAT, 0o600)
     try:
+        os.fchmod(fd, 0o600)
         os.write(fd, token.encode())
         os.ftruncate(fd, len(token))
     finally:
         os.close(fd)
-    os.chmod(destino, 0o644)
 PY
 }
 
