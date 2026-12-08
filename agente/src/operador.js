@@ -156,14 +156,17 @@ export class ComandosOperador {
     const faltas = problemas(normalizar(p.evento), this.site.categorias());
     if (faltas.length) return this.responder(op, `O pedido nº ${numero} ainda não pode ser publicado: ${faltas.join('; ')}.\nCorrija com *editar ${numero} ...* e aprove de novo.`);
     await this.responder(op, `Publicando o pedido nº ${numero}...`);
-    const { evento, enviado } = await this.agente.publicarPedido(p, op);
-    const url = this.agente.urlEvento(evento.id);
-    const aviso = config.modo === 'real' ? (enviado ? 'Ele aparece no site em até 2 minutos.' : 'O envio ao GitHub falhou e será repetido automaticamente.') : 'Modo teste: gravado só na cópia local, sem enviar ao GitHub.';
-    await this.agente.avisarOperadores(`✅ Pedido nº ${numero} aprovado por ${op.nome} e publicado (código do evento: ${evento.codigo}).\n${url}\n${aviso}`);
-    if (!this.agente.operadorDe(p.origem.autor)) {
-      const txt = p.tipo === 'alteracao' ? 'A alteração do evento' : 'Seu evento';
-      await this.agente.responderAutor(p.origem, `✅ ${txt} "${evento.titulo}" foi aprovado e já está na Agenda Alegrete:\n${url}\n\nCompartilhe o link! Se algo mudar, é só avisar aqui.`);
+    const { enviado } = await this.agente.publicarPedido(p, op);
+    const publicado = this.armazem.pedido(numero);
+    if (config.modo !== 'real') {
+      await this.agente.anunciarPublicacao(publicado, op.nome, 'Modo teste: gravado só na cópia local, sem enviar ao GitHub.');
+      return null;
     }
+    // Modo real: commit e push feitos; o aviso com o link (grupo e operadores)
+    // sai quando a página responder no GitHub Pages.
+    const envio = enviado ? 'Enviado ao GitHub.' : 'O envio ao GitHub falhou e será repetido automaticamente.';
+    await this.responder(op, `${envio} Aviso no grupo e aqui com o link assim que a página do pedido nº ${numero} estiver no ar.`);
+    this.agente.aguardarPublicacao(publicado, op);
     return null;
   }
 

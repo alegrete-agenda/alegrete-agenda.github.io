@@ -86,6 +86,11 @@ test('só arquivos de prévia entram no commit enviado ao GitHub', async () => {
   assert.ok(!ehArquivoDePrevia('es/previa/abc/index.html'));
 });
 
+test('status do git: o primeiro arquivo modificado não perde o nome', async () => {
+  const { caminhosDePrevia } = await import('../src/site.js');
+  assert.deepEqual(caminhosDePrevia(' M dados/previas.json\0!! previa/\0 M index.html\0'), ['dados/previas.json', 'previa/']);
+});
+
 test('modo teste: a prévia vai ao GitHub, o evento aprovado em teste não', async () => {
   assert.equal(config.modo, 'teste');
   assert.equal(config.previaConfere, 'url', 'a prévia é conferida no GitHub Pages também no modo teste');
@@ -104,6 +109,12 @@ test('modo teste: a prévia vai ao GitHub, o evento aprovado em teste não', asy
   const ultimo = sh('git', ['show', '--name-only', '--format=', 'main'], ORIGEM).trim().split('\n');
   assert.ok(ultimo.every((c) => c === 'dados/previas.json' || c.startsWith('previa/')), `commit da prévia leva só a prévia: ${ultimo.join(', ')}`);
 
+  // Prévia republicada (edição do pedido): a revisão nova vai também no previas.json.
+  const r2 = await site.publicarPrevia({ token, numero: 7, revisao: '7-y', evento: EVENTO, cartaz: null, whatsapp: null }, null, 'Prévia do pedido #7 (edição)');
+  assert.equal(r2.enviado, true);
+  assert.match(sh('git', ['show', 'main:dados/previas.json'], ORIGEM), /"revisao": "7-y"/, 'previas.json com a revisão nova');
+  assert.match(sh('git', ['show', `main:previa/${token}/index.html`], ORIGEM), /content="7-y"/);
+
   // A cópia local recebe a prévia e mantém o evento local por cima.
   assert.ok(fs.existsSync(site.caminho('previa', token, 'index.html')));
   assert.ok(fs.existsSync(site.caminho('eventos', 'evento-local-2099-07-10', 'index.html')));
@@ -115,4 +126,20 @@ test('modo teste: a prévia vai ao GitHub, o evento aprovado em teste não', asy
   assert.ok(!depois.includes('eventos/sarau-de-teste-2099-07-10/index.html'), 'o evento aprovado em teste não vai ao GitHub');
   assert.ok(fs.existsSync(site.caminho('eventos', 'sarau-de-teste-2099-07-10', 'index.html')));
   assert.ok(!fs.existsSync(site.caminho('previa', token)));
+});
+
+test('modo teste: conflito ao reaplicar commits locais não trava a cópia do site', async () => {
+  const token = 'b'.repeat(32);
+  await site.publicarPrevia({ token, numero: 8, revisao: '8-a', evento: EVENTO, cartaz: null, whatsapp: null }, null, 'Prévia do pedido #8');
+  // Commit local que mexe na mesma página que o GitHub vai mudar (como o
+  // evento aprovado em teste que regerou a prévia com outra revisão).
+  const pagina = site.caminho('previa', token, 'index.html');
+  fs.writeFileSync(pagina, `${fs.readFileSync(pagina, 'utf8')}<!-- local -->\n`);
+  sh('git', ['add', '-A', '-f', '--', 'previa'], site.dir);
+  sh('git', ['commit', '-qm', 'commit local em conflito'], site.dir);
+  const r = await site.publicarPrevia({ token, numero: 8, revisao: '8-b', evento: EVENTO, cartaz: null, whatsapp: null }, null, 'Prévia do pedido #8 (edição)');
+  assert.equal(r.enviado, true);
+  assert.ok(!fs.existsSync(path.join(site.dir, '.git', 'rebase-merge')), 'nenhum rebase fica preso');
+  assert.match(fs.readFileSync(pagina, 'utf8'), /content="8-b"/, 'a cópia local fica com a prévia do GitHub');
+  assert.ok(fs.existsSync(site.caminho('eventos', 'evento-local-2099-07-10', 'index.html')), 'o evento local do teste continua');
 });

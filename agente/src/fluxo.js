@@ -431,6 +431,73 @@ export class Agente {
     return `${config.siteUrl}/eventos/${id}/`;
   }
 
+  /**
+   * A versão publicada da página do evento já responde no GitHub Pages? O
+   * Pages serve os arquivos como estão: a página no ar é igual à gerada aqui.
+   * ('local': só nos testes automáticos.)
+   */
+  async publicacaoNoAr(id) {
+    const arquivo = this.site.caminho('eventos', id, 'index.html');
+    if (!fs.existsSync(arquivo)) return false;
+    if (config.previaConfere === 'local') return true;
+    try {
+      const r = await fetch(`${this.urlEvento(id)}?v=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
+      return r.ok && (await r.text()) === fs.readFileSync(arquivo, 'utf8');
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Modo real: o aviso de publicado (grupo e operadores, com o link) só sai
+   * quando a página está no ar. Fica gravado no pedido e sobrevive a
+   * reinícios (conferirPublicacoes, chamado pelo agendador).
+   */
+  aguardarPublicacao(pedido, operador) {
+    this.armazem.atualizar(pedido, { publicacao: { pendente: true, operador: operador.nome, desde: new Date().toISOString(), atraso_avisado: false } });
+    let tentativas = 0;
+    const passo = async () => {
+      tentativas += 1;
+      await this.conferirPublicacao(this.armazem.pedido(pedido.numero)).catch((e) => log.aviso(`publicação ${pedido.numero}:`, e.message));
+      const p = this.armazem.pedido(pedido.numero);
+      if (p && p.publicacao && p.publicacao.pendente && tentativas < config.previaTentativas) setTimeout(passo, config.previaIntervaloMs).unref();
+    };
+    setTimeout(passo, Math.min(config.previaIntervaloMs, 2000)).unref();
+  }
+
+  async conferirPublicacao(pedido) {
+    const pub = pedido && pedido.publicacao;
+    if (!pub || !pub.pendente || !pedido.evento) return false;
+    if (!(await this.publicacaoNoAr(pedido.evento.id))) {
+      const minutos = (Date.now() - new Date(pub.desde).getTime()) / 60000;
+      if (minutos >= config.previaAtrasoMinutos && !pub.atraso_avisado) {
+        this.armazem.atualizar(pedido, { publicacao: { ...pub, atraso_avisado: true } });
+        await this.avisarOperadores(`⏳ O evento do pedido nº ${pedido.numero} ainda não apareceu no site depois de ${Math.round(minutos)} min. O aviso com o link sai assim que ele entrar no ar; se demorar mais, confira o GitHub Pages e ./run_docker.sh status.`);
+      }
+      return false;
+    }
+    const atual = this.armazem.pedido(pedido.numero);
+    if (!atual.publicacao || !atual.publicacao.pendente) return false;
+    this.armazem.atualizar(atual, { publicacao: { ...atual.publicacao, pendente: false, no_ar_em: new Date().toISOString() } });
+    await this.anunciarPublicacao(atual, atual.publicacao.operador, 'Já está no ar no site.');
+    return true;
+  }
+
+  async conferirPublicacoes() {
+    for (const p of this.armazem.dados.pedidos.filter((x) => x.publicacao && x.publicacao.pendente)) {
+      await this.conferirPublicacao(p);
+    }
+  }
+
+  /** Aviso de publicado aos operadores e a quem enviou (no grupo, também se for operador). */
+  async anunciarPublicacao(pedido, operadorNome, situacao) {
+    const evento = pedido.evento;
+    const url = this.urlEvento(evento.id);
+    await this.avisarOperadores(`✅ Pedido nº ${pedido.numero} aprovado por ${operadorNome} e publicado (código do evento: ${evento.codigo}).\n${url}\n${situacao}`);
+    const txt = pedido.tipo === 'alteracao' ? 'A alteração do evento' : 'Seu evento';
+    await this.responderAutor(pedido.origem, `✅ ${txt} "${evento.titulo}" foi aprovado e já está na Agenda Alegrete:\n${url}\n\nCompartilhe o link! Se algo mudar, é só avisar aqui.`);
+  }
+
   /** Publica um pedido aprovado. Devolve o evento publicado. */
   async publicarPedido(pedido, operador) {
     const agora = new Date().toISOString();

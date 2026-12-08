@@ -165,6 +165,16 @@ async function esperarPrevia(numero) {
   throw new Error(`a prévia do pedido ${numero} não entrou no ar`);
 }
 
+/** Espera o vigia ver a página do evento no ar e avisar. */
+async function esperarPublicacao(numero) {
+  for (let i = 0; i < 100; i += 1) {
+    const p = mod.armazem.pedido(numero);
+    if (p.publicacao && !p.publicacao.pendente) return p;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  throw new Error(`a publicação do pedido ${numero} não entrou no ar`);
+}
+
 test('conversa comum do grupo é ignorada sem chamar o Claude', async () => {
   mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: MEMBRO, autorNome: 'Ana', texto: 'Bom dia, pessoal!' }));
   await esperarFila();
@@ -232,6 +242,8 @@ test('aprovação do operador publica no site, envia ao "GitHub" e avisa todos',
   await mod.agente.filaPedidos.cauda;
   await new Promise((r) => setTimeout(r, 50));
   await mod.agente.filaPedidos.cauda;
+  assert.ok(mod.wa.enviadas.some((m) => m.destino === OPERADOR && /assim que a página do pedido nº 1 estiver no ar/.test(m.texto)), 'primeiro, só o aviso de enviado');
+  await esperarPublicacao(1);
   const p = mod.armazem.pedido(1);
   assert.equal(p.estado, 'publicado');
   assert.equal(p.codigo, 1);
@@ -434,6 +446,12 @@ test('publicação de operador no grupo: aviso imediato de recebido e resposta n
   assert.ok(mod.wa.enviadas.some((m) => m.destino === OPERADOR && /Pedido #/.test(m.texto) && m.texto.includes(`/previa/${p.previa.token}/`)), 'a prévia chega aos operadores');
   const naOrigem = execFileSync('git', ['--git-dir', path.join(TMP, 'origem.git'), 'ls-tree', '-r', '--name-only', 'main'], { encoding: 'utf8' });
   assert.ok(naOrigem.includes(`previa/${p.previa.token}/index.html`), 'a página da prévia está no "GitHub", apesar do .gitignore');
+  mod.wa.enviadas.length = 0;
+  await mod.agente.operadorComandos.executar({ nome: 'Operadora', whatsapp: OPERADOR }, { texto: `aprovar ${p.numero}` });
+  await esperarPublicacao(p.numero);
+  const noGrupo = mod.wa.enviadas.find((m) => m.destino === GRUPO && /já está na Agenda Alegrete/.test(m.texto));
+  assert.ok(noGrupo, 'com a página no ar, o grupo recebe o link, também quando quem postou é operador');
+  assert.ok(noGrupo.texto.includes(mod.agente.urlEvento(mod.armazem.pedido(p.numero).evento.id)));
 });
 
 test('conversa curta do grupo não recebe aviso de recebido', async () => {
@@ -441,4 +459,22 @@ test('conversa curta do grupo não recebe aviso de recebido', async () => {
   mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: MEMBRO, autorNome: 'Ana', texto: 'Obrigada!' }));
   await esperarFila();
   assert.equal(mod.wa.enviadas.length, 0);
+});
+
+test('modo real: sem a página no ar, o aviso de publicado não sai', async () => {
+  const p = mod.armazem.dados.pedidos.find((x) => x.estado === 'publicado');
+  const antes = mod.agente.publicacaoNoAr;
+  mod.agente.publicacaoNoAr = async () => false;
+  try {
+    mod.armazem.atualizar(p, { publicacao: { pendente: true, operador: 'Operadora', desde: new Date().toISOString(), atraso_avisado: false } });
+    mod.wa.enviadas.length = 0;
+    assert.equal(await mod.agente.conferirPublicacao(mod.armazem.pedido(p.numero)), false);
+    assert.equal(mod.wa.enviadas.length, 0, 'nada ao grupo nem aos operadores');
+    mod.agente.publicacaoNoAr = antes;
+    await mod.agente.conferirPublicacoes();
+    assert.equal(mod.armazem.pedido(p.numero).publicacao.pendente, false);
+    assert.ok(mod.wa.enviadas.some((m) => m.destino === OPERADOR && /Já está no ar/.test(m.texto)));
+  } finally {
+    mod.agente.publicacaoNoAr = antes;
+  }
 });

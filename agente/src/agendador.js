@@ -58,6 +58,7 @@ export class Agendador {
       await this.lembrar();
       await this.encaminharIncompletos();
       await this.agente.conferirPrevias();
+      await this.agente.conferirPublicacoes();
       limparAntigos(config.dirTrabalho, 2);
       // Pastas diárias de mídia (o pacote já foi processado há muito) e
       // cartazes de pedidos que ninguém aprovou.

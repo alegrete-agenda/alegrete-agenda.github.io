@@ -32,10 +32,19 @@ function ambienteGit() {
   return env;
 }
 
-export async function git(args, cwd = config.dirSite) {
+export async function git(args, cwd = config.dirSite, { aparar = true } = {}) {
   const identidade = ['-c', `user.name=${config.gitNome}`, '-c', `user.email=${config.gitEmail}`, '-c', 'core.quotepath=off'];
   const { stdout } = await exec('git', [...identidade, ...args], { cwd, env: ambienteGit(), timeout: 180000, maxBuffer: 32 * 1024 * 1024 });
-  return stdout.trim();
+  return aparar ? stdout.trim() : stdout;
+}
+
+/**
+ * Caminhos de prévia alterados, a partir do `git status --porcelain -z` sem
+ * aparar: o trim comia o espaço inicial de " M dados/previas.json" e o
+ * arquivo ficava fora do commit (prévia republicada com a revisão antiga).
+ */
+export function caminhosDePrevia(status) {
+  return status.split('\0').filter(Boolean).map((linha) => linha.slice(3)).filter(ehArquivoDePrevia);
 }
 
 /** Uma operação de cada vez no repositório (pedidos simultâneos não se atropelam). */
@@ -74,10 +83,43 @@ export class Site {
       log.aviso('não consegui buscar o repositório (segue com a cópia local):', e.message.split('\n')[0]);
       return false;
     }
+    await this.#sairDeRebasePreso();
     const locais = await git(['rev-list', '--count', `origin/${config.repoRamo}..HEAD`]);
     if (Number(locais) === 0) await git(['reset', '--hard', '--quiet', `origin/${config.repoRamo}`]);
-    else await git(['rebase', '--quiet', `origin/${config.repoRamo}`]);
+    else await this.#reaplicarLocais();
     return true;
+  }
+
+  /** Rebase interrompido (conflito numa execução anterior) trava todo git seguinte: desfaz. */
+  async #sairDeRebasePreso() {
+    const gitDir = path.join(this.dir, '.git');
+    if (!fs.existsSync(path.join(gitDir, 'rebase-merge')) && !fs.existsSync(path.join(gitDir, 'rebase-apply'))) return;
+    log.aviso('rebase interrompido encontrado na cópia do site; desfazendo');
+    await git(['rebase', '--abort']);
+  }
+
+  /**
+   * Commits locais por cima do GitHub. No modo teste, eles só levam eventos
+   * aprovados em teste e páginas geradas, que conflitam com as prévias que o
+   * agente põe e tira do GitHub. Em conflito, o modo teste volta ao GitHub,
+   * recoloca o dados/eventos.json local e regera; o modo real desfaz o rebase
+   * e avisa (nada se perde: os commits continuam na cópia local).
+   */
+  async #reaplicarLocais() {
+    try {
+      await git(['rebase', '--quiet', `origin/${config.repoRamo}`]);
+      return;
+    } catch (e) {
+      await git(['rebase', '--abort']).catch(() => {});
+      if (config.modo === 'real') throw e;
+      log.aviso('rebase da cópia local em conflito (modo teste); refazendo a partir do GitHub:', e.message.split('\n')[0]);
+    }
+    const eventos = await git(['show', 'HEAD:dados/eventos.json'], this.dir, { aparar: false });
+    await git(['reset', '--hard', '--quiet', `origin/${config.repoRamo}`]);
+    fs.writeFileSync(this.caminho('dados', 'eventos.json'), eventos);
+    await this.gerar();
+    await this.#adicionarTudo();
+    if (await git(['status', '--porcelain'])) await git(['commit', '--quiet', '-m', 'Eventos locais do modo teste reaplicados sobre o GitHub']);
   }
 
   caminho(...partes) {
@@ -185,8 +227,8 @@ export class Site {
         // --ignored e -f: um .gitignore antigo com /previa/ (como o do
         // repositório até 08/12/2026) deixava a página da prévia fora do
         // commit, e o link dava 404 no GitHub Pages.
-        const status = await git(['status', '--porcelain', '-z', '--untracked-files=all', '--ignored=matching'], dir);
-        const caminhos = status.split('\0').filter(Boolean).map((linha) => linha.slice(3)).filter(ehArquivoDePrevia);
+        const status = await git(['status', '--porcelain', '-z', '--untracked-files=all', '--ignored=matching'], dir, { aparar: false });
+        const caminhos = caminhosDePrevia(status);
         if (caminhos.length === 0) return { commit: null, enviado: false };
         await git(['add', '-A', '-f', '--', ...caminhos], dir);
         await git(['commit', '--quiet', '-m', mensagem], dir);
