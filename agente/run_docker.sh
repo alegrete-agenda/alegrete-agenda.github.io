@@ -52,7 +52,7 @@ MODO_REAL="real"
 # Os passos do "configurar" (WhatsApp, grupos, operadores, Claude, GitHub,
 # modo) perguntam o essencial; estes ficam para ajustes finos.
 CONFIG_ITENS=(
-  "ALEGRETE_WHATSAPP_NUMERO|numero|número do WhatsApp do agente (com 55 e DDD)"
+  "ALEGRETE_WHATSAPP_NUMERO|telefone|número do WhatsApp do agente, com 55 e DDD (ex.: 5555999991234)"
   "ALEGRETE_REPO_URL|url|repositório do site no GitHub (https://github.com/...git)"
   "ALEGRETE_REPO_RAMO|texto|ramo publicado pelo GitHub Pages (padrão main)"
   "ALEGRETE_SITE_URL|url|endereço público do site"
@@ -532,6 +532,11 @@ config_validar() {   # imprime o problema e falha se o valor não servir
   case "$2" in \"*|\'*) echo "não comece com aspas: o --env-file as passa literalmente"; return 1 ;; esac
   case "$1" in
     numero) [[ "$2" =~ ^[0-9]+$ ]] || { echo "use só algarismos"; return 1; } ;;
+    # O código de pareamento só funciona com país + DDD + número; sem o 55 o
+    # celular responde "Couldn't link device" / "verifique o número".
+    telefone)
+      [[ "$2" =~ ^[0-9]+$ ]] || { echo "use só algarismos, sem +, espaços ou traços"; return 1; }
+      [[ "$2" =~ ^55[1-9][0-9]{9,10}$ ]] || { echo "use 55 + DDD + número (12 ou 13 algarismos, ex.: 5555999991234); faltou o 55?"; return 1; } ;;
     hora) [[ "$2" =~ ^[0-9]+$ ]] && [ "$2" -le 23 ] || { echo "use uma hora de 0 a 23"; return 1; } ;;
     email) [[ "$2" =~ ^[^@[:space:],]+@[^@[:space:],]+\.[^@[:space:],]+$ ]] || { echo "e-mail inválido"; return 1; } ;;
     emails)
@@ -1347,26 +1352,56 @@ garantir_no_ar() {
   fi
 }
 
-cmd_whatsapp_parear() {
-  local situacao codigo="" mostrado=""
-  garantir_docker
-  garantir_no_ar
-  if [ -z "$(valor_env ALEGRETE_WHATSAPP_NUMERO)" ]; then
-    info "Sem número configurado: o QR aparece no log (Ctrl+C sai)."
-    docker logs -f --tail 50 "${CONTAINER}"
-    return 0
+# "+55 (55) 99999-1234" para conferir de olho qual número está sendo pareado.
+formatar_telefone() {
+  local d="${1//[^0-9]/}"
+  if [[ "${d}" =~ ^55([0-9]{2})([0-9]{4,5})([0-9]{4})$ ]]; then
+    echo "+55 (${BASH_REMATCH[1]}) ${BASH_REMATCH[2]}-${BASH_REMATCH[3]}"
+  else
+    echo "${d}"
   fi
+}
+
+# Abre a página de pareamento (QR Code, como no WhatsApp Web) no navegador
+# desta máquina, se houver um; sem tela, só mostra o endereço.
+abrir_pagina_pareamento() {
+  local pagina="${URL}/whatsapp"
+  echo "  Página com o QR Code (como no WhatsApp Web): ${pagina}"
+  if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "${pagina}" >/dev/null 2>&1 &
+  elif command -v open >/dev/null 2>&1 && [ "$(uname -s)" = Darwin ]; then
+    open "${pagina}" >/dev/null 2>&1 || true
+  else
+    echo "  (sem navegador nesta sessão: abra o endereço acima; por SSH, use ssh -L ${PORT}:127.0.0.1:${PORT})"
+  fi
+}
+
+cmd_whatsapp_parear() {
+  local situacao codigo="" mostrado="" numero problema
+  garantir_docker
+  numero="$(valor_env ALEGRETE_WHATSAPP_NUMERO)"
+  if [ -n "${numero}" ] && ! problema="$(config_validar telefone "${numero}")"; then
+    erro "número do agente no .env inválido ($(formatar_telefone "${numero}")): ${problema}. Corrija com: $0 configurar ALEGRETE_WHATSAPP_NUMERO"
+  fi
+  garantir_no_ar
+  echo
+  if [ -z "${numero}" ]; then
+    echo "  Número pareado: nenhum configurado (só QR Code; o log também mostra o QR)."
+  else
+    echo "  Número pareado: $(formatar_telefone "${numero}")  (confira: deve ser o do celular do agente)"
+  fi
+  abrir_pagina_pareamento
   info "Aguardando o WhatsApp (até 5 minutos; Ctrl+C sai)..."
   for _ in $(seq 1 150); do
     situacao="$(status_campo whatsapp.situacao)"
     if [ "${situacao}" = conectado ]; then
-      info "WhatsApp conectado."
+      info "WhatsApp conectado (número configurado: $(formatar_telefone "${numero}"))."
       return 0
     fi
     codigo="$(status_campo whatsapp.codigo_pareamento)"
     if [ -n "${codigo}" ] && [ "${codigo}" != "${mostrado}" ]; then
       echo
-      echo "  CÓDIGO DE PAREAMENTO: ${codigo}"
+      echo "  CÓDIGO DE PAREAMENTO: ${codigo}  (número $(formatar_telefone "${numero}"))"
       echo "  No celular do agente: WhatsApp > Dispositivos conectados > Conectar dispositivo"
       echo "  > Conectar com número de telefone, e digite o código."
       mostrado="${codigo}"

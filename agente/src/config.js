@@ -23,6 +23,17 @@ function sim(valor) {
   return /^(1|sim|s|true|yes)$/i.test(String(valor || '').trim());
 }
 
+/**
+ * Número do agente no formato que o WhatsApp exige para o código de
+ * pareamento: país + DDD + número, só algarismos. Com 10 ou 11 algarismos
+ * (DDD + número, sem o 55), o celular recusa o código ("Couldn't link
+ * device"); como o agente é brasileiro, acrescenta o 55.
+ */
+export function numeroAgente(valor) {
+  const d = String(valor || '').replace(/\D/g, '');
+  return d.length === 10 || d.length === 11 ? `55${d}` : d;
+}
+
 const env = process.env;
 const DADOS = env.ALEGRETE_DADOS || '/data';
 
@@ -42,7 +53,7 @@ export const config = {
   arquivoEstado: path.join(DADOS, 'estado.json'),
   arquivoSetup: env.ALEGRETE_SETUP || '/app/config/setup.json',
 
-  whatsappNumero: String(env.ALEGRETE_WHATSAPP_NUMERO || '').replace(/\D/g, ''),
+  whatsappNumero: numeroAgente(env.ALEGRETE_WHATSAPP_NUMERO),
   aceitarPrivado: sim(env.ALEGRETE_ACEITAR_PRIVADO),
   janelaSegundos: inteiro(env.ALEGRETE_JANELA_SEGUNDOS, 90),
   limitePorMinuto: inteiro(env.ALEGRETE_LIMITE_POR_MINUTO, 19),

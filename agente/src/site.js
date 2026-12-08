@@ -182,10 +182,13 @@ export class Site {
       await this.#novaArvore(dir, `origin/${config.repoRamo}`);
       try {
         await alterar(dir);
-        const status = await git(['status', '--porcelain', '-z', '--untracked-files=all'], dir);
+        // --ignored e -f: um .gitignore antigo com /previa/ (como o do
+        // repositório até 08/12/2026) deixava a página da prévia fora do
+        // commit, e o link dava 404 no GitHub Pages.
+        const status = await git(['status', '--porcelain', '-z', '--untracked-files=all', '--ignored=matching'], dir);
         const caminhos = status.split('\0').filter(Boolean).map((linha) => linha.slice(3)).filter(ehArquivoDePrevia);
         if (caminhos.length === 0) return { commit: null, enviado: false };
-        await git(['add', '-A', '--', ...caminhos], dir);
+        await git(['add', '-A', '-f', '--', ...caminhos], dir);
         await git(['commit', '--quiet', '-m', mensagem], dir);
         const commit = await git(['rev-parse', '--short', 'HEAD'], dir);
         try {
@@ -251,8 +254,14 @@ export class Site {
     });
   }
 
-  async #commitEEnviar(mensagem) {
+  /** Prepara o commit de tudo, inclusive as prévias, mesmo que um .gitignore antigo ignore previa/. */
+  async #adicionarTudo() {
     await git(['add', '-A', '--', '.']);
+    if (fs.existsSync(this.caminho('previa'))) await git(['add', '-A', '-f', '--', 'previa']);
+  }
+
+  async #commitEEnviar(mensagem) {
+    await this.#adicionarTudo();
     const mudou = await git(['status', '--porcelain']);
     if (!mudou) return { commit: null, enviado: false };
     await git(['commit', '--quiet', '-m', mensagem]);
@@ -280,7 +289,7 @@ export class Site {
         try {
           await git(['pull', '--rebase', '--quiet', 'origin', config.repoRamo]);
           await this.gerar();
-          await git(['add', '-A', '--', '.']);
+          await this.#adicionarTudo();
           if (await git(['status', '--porcelain'])) await git(['commit', '--quiet', '-m', 'Atualiza páginas geradas']);
         } catch (e2) {
           log.aviso('rebase falhou:', e2.message.split('\n')[0]);

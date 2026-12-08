@@ -52,6 +52,9 @@ before(async () => {
   for (const item of ['dados', 'ferramentas', 'assets']) fs.cpSync(path.join(RAIZ_REPO, item), path.join(semente, item), { recursive: true });
   fs.writeFileSync(path.join(semente, 'dados', 'eventos.json'), `${JSON.stringify({ versao: 1, eventos: [] }, null, 2)}\n`);
   fs.rmSync(path.join(semente, 'dados', 'previas.json'), { force: true });
+  // .gitignore antigo do repositório, que ignorava previa/ e deixava a página
+  // da prévia fora do commit (link 404 no GitHub Pages).
+  fs.writeFileSync(path.join(semente, '.gitignore'), '# Prévias locais\n/previa/\n');
   sh('git', ['init', '-q', '-b', 'main'], semente);
   sh('git', ['add', '-A'], semente);
   sh('git', ['commit', '-qm', 'inicial'], semente);

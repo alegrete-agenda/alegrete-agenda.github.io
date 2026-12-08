@@ -8,5 +8,3 @@ agente/config/setup.json.bak
 agente/node_modules/
 *.part
 .remember/
-# Prévias locais
-/previa/

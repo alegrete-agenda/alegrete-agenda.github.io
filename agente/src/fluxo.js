@@ -24,6 +24,13 @@ import { hojeNoFuso } from '../../ferramentas/lib/datas.mjs';
 
 const MAX_TENTATIVAS = 6;
 const RE_LINK = /https?:\/\/\S+/i;
+export const AVISO_RECEBIDO = 'Recebemos sua mensagem e já estamos processando. Em instantes respondemos aqui.';
+
+/** Conversa curta, sem anexo nem link: não é pedido de divulgação. */
+function msgTrivial({ texto, anexo }) {
+  const t = String(texto || '').trim();
+  return !anexo && !RE_LINK.test(t) && t.length < 25;
+}
 
 /** Fila em série: uma tarefa de cada vez, na ordem de chegada. */
 export class Fila {
@@ -92,7 +99,10 @@ export class Agente {
       const g = this.grupo(msg.chat);
       if (!g) return;
       msg.grupoNome = g.nome;
-      if (this.armazem.registrarEntrada(msg)) this.agrupador.adicionar(msg);
+      if (this.armazem.registrarEntrada(msg)) {
+        this.agrupador.adicionar(msg);
+        this.avisarRecebimento(msg);
+      }
       return;
     }
     const op = this.operadorDe(msg.autor);
@@ -106,6 +116,18 @@ export class Agente {
       return;
     }
     if (config.aceitarPrivado && this.armazem.registrarEntrada(msg)) this.agrupador.adicionar(msg);
+  }
+
+  /**
+   * Aviso imediato no grupo, antes da análise (que espera a pessoa terminar de
+   * mandar e pode levar alguns minutos): uma vez por pacote, só quando a
+   * mensagem parece um pedido (anexo, link ou texto longo), também para os
+   * operadores. Texto fixo, sem nada vindo do Claude.
+   */
+  avisarRecebimento(msg) {
+    if (msgTrivial(msg) || !this.agrupador.marcarAviso(msg)) return;
+    const origem = { chat: msg.chat, autor: msg.autor, autorNome: msg.autorNome, grupoNome: msg.grupoNome, citar: { chave: msg.chave, texto: (msg.texto || '').slice(0, 120) } };
+    this.responderAutor(origem, AVISO_RECEBIDO).catch((e) => log.aviso('aviso de recebimento:', e.message));
   }
 
   // ------------------------------------------------------------ envio (respeita o modo de teste)
@@ -162,7 +184,7 @@ export class Agente {
   ehTrivial(msgs, aberto) {
     if (aberto) return false;
     const texto = msgs.map((m) => m.texto || '').join(' ').trim();
-    return !msgs.some((m) => m.anexo) && !RE_LINK.test(texto) && texto.length < 25;
+    return msgTrivial({ texto, anexo: msgs.some((m) => m.anexo) });
   }
 
   async processarPacote(msgs) {
@@ -284,11 +306,10 @@ export class Agente {
       ? this.armazem.atualizar(aberto, { ...dados, estado: 'aguardando_aprovacao', pergunta: null }, registro)
       : this.armazem.novoPedido({ estado: 'aguardando_aprovacao', origem, ...dados, historico: [registro] });
     const tipo = pedido.tipo === 'alteracao' ? 'a alteração do evento' : 'o seu evento';
-    if (!this.operadorDe(origem.autor)) {
-      // Sem texto vindo do Claude (nem o título): antes da aprovação, só sai
-      // ao grupo texto fixo do agente.
-      await this.responderAutor(origem, `Obrigado! Recebemos ${tipo} (pedido nº ${pedido.numero}). A equipe da Agenda vai conferir e avisamos aqui quando for publicado.`);
-    }
+    // Também quando quem posta é operador: a resposta no grupo confirma que o
+    // pedido entrou. Sem texto vindo do Claude (nem o título): antes da
+    // aprovação, só sai ao grupo texto fixo do agente.
+    await this.responderAutor(origem, `Obrigado! Recebemos ${tipo} (pedido nº ${pedido.numero}). A equipe da Agenda vai conferir e avisamos aqui quando for publicado.`);
     await this.prepararPrevia(pedido);
   }
 

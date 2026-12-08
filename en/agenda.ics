@@ -6,30 +6,4 @@ METHOD:PUBLISH
 X-WR-CALNAME:Agenda Alegrete
 X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
-BEGIN:VEVENT
-UID:mes-do-empreendedorismo-2026-11-02@agenda.alegrete.org
-DTSTAMP:20261130T000000Z
-DTSTART:20261102T110000Z
-DTEND:20261201T025900Z
-SUMMARY:Entrepreneurship Month
-LOCATION:Alegrete (vários locais)\, Alegrete - RS
-DESCRIPTION:Mais informações: https://agenda.alegrete.org/en/eventos/mes-
- do-empreendedorismo-2026-11-02/
-URL:https://agenda.alegrete.org/en/eventos/mes-do-empreendedorismo-2026-11-
- 02/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:3o-encontro-de-veiculos-antigos-2026-12-05@agenda.alegrete.org
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261207
-SUMMARY:3rd Classic Vehicle Meet
-LOCATION:Parque Dr. Lauro Dornelles\, Alegrete - RS
-DESCRIPTION:Mais informações: https://agenda.alegrete.org/en/eventos/3o-e
- ncontro-de-veiculos-antigos-2026-12-05/
-URL:https://agenda.alegrete.org/en/eventos/3o-encontro-de-veiculos-antigos-
- 2026-12-05/
-STATUS:CONFIRMED
-END:VEVENT
 END:VCALENDAR

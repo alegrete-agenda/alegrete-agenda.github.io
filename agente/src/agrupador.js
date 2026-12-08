@@ -22,6 +22,14 @@ export class Agrupador {
     this.pacotes.set(chave, atual);
   }
 
+  /** Marca o aviso de recebimento do pacote da mensagem; true só na primeira vez. */
+  marcarAviso(msg) {
+    const atual = this.pacotes.get(this.chave(msg));
+    if (!atual || atual.avisado) return false;
+    atual.avisado = true;
+    return true;
+  }
+
   fechar(chave) {
     const atual = this.pacotes.get(chave);
     if (!atual) return;

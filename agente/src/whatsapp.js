@@ -25,13 +25,14 @@ import pino from 'pino';
 import qrcodeTerminal from 'qrcode-terminal';
 import { config } from './config.js';
 import { log } from './registro.js';
-import { digitos } from './numeros.js';
+import { digitos, formatar, mesmoNumero } from './numeros.js';
 
 const silencioso = pino({ level: process.env.ALEGRETE_LOG_BAILEYS || 'silent' });
 
 export const estadoWhatsapp = {
   situacao: 'iniciando', // iniciando | conectando | aguardando_pareamento | conectado | fechado | desconectado
   codigoPareamento: null,
+  qr: null, // texto do QR atual (a página /whatsapp o desenha para o navegador)
   eu: null,
   conectadoEm: null,
   ultimoErro: null,
@@ -112,7 +113,7 @@ export class WhatsApp extends EventEmitter {
       .requestPairingCode(config.whatsappNumero)
       .then((codigo) => {
         estadoWhatsapp.codigoPareamento = codigo;
-        log.info(`CÓDIGO DE PAREAMENTO: ${codigo}  (no celular do agente: WhatsApp > Dispositivos conectados > Conectar dispositivo > Conectar com número de telefone)`);
+        log.info(`CÓDIGO DE PAREAMENTO: ${codigo} para o número ${formatar(config.whatsappNumero)}  (no celular do agente: WhatsApp > Dispositivos conectados > Conectar dispositivo > Conectar com número de telefone)`);
       })
       .catch((e) => log.erro('não consegui pedir o código de pareamento:', e.message));
   }
@@ -122,6 +123,7 @@ export class WhatsApp extends EventEmitter {
     const { connection, lastDisconnect, qr } = u;
     if (qr) {
       estadoWhatsapp.situacao = 'aguardando_pareamento';
+      estadoWhatsapp.qr = qr;
       if (config.whatsappNumero) this.#pedirCodigo(sock);
       else {
         log.info('Escaneie o QR no celular do agente (WhatsApp > Dispositivos conectados > Conectar dispositivo):');
@@ -134,12 +136,20 @@ export class WhatsApp extends EventEmitter {
       Object.assign(estadoWhatsapp, {
         situacao: 'conectado',
         codigoPareamento: null,
+        qr: null,
         ultimoErro: null,
         conectadoEm: new Date().toISOString(),
         eu: digitos(jidNormalizedUser(sock.user && sock.user.id)),
       });
       if (sock.user && sock.user.lid) this.#aprender(sock.user.lid, sock.user.id);
-      log.info(`WhatsApp conectado como ${estadoWhatsapp.eu}`);
+      log.info(`WhatsApp conectado como ${formatar(estadoWhatsapp.eu)}`);
+      if (config.whatsappNumero && estadoWhatsapp.eu && !mesmoNumero(estadoWhatsapp.eu, config.whatsappNumero)) {
+        // Sessão antiga de outro chip: o agente seguiria falando pelo número velho.
+        log.aviso(
+          `A sessão conectada é do número ${formatar(estadoWhatsapp.eu)}, mas o .env diz ${formatar(config.whatsappNumero)}. ` +
+            'Se o número mudou, desvincule o aparelho antigo no celular e rode ./run_docker.sh whatsapp parear',
+        );
+      }
       this.atualizarGrupos().catch(() => {});
       this.emit('conectado');
     }
@@ -151,6 +161,7 @@ export class WhatsApp extends EventEmitter {
     estadoWhatsapp.ultimoErro = (lastDisconnect && lastDisconnect.error && lastDisconnect.error.message) || null;
     estadoWhatsapp.reconexoes += 1;
     this.codigoPedido = false;
+    Object.assign(estadoWhatsapp, { codigoPareamento: null, qr: null });
     if (codigo === DisconnectReason.loggedOut) {
       // Desvinculado no celular: apaga a sessão e volta a pedir pareamento.
       estadoWhatsapp.situacao = 'desconectado';
