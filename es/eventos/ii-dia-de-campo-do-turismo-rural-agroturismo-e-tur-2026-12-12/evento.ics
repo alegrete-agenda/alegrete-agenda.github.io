@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:II Día de Campo del Turismo Rural\, Agroturismo y Turismo de 
+ Naturaleza
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:ii-dia-de-campo-do-turismo-rural-agroturismo-e-tur-2026-12-12@agenda.al
+ egrete.org
+DTSTAMP:20261208T000000Z
+DTSTART:20261212T113000Z
+DURATION:PT2H
+SUMMARY:II Día de Campo del Turismo Rural\, Agroturismo y Turismo de Natur
+ aleza
+LOCATION:Estância Santa Marta\, Localidade do Caverá\, Alegrete/RS (ponto
+  de encontro no Balneário Caverá)\, Caverá\, Alegrete - RS
+DESCRIPTION:Un día en la Estância Santa Marta\, en Caverá\, con seminari
+ o sobre ovinocultura y turismo\, almuerzo campero\, talleres de lana\, sen
+ dero\, espacio infantil y mate al atardecer.\nValor: Adultos: R$ 75\,00 po
+ r persona\; niños hasta 4 años: gratis\; niños de 4 a 12 años: R$ 37\,
+ 50\nMais informações: https://agenda.alegrete.org/es/eventos/ii-dia-de-c
+ ampo-do-turismo-rural-agroturismo-e-tur-2026-12-12/
+URL:https://agenda.alegrete.org/es/eventos/ii-dia-de-campo-do-turismo-rural
+ -agroturismo-e-tur-2026-12-12/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
