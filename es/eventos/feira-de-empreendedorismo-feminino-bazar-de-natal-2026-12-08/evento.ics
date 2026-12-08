@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feria de Emprendedurismo Femenino: Bazar de Navidad
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:feira-de-empreendedorismo-feminino-bazar-de-natal-2026-12-08@agenda.ale
+ grete.org
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T190000Z
+DTEND:20261209T010000Z
+SUMMARY:Feria de Emprendedurismo Femenino: Bazar de Navidad
+LOCATION:Centro Cultural\, Alegrete - RS
+DESCRIPTION:Edición especial Bazar de Navidad de la Feria de Emprendeduris
+ mo Femenino\, con artesanías\, ropa y dulces\, sorteo de un televisor y o
+ tros premios\, y música en vivo.\nMais informações: https://agenda.aleg
+ rete.org/es/eventos/feira-de-empreendedorismo-feminino-bazar-de-natal-2026
+ -12-08/
+URL:https://agenda.alegrete.org/es/eventos/feira-de-empreendedorismo-femini
+ no-bazar-de-natal-2026-12-08/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

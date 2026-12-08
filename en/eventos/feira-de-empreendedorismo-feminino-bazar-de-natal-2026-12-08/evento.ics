@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Women's Entrepreneurship Fair: Christmas Bazaar
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:feira-de-empreendedorismo-feminino-bazar-de-natal-2026-12-08@agenda.ale
+ grete.org
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T190000Z
+DTEND:20261209T010000Z
+SUMMARY:Women's Entrepreneurship Fair: Christmas Bazaar
+LOCATION:Centro Cultural\, Alegrete - RS
+DESCRIPTION:Special Christmas Bazaar edition of the Women's Entrepreneurshi
+ p Fair\, with crafts\, clothing and sweets\, a TV raffle and other prizes\
+ , and live music.\nMais informações: https://agenda.alegrete.org/en/even
+ tos/feira-de-empreendedorismo-feminino-bazar-de-natal-2026-12-08/
+URL:https://agenda.alegrete.org/en/eventos/feira-de-empreendedorismo-femini
+ no-bazar-de-natal-2026-12-08/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

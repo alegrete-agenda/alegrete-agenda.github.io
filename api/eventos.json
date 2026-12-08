@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T11:48:37.442Z",
+  "gerado_em": "2026-12-08T14:52:44.057Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -217,6 +217,43 @@
       },
       "url": "https://agenda.alegrete.org/eventos/3o-encontro-de-veiculos-antigos-2026-12-05/",
       "imagem": "https://agenda.alegrete.org/img/eventos/3o-encontro-de-veiculos-antigos-2026-12-05.jpg"
+    },
+    {
+      "id": "feira-de-empreendedorismo-feminino-bazar-de-natal-2026-12-08",
+      "titulo": "Feira de Empreendedorismo Feminino: Bazar de Natal",
+      "categoria": "feiras",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-08",
+      "hora_inicio": "16:00",
+      "data_fim": null,
+      "hora_fim": "22:00",
+      "local": {
+        "nome": "Centro Cultural",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Edição especial Bazar de Natal da Feira de Empreendedorismo Feminino, com artesanato, roupas e doces, sorteio de TV e outros prêmios e música ao vivo.",
+      "gratuito": null,
+      "preco": null,
+      "organizador": null,
+      "link": null,
+      "traducoes": {
+        "es": {
+          "titulo": "Feria de Emprendedurismo Femenino: Bazar de Navidad",
+          "resumo": "Edición especial Bazar de Navidad de la Feria de Emprendedurismo Femenino, con artesanías, ropa y dulces, sorteo de un televisor y otros premios, y música en vivo.",
+          "descricao": "La Feria de Emprendedurismo Femenino llega a su edición especial Bazar de Navidad, en el feriado, con productos de emprendedoras locales: artesanías, ropa, dulces y productos hechos a mano, además de muchas promociones especiales.\n\nQuienes compran y visitan la feria participan de sorteos de un televisor, ventiladores y diversos regalos de las emprendedoras asociadas. En esta edición, la feria tiene música en vivo por primera vez.\n\nUna buena oportunidad para apoyar el comercio local y el emprendedurismo femenino. El evento cuenta con el apoyo de Rádio Tchê Alegrete y de la Prefeitura Municipal de Alegrete.",
+          "imagem_alt": "Afiche de la Feria de Emprendedurismo Femenino, edición especial Bazar de Navidad: tres mujeres sonrientes con regalos y artesanías entre árboles de Navidad iluminados, con destaque para el sorteo de un televisor y la música en vivo."
+        },
+        "en": {
+          "titulo": "Women's Entrepreneurship Fair: Christmas Bazaar",
+          "resumo": "Special Christmas Bazaar edition of the Women's Entrepreneurship Fair, with crafts, clothing and sweets, a TV raffle and other prizes, and live music.",
+          "descricao": "The Women's Entrepreneurship Fair holds its special Christmas Bazaar edition on the holiday, with products from local women entrepreneurs: crafts, clothing, sweets and handmade goods, plus many special deals.\n\nVisitors who shop at the fair can enter raffles for a TV, fans and various gifts from partner entrepreneurs. This edition features live music for the first time.\n\nA good opportunity to support local businesses and women's entrepreneurship. The event is supported by Rádio Tchê Alegrete and the Prefeitura Municipal de Alegrete.",
+          "imagem_alt": "Poster for the Women's Entrepreneurship Fair, special Christmas Bazaar edition: three smiling women holding gifts and crafts among lit Christmas trees, highlighting a TV raffle and live music."
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/feira-de-empreendedorismo-feminino-bazar-de-natal-2026-12-08/",
+      "imagem": "https://agenda.alegrete.org/img/eventos/feira-de-empreendedorismo-feminino-bazar-de-natal-2026-12-08.jpg"
     },
     {
       "id": "2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18",
