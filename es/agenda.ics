@@ -6,4 +6,21 @@ METHOD:PUBLISH
 X-WR-CALNAME:Agenda Alegrete
 X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
+ g
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261220
+SUMMARY:2º Encuentro de Kayakistas de Manoel Viana
+LOCATION:Praia e Camping Rainha do Sol\, Manoel Viana/RS\, Alegrete - RS
+DESCRIPTION:Encuentro de kayakistas con descenso de unos 20 km por el río 
+ Ibicuí\, camping gratuito\, show y sorteo de premios. Inscripciones gratu
+ itas hasta el 13/12.\nValor: Inscripciones gratuitas\; camping gratuito pa
+ ra los participantes\nMais informações: https://agenda.alegrete.org/es/e
+ ventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18/
+URL:https://agenda.alegrete.org/es/eventos/2-encontro-de-caiaqueiros-de-man
+ oel-viana-2026-12-18/
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR

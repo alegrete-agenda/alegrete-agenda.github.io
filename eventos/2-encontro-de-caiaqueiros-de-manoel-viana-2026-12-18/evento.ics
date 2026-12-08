@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2º Encontro de Caiaqueiros de Manoel Viana
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
+ g
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261220
+SUMMARY:2º Encontro de Caiaqueiros de Manoel Viana
+LOCATION:Praia e Camping Rainha do Sol\, Manoel Viana/RS\, Alegrete - RS
+DESCRIPTION:Encontro de caiaqueiros com descida de cerca de 20 km pelo Rio 
+ Ibicuí\, camping gratuito\, show e sorteio de brindes. Inscrições gratu
+ itas até 13/12.\nValor: Inscrições gratuitas\; camping gratuito para os
+  participantes\nMais informações: https://agenda.alegrete.org/eventos/2-
+ encontro-de-caiaqueiros-de-manoel-viana-2026-12-18/
+URL:https://agenda.alegrete.org/eventos/2-encontro-de-caiaqueiros-de-manoel
+ -viana-2026-12-18/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
