@@ -23,4 +23,21 @@ URL:https://agenda.alegrete.org/eventos/2-encontro-de-caiaqueiros-de-manoel
  -viana-2026-12-18/
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+UID:i-love-alegrete-edicao-natal-2026-12-24@agenda.alegrete.org
+DTSTAMP:20261208T000000Z
+DTSTART:20261225T023000Z
+DTEND:20261225T100000Z
+SUMMARY:I Love Alegrete Edição Natal
+LOCATION:Salão de Festas Rancho Novo\, R. Décio Pedroso Serpa\, 250\, Med
+ ianeira\, Alegrete - RS
+DESCRIPTION:Festa de Natal da I Love Alegrete no Salão Rancho Novo\, com D
+ J Mayko Ibarra e Baia Lardi\, da noite de 24 até a manhã de 25 de dezemb
+ ro.\nValor: Ingressos à venda na Sympla\, com parcelamento em até 12x\nM
+ ais informações: https://agenda.alegrete.org/eventos/i-love-alegrete-edi
+ cao-natal-2026-12-24/
+URL:https://agenda.alegrete.org/eventos/i-love-alegrete-edicao-natal-2026-1
+ 2-24/
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR

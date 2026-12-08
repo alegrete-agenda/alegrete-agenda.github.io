@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T11:35:54.796Z",
+  "gerado_em": "2026-12-08T11:48:37.442Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -260,6 +260,49 @@
       },
       "url": "https://agenda.alegrete.org/eventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18/",
       "imagem": "https://agenda.alegrete.org/img/eventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18.jpg"
+    },
+    {
+      "id": "i-love-alegrete-edicao-natal-2026-12-24",
+      "titulo": "I Love Alegrete Edição Natal",
+      "categoria": "musica",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-24",
+      "hora_inicio": "23:30",
+      "data_fim": "2026-12-25",
+      "hora_fim": "07:00",
+      "local": {
+        "nome": "Salão de Festas Rancho Novo",
+        "endereco": "R. Décio Pedroso Serpa, 250",
+        "bairro": "Medianeira",
+        "mapa": null
+      },
+      "resumo": "Festa de Natal da I Love Alegrete no Salão Rancho Novo, com DJ Mayko Ibarra e Baia Lardi, da noite de 24 até a manhã de 25 de dezembro.",
+      "gratuito": false,
+      "preco": "Ingressos à venda na Sympla, com parcelamento em até 12x",
+      "organizador": "I Love Alegrete",
+      "link": "https://www.sympla.com.br/evento/i-love-alegrete-natal-2027/3677171",
+      "traducoes": {
+        "es": {
+          "titulo": "I Love Alegrete Edición Navidad",
+          "resumo": "Fiesta de Navidad de I Love Alegrete en el Salão Rancho Novo, con DJ Mayko Ibarra y Baia Lardi, desde la noche del 24 hasta la mañana del 25 de diciembre.",
+          "descricao": "I Love Alegrete organiza su edición de Navidad, presentada por los organizadores como la mayor fiesta de Navidad de Alegrete.\n\nLas atracciones son DJ Mayko Ibarra y Baia Lardi. La fiesta va desde la noche del 24 de diciembre hasta las 7 h del día 25.\n\nLas entradas se venden por Sympla, con pago en hasta 12 cuotas.",
+          "preco": "Entradas a la venta en Sympla, en hasta 12 cuotas",
+          "observacao": "Entradas por Sympla. El afiche indica las 00:30 del 25/12; la página de venta informa inicio a las 23:30 del 24/12.",
+          "imagem_alt": "Afiche de I Love Alegrete Edición Navidad: DJ Mayko Ibarra y Baia Lardi sobre fondo rojo con ramas de pino, bolas y estrellas navideñas, y logotipos de los patrocinadores al pie.",
+          "link_rotulo": "Comprá tu entrada"
+        },
+        "en": {
+          "titulo": "I Love Alegrete Christmas Edition",
+          "resumo": "I Love Alegrete Christmas party at Salão Rancho Novo, with DJ Mayko Ibarra and Baia Lardi, from the night of December 24 to the morning of December 25.",
+          "descricao": "I Love Alegrete hosts its Christmas edition, described by the organizers as the biggest Christmas party in Alegrete.\n\nThe lineup features DJ Mayko Ibarra and Baia Lardi. The party runs from the night of December 24 until 7 a.m. on the 25th.\n\nTickets are sold on Sympla, with payment in up to 12 installments.",
+          "preco": "Tickets on sale at Sympla, in up to 12 installments",
+          "observacao": "Tickets on Sympla. The poster shows 12:30 a.m. on Dec 25; the ticket page says it starts at 11:30 p.m. on Dec 24.",
+          "imagem_alt": "Poster for I Love Alegrete Christmas Edition: DJ Mayko Ibarra and Baia Lardi on a red background with pine branches, Christmas ornaments and stars, and sponsor logos at the bottom.",
+          "link_rotulo": "Buy your ticket"
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/i-love-alegrete-edicao-natal-2026-12-24/",
+      "imagem": "https://agenda.alegrete.org/img/eventos/i-love-alegrete-edicao-natal-2026-12-24.jpg"
     }
   ]
 }
