@@ -7,26 +7,9 @@ X-WR-CALNAME:Agenda Alegrete
 X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
-UID:feira-de-empreendedorismo-feminino-bazar-de-natal-2026-12-08@agenda.ale
- grete.org
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T190000Z
-DTEND:20261209T010000Z
-SUMMARY:Feria de Emprendedurismo Femenino: Bazar de Navidad
-LOCATION:Centro Cultural\, Alegrete - RS
-DESCRIPTION:Edición especial Bazar de Navidad de la Feria de Emprendeduris
- mo Femenino\, con artesanías\, ropa y dulces\, sorteo de un televisor y o
- tros premios\, y música en vivo.\nMais informações: https://agenda.aleg
- rete.org/es/eventos/feira-de-empreendedorismo-feminino-bazar-de-natal-2026
- -12-08/
-URL:https://agenda.alegrete.org/es/eventos/feira-de-empreendedorismo-femini
- no-bazar-de-natal-2026-12-08/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:ii-dia-de-campo-do-turismo-rural-agroturismo-e-tur-2026-12-12@agenda.al
  egrete.org
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART:20261212T113000Z
 DURATION:PT2H
 SUMMARY:II Día de Campo del Turismo Rural\, Agroturismo y Turismo de Natur
@@ -46,7 +29,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
  g
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261220
 SUMMARY:2º Encuentro de Kayakistas de Manoel Viana
@@ -62,7 +45,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:i-love-alegrete-edicao-natal-2026-12-24@agenda.alegrete.org
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART:20261225T023000Z
 DTEND:20261225T100000Z
 SUMMARY:I Love Alegrete Edición Navidad
