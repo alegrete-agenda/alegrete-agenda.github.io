@@ -16,7 +16,7 @@ import {
   paraDia, rotuloDia, rotuloRelativo, dataPorExtenso, dataCurta, faixaHorario,
   periodoPorExtenso, isoLocal, diferencaDias,
 } from './datas.mjs';
-import { diaNaLista, ultimoDia } from './eventos.mjs';
+import { diaNaLista, ultimoDia, lugarCompleto, municipioDoEvento } from './eventos.mjs';
 import { icone, marca } from './icones.mjs';
 import { linkGoogle } from './ics.mjs';
 import { IDIOMAS, PREFIXO, CODIGO, LOCALE_OG, t, calendarioDe, textosCliente } from './i18n.mjs';
@@ -437,7 +437,7 @@ export function dadosCliente(ctx, eventos) {
         q: periodoPorExtenso(ev, anoDe(ctx), idioma),
         h: faixaHorario(ev, idioma),
         l: [ev.local.nome, ev.local.bairro].filter(Boolean).join(', '),
-        e: [...new Set([ev.local.nome, ev.local.endereco, ev.local.bairro].filter(Boolean)), `${site.cidade} - ${site.estado}`].join(', '),
+        e: lugarCompleto(ev, site, [ev.local.nome, ev.local.endereco, ev.local.bairro]),
         u: urlPagina(site, idioma, `eventos/${ev.id}/`),
         r: ev.resumo || '',
         c: cat.cor,
@@ -575,8 +575,8 @@ function eventoLd(ctx, ev) {
       address: {
         '@type': 'PostalAddress',
         streetAddress: ev.local.endereco || undefined,
-        addressLocality: site.cidade,
-        addressRegion: site.estado,
+        addressLocality: municipioDoEvento(ev, site).cidade,
+        addressRegion: municipioDoEvento(ev, site).estado,
         addressCountry: 'BR',
       },
     },
@@ -614,7 +614,7 @@ function avisoPrevia(ctx, previa) {
 }
 
 function linkMapa(site, ev, lugar) {
-  const busca = encodeURIComponent([...lugar, `${site.cidade} - ${site.estado}`].join(', '));
+  const busca = encodeURIComponent(lugarCompleto(ev, site, lugar));
   return urlSegura(ev.local.mapa) || `https://www.google.com/maps/search/?api=1&query=${busca}`;
 }
 

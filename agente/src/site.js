@@ -114,12 +114,27 @@ export class Site {
       if (config.modo === 'real') throw e;
       log.aviso('rebase da cópia local em conflito (modo teste); refazendo a partir do GitHub:', e.message.split('\n')[0]);
     }
+    const local = await git(['rev-parse', 'HEAD']);
     const eventos = await git(['show', 'HEAD:dados/eventos.json'], this.dir, { aparar: false });
     await git(['reset', '--hard', '--quiet', `origin/${config.repoRamo}`]);
     fs.writeFileSync(this.caminho('dados', 'eventos.json'), eventos);
+    await this.#recuperarCartazes(local);
     await this.gerar();
     await this.#adicionarTudo();
     if (await git(['status', '--porcelain'])) await git(['commit', '--quiet', '-m', 'Eventos locais do modo teste reaplicados sobre o GitHub']);
+  }
+
+  /**
+   * Cartazes dos eventos locais (img/eventos/<id>.*) que existiam no commit
+   * `ref` e sumiram com o reset: sem eles, o evento reaplicado ia ao ar com a
+   * imagem quebrada. Cartazes de prévia ficam de fora (o GitHub manda neles).
+   */
+  async #recuperarCartazes(ref) {
+    const nomes = (await git(['ls-tree', '-r', '--name-only', ref, '--', 'img/eventos'])).split('\n').filter(Boolean);
+    const faltando = nomes.filter((n) => !ehArquivoDePrevia(n) && !fs.existsSync(this.caminho(n)));
+    if (faltando.length === 0) return;
+    await git(['checkout', ref, '--', ...faltando]);
+    log.info(`cartazes locais recuperados após o reset: ${faltando.length}`);
   }
 
   caminho(...partes) {

@@ -1720,6 +1720,9 @@ p {
 .evento__texto {
   font-size: 1.06rem;
   max-width: 44rem;
+  /* Links longos colados no texto (grupo de WhatsApp, formulário) quebram
+     em vez de alargar a página no celular. */
+  overflow-wrap: break-word;
 }
 
 .evento__lado {

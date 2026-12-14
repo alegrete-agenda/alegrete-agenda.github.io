@@ -278,6 +278,24 @@ function gerarIdioma(base, dados, contagem) {
   gravar(path.join(pasta, 'feed.xml'), rss({ site, hoje, idioma }, futuros), contagem);
 }
 
+// Arquivos que as páginas pedem para cada cartaz (picture com webp e jpg).
+const VARIANTES_CARTAZ = ['.jpg', '.webp', '-640.webp'];
+
+/**
+ * Eventos cujo cartaz não está no disco. Sem esta conferência, um evento
+ * com `imagem` apontando para arquivo inexistente ia ao ar com a imagem
+ * quebrada (o texto alternativo no lugar do cartaz).
+ */
+export function cartazesFaltando(eventos, raiz = RAIZ) {
+  const erros = [];
+  for (const ev of eventos) {
+    if (!ev.imagem) continue;
+    const faltam = VARIANTES_CARTAZ.filter((v) => !fs.existsSync(path.join(raiz, `${ev.imagem}${v}`)));
+    if (faltam.length) erros.push({ id: ev.id, problemas: [`cartaz não encontrado: ${faltam.map((v) => `${ev.imagem}${v}`).join(', ')}`] });
+  }
+  return erros;
+}
+
 export function gerar(opcoes) {
   const site = lerJson(path.join(RAIZ, 'dados', 'site.json'));
   const hoje = opcoes.hoje || hojeNoFuso(site.fuso);
@@ -286,6 +304,10 @@ export function gerar(opcoes) {
   const categorias = new Map(site.categorias.map((c) => [c.id, c]));
   const { eventos, erros } = validarLista(brutos, [...categorias.keys()]);
   if (erros.length) return { erros };
+  if (!opcoes.brutos && !opcoes.exemplos) {
+    const semCartaz = cartazesFaltando(eventos);
+    if (semCartaz.length) return { erros: semCartaz };
+  }
   if (opcoes.verificar) return { erros: [], total: eventos.length };
 
   const saida = opcoes.saida;

@@ -134,12 +134,22 @@ test('modo teste: conflito ao reaplicar commits locais não trava a cópia do si
   // Commit local que mexe na mesma página que o GitHub vai mudar (como o
   // evento aprovado em teste que regerou a prévia com outra revisão).
   const pagina = site.caminho('previa', token, 'index.html');
-  fs.writeFileSync(pagina, `${fs.readFileSync(pagina, 'utf8')}<!-- local -->\n`);
-  sh('git', ['add', '-A', '-f', '--', 'previa'], site.dir);
+  const original = fs.readFileSync(pagina, 'utf8');
+  assert.match(original, /content="8-a"/);
+  // Mesma linha que o GitHub vai mudar: o rebase entra em conflito de fato.
+  fs.writeFileSync(pagina, original.replace(/content="8-a"/g, 'content="8-local"'));
+  // Cartaz de um evento aprovado em teste: só existe nos commits locais. A
+  // reaplicação levava apenas o dados/eventos.json, e o evento ficava no ar
+  // com a imagem quebrada (2º Encontro de Caiaqueiros, 08/12/2026).
+  const cartazLocal = site.caminho('img', 'eventos', 'evento-local-2099-07-10.jpg');
+  fs.mkdirSync(path.dirname(cartazLocal), { recursive: true });
+  fs.writeFileSync(cartazLocal, 'jpg local');
+  sh('git', ['add', '-A', '-f', '--', 'previa', 'img'], site.dir);
   sh('git', ['commit', '-qm', 'commit local em conflito'], site.dir);
   const r = await site.publicarPrevia({ token, numero: 8, revisao: '8-b', evento: EVENTO, cartaz: null, whatsapp: null }, null, 'Prévia do pedido #8 (edição)');
   assert.equal(r.enviado, true);
   assert.ok(!fs.existsSync(path.join(site.dir, '.git', 'rebase-merge')), 'nenhum rebase fica preso');
   assert.match(fs.readFileSync(pagina, 'utf8'), /content="8-b"/, 'a cópia local fica com a prévia do GitHub');
   assert.ok(fs.existsSync(site.caminho('eventos', 'evento-local-2099-07-10', 'index.html')), 'o evento local do teste continua');
+  assert.equal(fs.readFileSync(cartazLocal, 'utf8'), 'jpg local', 'o cartaz do evento local continua');
 });

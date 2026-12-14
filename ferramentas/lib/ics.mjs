@@ -3,6 +3,7 @@
 
 import { Buffer } from 'node:buffer';
 import { somarDias } from './datas.mjs';
+import { lugarCompleto } from './eventos.mjs';
 
 function escapar(texto) {
   return String(texto || '')
@@ -66,7 +67,7 @@ export function linhasEvento(ev, site, agora) {
     linhas.push(`DTEND;VALUE=DATE:${compacta(somarDias(ev.data_fim || ev.data_inicio, 1))}`);
   }
   linhas.push(`SUMMARY:${escapar((ev.situacao === 'cancelado' ? PREFIXO_CANCELADO[ev.idioma] || PREFIXO_CANCELADO.pt : '') + ev.titulo)}`);
-  const lugar = [ev.local.nome, ev.local.endereco, ev.local.bairro, `${site.cidade} - ${site.estado}`].filter(Boolean).join(', ');
+  const lugar = lugarCompleto(ev, site, [ev.local.nome, ev.local.endereco, ev.local.bairro]);
   linhas.push(`LOCATION:${escapar(lugar)}`);
   const url = urlEvento(ev, site);
   const descricao = [ev.resumo || '', ev.preco ? `Valor: ${ev.preco}` : '', `Mais informações: ${url}`].filter(Boolean).join('\n');
@@ -113,7 +114,7 @@ export function linkGoogle(ev, site) {
   } else {
     datas = `${compacta(ev.data_inicio)}/${compacta(somarDias(ev.data_fim || ev.data_inicio, 1))}`;
   }
-  const lugar = [ev.local.nome, ev.local.endereco, `${site.cidade} - ${site.estado}`].filter(Boolean).join(', ');
+  const lugar = lugarCompleto(ev, site, [ev.local.nome, ev.local.endereco]);
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: ev.titulo,

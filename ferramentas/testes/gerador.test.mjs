@@ -8,9 +8,9 @@ import path from 'node:path';
 import { Buffer } from 'node:buffer';
 import { dataValida, periodoPorExtenso, rotuloDia, hojeNoFuso, somarDias, faixaHorario } from '../lib/datas.mjs';
 import { esc, urlSegura, slug, jsonEmScript } from '../lib/html.mjs';
-import { normalizar, problemas, estaPorVir, novoId, diasDoEvento } from '../lib/eventos.mjs';
+import { normalizar, problemas, estaPorVir, novoId, diasDoEvento, municipioDoEvento, lugarCompleto } from '../lib/eventos.mjs';
 import { calendario, linkGoogle } from '../lib/ics.mjs';
-import { gerar } from '../gerar.mjs';
+import { gerar, cartazesFaltando } from '../gerar.mjs';
 
 const SITE = JSON.parse(fs.readFileSync(new URL('../../dados/site.json', import.meta.url), 'utf8'));
 const CATS = SITE.categorias.map((c) => c.id);
@@ -260,4 +260,31 @@ test('prévia não listada: página com noindex, fora de listas, sitemap, feed e
   // Decidido o pedido, a prévia sai da lista e a página some na geração seguinte.
   gerar({ saida, hoje: '2026-12-01', brutos: [evento()], previas: [], silencioso: true });
   assert.ok(!fs.existsSync(path.join(saida, 'previa', token)));
+});
+
+test('cartaz: evento com imagem que não está no disco é recusado', () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'agenda-cartaz-'));
+  fs.mkdirSync(path.join(raiz, 'img', 'eventos'), { recursive: true });
+  const completo = evento({ id: 'com-cartaz-2026-12-05', imagem: 'img/eventos/com-cartaz-2026-12-05' });
+  for (const v of ['.jpg', '.webp', '-640.webp']) fs.writeFileSync(path.join(raiz, `${completo.imagem}${v}`), 'x');
+  const quebrado = evento({ id: 'sem-arquivo-2026-12-05', imagem: 'img/eventos/sem-arquivo-2026-12-05' });
+  const semImagem = evento({ id: 'sem-imagem-2026-12-05' });
+  const erros = cartazesFaltando([completo, quebrado, semImagem], raiz);
+  assert.deepEqual(erros.map((e) => e.id), ['sem-arquivo-2026-12-05']);
+  assert.match(erros[0].problemas[0], /sem-arquivo-2026-12-05\.jpg/);
+  // O site de verdade não pode ter cartaz faltando.
+  assert.deepEqual(gerar({ verificar: true, saida: fs.mkdtempSync(path.join(os.tmpdir(), 'agenda-v-')) }).erros, []);
+});
+
+test('local: município vizinho no endereço não ganha a cidade do site', () => {
+  const vizinho = evento({ local: { nome: 'Praia e Camping Rainha do Sol', endereco: 'Manoel Viana/RS' } });
+  assert.deepEqual(municipioDoEvento(vizinho, SITE), { cidade: 'Manoel Viana', estado: 'RS', noEndereco: true });
+  assert.equal(lugarCompleto(vizinho, SITE, [vizinho.local.nome, vizinho.local.endereco]), 'Praia e Camping Rainha do Sol, Manoel Viana/RS');
+  assert.match(linkGoogle(vizinho, SITE), /Manoel\+Viana%2FRS&/);
+  assert.doesNotMatch(calendario([vizinho], SITE), /Alegrete - RS/);
+  const comParenteses = evento({ local: { nome: 'Estância', endereco: 'Localidade do Caverá, Alegrete/RS (ponto de encontro no Balneário)' } });
+  assert.equal(municipioDoEvento(comParenteses, SITE).cidade, 'Alegrete');
+  const daCidade = evento({ local: { nome: 'Centro Cultural', endereco: 'Rua dos Andradas, 100' } });
+  assert.equal(municipioDoEvento(daCidade, SITE).noEndereco, false);
+  assert.equal(lugarCompleto(daCidade, SITE, [daCidade.local.nome, daCidade.local.endereco]), `Centro Cultural, Rua dos Andradas, 100, ${SITE.cidade} - ${SITE.estado}`);
 });

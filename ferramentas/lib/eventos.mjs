@@ -134,6 +134,27 @@ export function problemas(ev, categorias = null) {
 }
 
 /** Último dia em que o evento acontece. */
+/**
+ * Município do evento. Se o endereço já traz "Cidade/UF" ou "Cidade - UF"
+ * (evento em município vizinho, como "Manoel Viana/RS"), vale o do endereço,
+ * e a cidade do site não é acrescentada: antes saía "Manoel Viana/RS,
+ * Alegrete - RS" no Google Agenda, no .ics e no mapa.
+ */
+const MUNICIPIO_NO_ENDERECO = /(?:^|[,(])\s*([^,()/]+?)\s*(?:\/|\s-\s)\s*([A-Z]{2})(?![A-Za-z])/;
+
+export function municipioDoEvento(ev, site) {
+  const m = MUNICIPIO_NO_ENDERECO.exec((ev.local && ev.local.endereco) || '');
+  if (m) return { cidade: m[1].trim(), estado: m[2], noEndereco: true };
+  return { cidade: site.cidade, estado: site.estado, noEndereco: false };
+}
+
+/** Partes do lugar para mapa e calendário, com a cidade do site só quando o endereço não traz município. */
+export function lugarCompleto(ev, site, partes) {
+  const lista = [...new Set(partes.filter(Boolean))];
+  if (!municipioDoEvento(ev, site).noEndereco) lista.push(`${site.cidade} - ${site.estado}`);
+  return lista.join(', ');
+}
+
 export function ultimoDia(ev) {
   return ev.data_fim || ev.data_inicio;
 }
