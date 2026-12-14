@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Supermoon Night at Luz do Pampa
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:noite-da-superlua-na-luz-do-pampa-2026-12-23@agenda.alegrete.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261223T210000Z
+DTEND:20261224T003000Z
+SUMMARY:Supermoon Night at Luz do Pampa
+LOCATION:Luz do Pampa Ecogranja\, Caverá\, a 12 km do centro de Alegrete\,
+  Caverá\, Alegrete - RS
+DESCRIPTION:A year-end evening in the countryside\, with a sunset toast\, g
+ uided meditation and the Christmas Supermoon rising over the pampa horizon
+ . Limited spots.\nValor: R$ 44.00\nMais informações: https://agenda.aleg
+ rete.org/en/eventos/noite-da-superlua-na-luz-do-pampa-2026-12-23/
+URL:https://agenda.alegrete.org/en/eventos/noite-da-superlua-na-luz-do-pamp
+ a-2026-12-23/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

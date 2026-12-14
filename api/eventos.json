@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T15:49:57.634Z",
+  "gerado_em": "2026-12-14T14:53:19.423Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -340,6 +340,47 @@
       },
       "url": "https://agenda.alegrete.org/eventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18/",
       "imagem": "https://agenda.alegrete.org/img/eventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18.jpg"
+    },
+    {
+      "id": "noite-da-superlua-na-luz-do-pampa-2026-12-23",
+      "titulo": "Noite da Superlua na Luz do Pampa",
+      "categoria": "turismo",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-23",
+      "hora_inicio": "18:00",
+      "data_fim": null,
+      "hora_fim": "21:30",
+      "local": {
+        "nome": "Luz do Pampa Ecogranja",
+        "endereco": "Caverá, a 12 km do centro de Alegrete",
+        "bairro": "Caverá",
+        "mapa": null
+      },
+      "resumo": "Uma noite de fim de ano no campo, com brinde ao pôr do sol, meditação guiada e a Superlua de Natal surgindo no horizonte do pampa. Vagas limitadas.",
+      "gratuito": false,
+      "preco": "R$ 44,00",
+      "organizador": "Luz do Pampa Ecogranja e Produção Ecológica",
+      "link": null,
+      "traducoes": {
+        "es": {
+          "titulo": "Noche de la Superluna en Luz do Pampa",
+          "resumo": "Una noche de fin de año en el campo, con brindis al atardecer, meditación guiada y la Superluna de Navidad asomando en el horizonte de la pampa. Cupos limitados.",
+          "descricao": "Luz do Pampa Ecogranja invita a una experiencia de fin de año: reunirse para brindar por los ciclos que se cierran y contemplar la Superluna de Navidad, con el corazón en paz y los pies en la tierra.\n\nLa programación incluye un brindis al atardecer para agradecer un año más, meditación guiada a cargo del Espaço Surya, contemplación de la Superluna asomando en el horizonte de la pampa y un encuentro con las delicias de la agricultura ecológica local.\n\nLos cupos son limitados, para que todos puedan disfrutar del silencio y la calidez del campo. Las reservas se hacen por teléfono y WhatsApp al (55) 99951-4420.",
+          "preco": "R$ 44,00",
+          "observacao": "Cupos limitados. Reservas por teléfono y WhatsApp al 55999514420.",
+          "imagem_alt": "Afiche de la Noche de la Superluna en Luz do Pampa: una gran luna llena dorada sobre el campo al atardecer, con cielo estrellado, cerca de madera y la información del evento."
+        },
+        "en": {
+          "titulo": "Supermoon Night at Luz do Pampa",
+          "resumo": "A year-end evening in the countryside, with a sunset toast, guided meditation and the Christmas Supermoon rising over the pampa horizon. Limited spots.",
+          "descricao": "Luz do Pampa Ecogranja invites you to a year-end experience: gathering to toast the cycles coming to a close and watch the Christmas Supermoon, with a peaceful heart and your feet on the ground.\n\nThe program includes a sunset toast to give thanks for another year, a guided meditation led by Espaço Surya, watching the Supermoon rise over the pampa horizon, and a get-together with treats from local ecological farming.\n\nSpots are limited, so everyone can enjoy the silence and coziness of the countryside. Bookings by phone and WhatsApp at (55) 99951-4420.",
+          "preco": "R$ 44.00",
+          "observacao": "Limited spots. Bookings by phone and WhatsApp at 55999514420.",
+          "imagem_alt": "Poster for Supermoon Night at Luz do Pampa: a large golden full moon over the countryside at dusk, with a starry sky, a wooden fence and the event details."
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/noite-da-superlua-na-luz-do-pampa-2026-12-23/",
+      "imagem": "https://agenda.alegrete.org/img/eventos/noite-da-superlua-na-luz-do-pampa-2026-12-23.jpg"
     },
     {
       "id": "i-love-alegrete-edicao-natal-2026-12-24",
