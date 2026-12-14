@@ -7,6 +7,21 @@ X-WR-CALNAME:Agenda Alegrete
 X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
+UID:casa-do-papai-noel-2026-12-09@agenda.alegrete.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261209T220000Z
+DTEND:20261223T010000Z
+SUMMARY:Santa's House (Casa do Papai Noel)
+LOCATION:Centro de Atendimento ao Turista (CAT)\, Praça Getúlio Vargas\, 
+ Alegrete - RS
+DESCRIPTION:Santa's House welcomes families at the CAT\, on Praça Getúlio
+  Vargas\, every night until December 22\, from 7 pm to 10 pm.\nMais inform
+ ações: https://agenda.alegrete.org/en/eventos/casa-do-papai-noel-2026-12
+ -09/
+URL:https://agenda.alegrete.org/en/eventos/casa-do-papai-noel-2026-12-09/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
  g
 DTSTAMP:20261214T000000Z

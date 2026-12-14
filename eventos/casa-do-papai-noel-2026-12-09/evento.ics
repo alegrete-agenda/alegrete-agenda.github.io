@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Casa do Papai Noel
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:casa-do-papai-noel-2026-12-09@agenda.alegrete.org
+DTSTAMP:20261214T000000Z
+DTSTART:20261209T220000Z
+DTEND:20261223T010000Z
+SUMMARY:Casa do Papai Noel
+LOCATION:Centro de Atendimento ao Turista (CAT)\, Praça Getúlio Vargas\, 
+ Alegrete - RS
+DESCRIPTION:A Casa do Papai Noel recebe as famílias no CAT\, na Praça Get
+ úlio Vargas\, todas as noites até 22 de dezembro\, das 19h às 22h.\nMai
+ s informações: https://agenda.alegrete.org/eventos/casa-do-papai-noel-20
+ 26-12-09/
+URL:https://agenda.alegrete.org/eventos/casa-do-papai-noel-2026-12-09/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
