@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-16T14:39:15.571Z",
+  "gerado_em": "2026-12-16T18:14:44.456Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -420,6 +420,41 @@
       },
       "url": "https://agenda.alegrete.org/eventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18/",
       "imagem": "https://agenda.alegrete.org/img/eventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18.jpg"
+    },
+    {
+      "id": "mateada-gauderia-2026-12-20",
+      "titulo": "Mateada Gaudéria",
+      "categoria": "tradicionalismo",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-20",
+      "hora_inicio": "14:00",
+      "data_fim": null,
+      "hora_fim": null,
+      "local": {
+        "nome": "Parque Porto dos Aguateiros",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Mateada Gaudéria no Parque Porto dos Aguateiros, com shows, distribuição de brindes e a chegada do Papai Noel. Traga a família!",
+      "gratuito": null,
+      "preco": null,
+      "organizador": null,
+      "link": null,
+      "traducoes": {
+        "es": {
+          "titulo": "Mateada Gaucha (Mateada Gaudéria)",
+          "resumo": "Mateada Gaudéria en el Parque Porto dos Aguateiros, con shows, reparto de regalos y la llegada de Papá Noel. ¡Traé a tu familia!",
+          "descricao": "La Mateada Gaudéria invita a la comunidad a celebrar la tradición gaúcha con alegría, en un encuentro navideño en torno al mate.\n\nLa programación incluye shows, reparto de regalos y la llegada de Papá Noel. Traé a tu familia y vení a disfrutar.\n\nEl evento cuenta con el patrocinio de Erva Mate Tomelero."
+        },
+        "en": {
+          "titulo": "Gaucho Mate Gathering (Mateada Gaudéria)",
+          "resumo": "Mateada Gaudéria at Parque Porto dos Aguateiros, with live shows, gift giveaways and the arrival of Santa Claus. Bring your family!",
+          "descricao": "The Mateada Gaudéria invites the community to celebrate gaucho tradition with joy, in a Christmas gathering around chimarrão (mate tea).\n\nThe program includes live shows, gift giveaways and the arrival of Santa Claus. Bring your family and come join us.\n\nThe event is sponsored by Erva Mate Tomelero."
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/mateada-gauderia-2026-12-20/",
+      "imagem": null
     },
     {
       "id": "noite-da-superlua-na-luz-do-pampa-2026-12-23",

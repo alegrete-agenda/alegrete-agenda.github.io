@@ -56,6 +56,20 @@ URL:https://agenda.alegrete.org/es/eventos/2-encontro-de-caiaqueiros-de-man
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:mateada-gauderia-2026-12-20@agenda.alegrete.org
+DTSTAMP:20261216T000000Z
+DTSTART:20261220T170000Z
+DURATION:PT2H
+SUMMARY:Mateada Gaucha (Mateada Gaudéria)
+LOCATION:Parque Porto dos Aguateiros\, Alegrete - RS
+DESCRIPTION:Mateada Gaudéria en el Parque Porto dos Aguateiros\, con shows
+ \, reparto de regalos y la llegada de Papá Noel. ¡Traé a tu familia!\nM
+ ais informações: https://agenda.alegrete.org/es/eventos/mateada-gauderia
+ -2026-12-20/
+URL:https://agenda.alegrete.org/es/eventos/mateada-gauderia-2026-12-20/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:noite-da-superlua-na-luz-do-pampa-2026-12-23@agenda.alegrete.org
 DTSTAMP:20261216T000000Z
 DTSTART:20261223T210000Z
