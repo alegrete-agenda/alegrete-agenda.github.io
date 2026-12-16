@@ -22,6 +22,23 @@ URL:https://agenda.alegrete.org/es/eventos/casa-do-papai-noel-2026-12-09/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:1-festival-canto-regional-da-fronteira-oeste-2026-12-18@agenda.alegrete
+ .org
+DTSTAMP:20261216T000000Z
+DTSTART:20261218T230000Z
+DTEND:20261220T025900Z
+SUMMARY:1º Festival Canto Regional da Fronteira-Oeste
+LOCATION:CTG Farroupilha\, Alegrete - RS
+DESCRIPTION:Dos noches de música nativista\, poesía\, literatura y fotogr
+ afía en el CTG Farroupilha\, con shows\, exposición y la final del festi
+ val. Entrada libre y gratuita.\nValor: Entrada gratuita\nMais informaçõe
+ s: https://agenda.alegrete.org/es/eventos/1-festival-canto-regional-da-fro
+ nteira-oeste-2026-12-18/
+URL:https://agenda.alegrete.org/es/eventos/1-festival-canto-regional-da-fro
+ nteira-oeste-2026-12-18/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
  g
 DTSTAMP:20261216T000000Z

@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-14T15:06:48.447Z",
+  "gerado_em": "2026-12-16T14:39:15.571Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -336,6 +336,47 @@
       },
       "url": "https://agenda.alegrete.org/eventos/ii-dia-de-campo-do-turismo-rural-agroturismo-e-tur-2026-12-12/",
       "imagem": "https://agenda.alegrete.org/img/eventos/ii-dia-de-campo-do-turismo-rural-agroturismo-e-tur-2026-12-12.jpg"
+    },
+    {
+      "id": "1-festival-canto-regional-da-fronteira-oeste-2026-12-18",
+      "titulo": "1º Festival Canto Regional da Fronteira-Oeste",
+      "categoria": "musica",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-18",
+      "hora_inicio": "20:00",
+      "data_fim": "2026-12-19",
+      "hora_fim": null,
+      "local": {
+        "nome": "CTG Farroupilha",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Duas noites de música nativista, poesia, literatura e fotografia no CTG Farroupilha, com shows, exposição e a final do festival. Entrada gratuita.",
+      "gratuito": true,
+      "preco": "Entrada gratuita",
+      "organizador": null,
+      "link": null,
+      "traducoes": {
+        "es": {
+          "titulo": "1º Festival Canto Regional da Fronteira-Oeste",
+          "resumo": "Dos noches de música nativista, poesía, literatura y fotografía en el CTG Farroupilha, con shows, exposición y la final del festival. Entrada libre y gratuita.",
+          "descricao": "El 1º Festival Canto Regional da Fronteira-Oeste es un gran encuentro que reúne música, poesía, literatura y fotografía, valorando el arte y los talentos de la región.\n\nEl viernes (18/12), la programación empieza a las 20 h con la apertura oficial. A las 20:15 se abre la exposición fotográfica \"Sombras do Pampa\", de Marco Santierri. El festival comienza a las 21 h, y a las 22:30 hay show con Luiz Cardoso y Sinfonia Gaúcha.\n\nEl sábado (19/12), a las 20 h, hay sesión de autógrafos con Rafael Ovídeo, seguida, a las 20:30, del show con Rogério Villagran. La final del festival empieza a las 21:30, con show de intervalo de la Confraria Cocho de Sal a las 23 h. El resultado del 1º Canto Regional se anuncia a la medianoche.\n\nLa entrada es gratuita. Vení a disfrutar y a fortalecer la cultura de nuestra tierra.",
+          "preco": "Entrada gratuita",
+          "observacao": "La programación va desde las 20 h del viernes (18/12) hasta el resultado, a la medianoche del sábado (19/12).",
+          "imagem_alt": "Afiche del 1º Festival Canto Regional da Fronteira-Oeste: logotipo en letras marrones sobre fondo beige, con una franja en verde, rojo y amarillo, y el comienzo de la programación oficial."
+        },
+        "en": {
+          "titulo": "1st Canto Regional da Fronteira-Oeste Festival",
+          "resumo": "Two nights of native gaucho music, poetry, literature and photography at CTG Farroupilha, with shows, an exhibition and the festival final. Free admission.",
+          "descricao": "The 1st Canto Regional da Fronteira-Oeste Festival is a big gathering of music, poetry, literature and photography, celebrating the art and talent of the region.\n\nOn Friday (Dec 18), the program starts at 8 pm with the official opening. At 8:15 pm, the photo exhibition \"Sombras do Pampa\" by Marco Santierri opens. The festival begins at 9 pm, and at 10:30 pm there is a show with Luiz Cardoso and Sinfonia Gaúcha.\n\nOn Saturday (Dec 19), at 8 pm, there is an autograph session with Rafael Ovídeo, followed at 8:30 pm by a show with Rogério Villagran. The festival final starts at 9:30 pm, with an intermission show by Confraria Cocho de Sal at 11 pm. The result of the 1st Canto Regional is announced at midnight.\n\nAdmission is free. Come and help strengthen the culture of our land.",
+          "preco": "Free admission",
+          "observacao": "The program runs from 8 pm on Friday (Dec 18) until the result, at midnight on Saturday (Dec 19).",
+          "imagem_alt": "Poster for the 1st Canto Regional da Fronteira-Oeste Festival: logo in brown letters on a beige background, with a green, red and yellow stripe, and the beginning of the official program."
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/1-festival-canto-regional-da-fronteira-oeste-2026-12-18/",
+      "imagem": "https://agenda.alegrete.org/img/eventos/1-festival-canto-regional-da-fronteira-oeste-2026-12-18.jpg"
     },
     {
       "id": "2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18",

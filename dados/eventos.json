@@ -860,6 +860,59 @@
       "atualizado_em": "2026-12-14T15:06:46.900Z",
       "imagem_largura": 960,
       "imagem_altura": 1200
+    },
+    {
+      "titulo": "1º Festival Canto Regional da Fronteira-Oeste",
+      "categoria": "musica",
+      "data_inicio": "2026-12-18",
+      "hora_inicio": "20:00",
+      "data_fim": "2026-12-19",
+      "hora_fim": null,
+      "local": {
+        "nome": "CTG Farroupilha",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Duas noites de música nativista, poesia, literatura e fotografia no CTG Farroupilha, com shows, exposição e a final do festival. Entrada gratuita.",
+      "descricao": "O 1º Festival Canto Regional da Fronteira-Oeste é um grande encontro que reúne música, poesia, literatura e fotografia, valorizando a arte e os talentos da região.\n\nNa sexta-feira (18/12), a programação começa às 20h com a abertura oficial. Às 20h15, é aberta a exposição fotográfica \"Sombras do Pampa\", de Marco Santierri. O festival começa às 21h, e às 22h30 tem show com Luiz Cardoso e Sinfonia Gaúcha.\n\nNo sábado (19/12), às 20h, há sessão de autógrafos com Rafael Ovídeo, seguida, às 20h30, do show com Rogério Villagran. A final do festival começa às 21h30, com show de intervalo da Confraria Cocho de Sal às 23h. O resultado do 1º Canto Regional sai à meia-noite.\n\nA entrada é gratuita. Venha prestigiar e fortalecer a cultura da nossa terra.",
+      "gratuito": true,
+      "preco": "Entrada gratuita",
+      "organizador": null,
+      "contato": {
+        "instagram": "@canto_regional"
+      },
+      "link": null,
+      "link_rotulo": null,
+      "imagem_alt": "Cartaz do 1º Festival Canto Regional da Fronteira-Oeste: logotipo em letras marrons sobre fundo bege, com faixa nas cores verde, vermelha e amarela, e o início da programação oficial.",
+      "situacao": "confirmado",
+      "observacao": "A programação vai das 20h de sexta (18/12) até o resultado, à meia-noite de sábado (19/12).",
+      "traducoes": {
+        "es": {
+          "titulo": "1º Festival Canto Regional da Fronteira-Oeste",
+          "resumo": "Dos noches de música nativista, poesía, literatura y fotografía en el CTG Farroupilha, con shows, exposición y la final del festival. Entrada libre y gratuita.",
+          "descricao": "El 1º Festival Canto Regional da Fronteira-Oeste es un gran encuentro que reúne música, poesía, literatura y fotografía, valorando el arte y los talentos de la región.\n\nEl viernes (18/12), la programación empieza a las 20 h con la apertura oficial. A las 20:15 se abre la exposición fotográfica \"Sombras do Pampa\", de Marco Santierri. El festival comienza a las 21 h, y a las 22:30 hay show con Luiz Cardoso y Sinfonia Gaúcha.\n\nEl sábado (19/12), a las 20 h, hay sesión de autógrafos con Rafael Ovídeo, seguida, a las 20:30, del show con Rogério Villagran. La final del festival empieza a las 21:30, con show de intervalo de la Confraria Cocho de Sal a las 23 h. El resultado del 1º Canto Regional se anuncia a la medianoche.\n\nLa entrada es gratuita. Vení a disfrutar y a fortalecer la cultura de nuestra tierra.",
+          "preco": "Entrada gratuita",
+          "observacao": "La programación va desde las 20 h del viernes (18/12) hasta el resultado, a la medianoche del sábado (19/12).",
+          "imagem_alt": "Afiche del 1º Festival Canto Regional da Fronteira-Oeste: logotipo en letras marrones sobre fondo beige, con una franja en verde, rojo y amarillo, y el comienzo de la programación oficial."
+        },
+        "en": {
+          "titulo": "1st Canto Regional da Fronteira-Oeste Festival",
+          "resumo": "Two nights of native gaucho music, poetry, literature and photography at CTG Farroupilha, with shows, an exhibition and the festival final. Free admission.",
+          "descricao": "The 1st Canto Regional da Fronteira-Oeste Festival is a big gathering of music, poetry, literature and photography, celebrating the art and talent of the region.\n\nOn Friday (Dec 18), the program starts at 8 pm with the official opening. At 8:15 pm, the photo exhibition \"Sombras do Pampa\" by Marco Santierri opens. The festival begins at 9 pm, and at 10:30 pm there is a show with Luiz Cardoso and Sinfonia Gaúcha.\n\nOn Saturday (Dec 19), at 8 pm, there is an autograph session with Rafael Ovídeo, followed at 8:30 pm by a show with Rogério Villagran. The festival final starts at 9:30 pm, with an intermission show by Confraria Cocho de Sal at 11 pm. The result of the 1st Canto Regional is announced at midnight.\n\nAdmission is free. Come and help strengthen the culture of our land.",
+          "preco": "Free admission",
+          "observacao": "The program runs from 8 pm on Friday (Dec 18) until the result, at midnight on Saturday (Dec 19).",
+          "imagem_alt": "Poster for the 1st Canto Regional da Fronteira-Oeste Festival: logo in brown letters on a beige background, with a green, red and yellow stripe, and the beginning of the official program."
+        }
+      },
+      "imagem": "img/eventos/1-festival-canto-regional-da-fronteira-oeste-2026-12-18",
+      "destaque": false,
+      "id": "1-festival-canto-regional-da-fronteira-oeste-2026-12-18",
+      "codigo": 7,
+      "publicado_em": "2026-12-16T14:39:14.108Z",
+      "atualizado_em": "2026-12-16T14:39:14.108Z",
+      "imagem_largura": 640,
+      "imagem_altura": 640
     }
   ]
 }
