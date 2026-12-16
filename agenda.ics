@@ -56,6 +56,21 @@ URL:https://agenda.alegrete.org/eventos/2-encontro-de-caiaqueiros-de-manoel
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:i-rodeio-de-vaca-mecanica-2026-12-19@agenda.alegrete.org
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:I Rodeio de Vaca Mecânica
+LOCATION:CT Santa Maria\, Alegrete - RS
+DESCRIPTION:O CT Santa Maria promove o I Rodeio de Vaca Mecânica\, com pro
+ vas de trio\, dupla e duelo individual e mais de R$ 7.000\,00 em prêmios.
+ \nMais informações: https://agenda.alegrete.org/eventos/i-rodeio-de-vaca
+ -mecanica-2026-12-19/
+URL:https://agenda.alegrete.org/eventos/i-rodeio-de-vaca-mecanica-2026-12-1
+ 9/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:mateada-gauderia-2026-12-20@agenda.alegrete.org
 DTSTAMP:20261216T000000Z
 DTSTART:20261220T170000Z

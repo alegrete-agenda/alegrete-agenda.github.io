@@ -956,6 +956,55 @@
       "codigo": 8,
       "publicado_em": "2026-12-16T18:14:43.222Z",
       "atualizado_em": "2026-12-16T18:14:43.222Z"
+    },
+    {
+      "titulo": "I Rodeio de Vaca Mecânica",
+      "categoria": "tradicionalismo",
+      "data_inicio": "2026-12-19",
+      "hora_inicio": null,
+      "data_fim": "2026-12-20",
+      "hora_fim": null,
+      "local": {
+        "nome": "CT Santa Maria",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "O CT Santa Maria promove o I Rodeio de Vaca Mecânica, com provas de trio, dupla e duelo individual e mais de R$ 7.000,00 em prêmios.",
+      "descricao": "O CT Santa Maria, de Alegrete, realiza o I Rodeio de Vaca Mecânica, com provas de laço em trio, dupla e duelo individual.\n\nA premiação passa de R$ 7.000,00. Para participar, é exigida a GTA.\n\nVenha prestigiar esse grande evento.",
+      "gratuito": null,
+      "preco": null,
+      "organizador": "CT Santa Maria",
+      "contato": {},
+      "link": null,
+      "link_rotulo": null,
+      "imagem_alt": "Cartaz do I Rodeio de Vaca Mecânica: um laçador de camisa verde, montado num cavalo branco, gira o laço atrás de uma vaca mecânica sobre rodas numa cancha de areia, com as datas, o local e a premiação em placas de madeira.",
+      "situacao": "confirmado",
+      "observacao": "Exigida a GTA (Guia de Trânsito Animal) para os animais.",
+      "traducoes": {
+        "es": {
+          "titulo": "I Rodeo de Vaca Mecánica",
+          "resumo": "El CT Santa Maria organiza el I Rodeo de Vaca Mecánica, con pruebas de trío, dupla y duelo individual y más de R$ 7.000,00 en premios.",
+          "descricao": "El CT Santa Maria, de Alegrete, realiza el I Rodeo de Vaca Mecánica, con pruebas de lazo en trío, dupla y duelo individual.\n\nLos premios superan los R$ 7.000,00. Para participar, se exige la GTA.\n\nVení a disfrutar de este gran evento.",
+          "observacao": "Se exige la GTA (Guía de Tránsito Animal) para los animales.",
+          "imagem_alt": "Afiche del I Rodeo de Vaca Mecánica: un enlazador de camisa verde, montado en un caballo blanco, revolea el lazo detrás de una vaca mecánica sobre ruedas en una cancha de arena, con las fechas, el lugar y los premios en carteles de madera."
+        },
+        "en": {
+          "titulo": "1st Mechanical Cow Rodeo (I Rodeio de Vaca Mecânica)",
+          "resumo": "CT Santa Maria hosts the 1st Mechanical Cow Rodeo, with trio, pair and individual duel roping events and over R$ 7.000,00 in prizes.",
+          "descricao": "CT Santa Maria, in Alegrete, holds the 1st Mechanical Cow Rodeo, with roping events for trios, pairs and individual duels.\n\nPrizes total more than R$ 7.000,00. A GTA is required to take part.\n\nCome and enjoy this great event.",
+          "observacao": "A GTA (animal transit permit) is required for the animals.",
+          "imagem_alt": "Poster for the 1st Mechanical Cow Rodeo: a roper in a green shirt, riding a white horse, swings a lasso behind a mechanical cow on wheels in a sand arena, with the dates, venue and prizes on wooden signs."
+        }
+      },
+      "imagem": "img/eventos/i-rodeio-de-vaca-mecanica-2026-12-19",
+      "destaque": false,
+      "id": "i-rodeio-de-vaca-mecanica-2026-12-19",
+      "codigo": 9,
+      "publicado_em": "2026-12-16T18:18:56.540Z",
+      "atualizado_em": "2026-12-16T18:18:56.540Z",
+      "imagem_largura": 960,
+      "imagem_altura": 1200
     }
   ]
 }
