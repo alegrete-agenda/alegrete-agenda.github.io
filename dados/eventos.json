@@ -825,30 +825,32 @@
         "bairro": null,
         "mapa": null
       },
-      "resumo": "A Casa do Papai Noel recebe as famílias no CAT, na Praça Getúlio Vargas, todas as noites até 22 de dezembro, das 19h às 22h.",
-      "descricao": "A Casa do Papai Noel está de portas abertas em Alegrete para transformar o Natal num momento ainda mais especial, cheio de encanto, alegria e espírito natalino.\n\nA casa funciona no Centro de Atendimento ao Turista (CAT), na Praça Getúlio Vargas, de 9 a 22 de dezembro, sempre das 19h às 22h. Traga a família, reúna quem você ama e venha viver a magia do Natal.\n\nA iniciativa é da Secretaria Municipal de Desenvolvimento Econômico e Turismo, da Prefeitura de Alegrete.",
-      "gratuito": null,
-      "preco": null,
+      "resumo": "A Casa do Papai Noel recebe as famílias no CAT, na Praça Getúlio Vargas, até 22 de dezembro, das 19h às 22h, com brincadeiras e oficinas gratuitas para as crianças.",
+      "descricao": "A Casa do Papai Noel está de portas abertas em Alegrete para transformar o Natal num momento ainda mais especial, cheio de encanto, alegria e espírito natalino.\n\nA casa funciona no Centro de Atendimento ao Turista (CAT), na Praça Getúlio Vargas, de 9 a 22 de dezembro, sempre das 19h às 22h. Traga a família, reúna quem você ama e venha viver a magia do Natal.\n\nOs Pequenos Arteiros (oficinas para crianças e recreação infantil), em parceria com a SEDETUR, realizam brincadeiras e oficinas gratuitas para a criançada na Casa do Papai Noel, num momento especial de diversão, alegria e muita imaginação. A participação é gratuita.\n\nA iniciativa é da Secretaria Municipal de Desenvolvimento Econômico e Turismo, da Prefeitura de Alegrete.",
+      "gratuito": true,
+      "preco": "Participação gratuita",
       "organizador": "Secretaria Municipal de Desenvolvimento Econômico e Turismo (Prefeitura de Alegrete)",
       "contato": {},
       "link": null,
       "link_rotulo": null,
       "imagem_alt": "Cartaz da Casa do Papai Noel: Papai Noel sorridente de braços abertos diante de uma casa de madeira iluminada com luzes de Natal, com as datas, o horário e o local em placas de madeira.",
       "situacao": "confirmado",
-      "observacao": "Funciona diariamente de 9 a 22 de dezembro, das 19h às 22h.",
+      "observacao": "Funciona diariamente de 9 a 22 de dezembro, das 19h às 22h. Brincadeiras e oficinas dos Pequenos Arteiros, em parceria com a SEDETUR.",
       "traducoes": {
         "es": {
-          "titulo": "Casa de Papá Noel (Casa do Papai Noel)",
-          "resumo": "La Casa de Papá Noel recibe a las familias en el CAT, en la Praça Getúlio Vargas, todas las noches hasta el 22 de diciembre, de 19 a 22 h.",
-          "descricao": "La Casa de Papá Noel abre sus puertas en Alegrete para que la Navidad sea un momento aún más especial, lleno de encanto, alegría y espíritu navideño.\n\nLa casa funciona en el Centro de Atención al Turista (CAT), en la Praça Getúlio Vargas, del 9 al 22 de diciembre, siempre de 19 a 22 h. Traé a tu familia, reuní a quienes querés y vení a vivir la magia de la Navidad.\n\nLa iniciativa es de la Secretaria Municipal de Desenvolvimento Econômico e Turismo, de la Prefeitura de Alegrete.",
-          "observacao": "Abre todos los días del 9 al 22 de diciembre, de 19 a 22 h.",
+          "titulo": "Casa de Papá Noel",
+          "resumo": "La Casa de Papá Noel recibe a las familias en el CAT, en la Plaza Getúlio Vargas, hasta el 22 de diciembre, de 19 a 22 h, con juegos y talleres gratuitos para los chicos.",
+          "descricao": "La Casa de Papá Noel tiene sus puertas abiertas en Alegrete para convertir la Navidad en un momento todavía más especial, lleno de encanto, alegría y espíritu navideño.\n\nLa casa funciona en el Centro de Atención al Turista (CAT), en la Plaza Getúlio Vargas, del 9 al 22 de diciembre, siempre de 19 a 22 h. Traé a tu familia, reuní a quienes querés y vení a vivir la magia de la Navidad.\n\nLos Pequenos Arteiros (talleres para chicos y recreación infantil), junto con la SEDETUR, realizan juegos y talleres gratuitos para los chicos en la Casa de Papá Noel, en un momento especial de diversión, alegría y mucha imaginación. La participación es gratuita.\n\nLa iniciativa es de la Secretaría Municipal de Desarrollo Económico y Turismo, de la Prefectura de Alegrete.",
+          "preco": "Participación gratuita",
+          "observacao": "Funciona todos los días del 9 al 22 de diciembre, de 19 a 22 h. Juegos y talleres de los Pequenos Arteiros, junto con la SEDETUR.",
           "imagem_alt": "Afiche de la Casa de Papá Noel: Papá Noel sonriente con los brazos abiertos frente a una casa de madera iluminada con luces navideñas, con las fechas, el horario y el lugar en carteles de madera."
         },
         "en": {
           "titulo": "Santa's House (Casa do Papai Noel)",
-          "resumo": "Santa's House welcomes families at the CAT, on Praça Getúlio Vargas, every night until December 22, from 7 pm to 10 pm.",
-          "descricao": "Santa's House is open in Alegrete to make Christmas an even more special time, full of charm, joy and Christmas spirit.\n\nThe house is at the Tourist Service Center (CAT), on Praça Getúlio Vargas, from December 9 to 22, always from 7 pm to 10 pm. Bring your family, gather the people you love and come live the magic of Christmas.\n\nThe initiative is by the Secretaria Municipal de Desenvolvimento Econômico e Turismo, of the Prefeitura de Alegrete.",
-          "observacao": "Open every day from December 9 to 22, from 7 pm to 10 pm.",
+          "resumo": "Santa's House welcomes families at the CAT, on Praça Getúlio Vargas, until December 22, from 7 pm to 10 pm, with free games and workshops for kids.",
+          "descricao": "Santa's House is open in Alegrete to make Christmas an even more special time, full of charm, joy and Christmas spirit.\n\nThe house is at the Tourist Service Center (CAT), on Praça Getúlio Vargas, from December 9 to 22, always from 7 pm to 10 pm. Bring your family, gather your loved ones and come enjoy the magic of Christmas.\n\nPequenos Arteiros (workshops and recreation for children), in partnership with SEDETUR, offer free games and workshops for kids at Santa's House, a special time of fun, joy and lots of imagination. Participation is free.\n\nThe initiative is by the Municipal Department of Economic Development and Tourism of the Alegrete City Hall.",
+          "preco": "Free participation",
+          "observacao": "Open daily from December 9 to 22, 7 pm to 10 pm. Games and workshops by Pequenos Arteiros, in partnership with SEDETUR.",
           "imagem_alt": "Poster for Santa's House: a smiling Santa Claus with open arms in front of a wooden house lit with Christmas lights, with the dates, time and place on wooden signs."
         }
       },
@@ -857,7 +859,7 @@
       "id": "casa-do-papai-noel-2026-12-09",
       "codigo": 6,
       "publicado_em": "2026-12-14T15:06:46.900Z",
-      "atualizado_em": "2026-12-14T15:06:46.900Z",
+      "atualizado_em": "2026-12-17T14:55:35.462Z",
       "imagem_largura": 960,
       "imagem_altura": 1200
     },
