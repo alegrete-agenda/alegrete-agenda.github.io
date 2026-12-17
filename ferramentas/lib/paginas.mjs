@@ -156,6 +156,7 @@ ${pagina.cabecaExtra || ''}</head>
         <li><a href="${home}"${atual('inicio')}>${esc(tx(ctx, 'menu_proximos'))}</a></li>
         <li><a href="${inicio}anteriores/"${atual('anteriores')}>${esc(tx(ctx, 'menu_anteriores'))}</a></li>
         <li data-menu-minha hidden><a href="${home}?visao=minha#t-agenda">${icone('estrela')} ${esc(tx(ctx, 'menu_minha'))} <span class="contador" data-contador hidden></span></a></li>
+        ${linkExplore(ctx)}
         <li><a class="menu__destaque" href="${inicio}divulgue/"${atual('divulgue')}>${esc(tx(ctx, 'menu_divulgue'))}</a></li>
       </ul>
     </nav>
@@ -169,6 +170,15 @@ ${rodape(ctx)}
 </body>
 </html>
 `;
+}
+
+// Atalho para o alegrete.org no menu: quem chega só pela agenda já vê o guia
+// de turismo da cidade. Abre em nova aba (o título avisa) e leva o idioma.
+function linkExplore(ctx) {
+  const { site, idioma } = ctx;
+  if (!site.portal_turismo) return '';
+  const url = `${esc(urlSegura(site.portal_turismo))}${idioma === 'pt' ? '' : `?lang=${idioma}`}`;
+  return `<li><a class="menu__externo" href="${url}" rel="noopener" target="_blank" title="${esc(tx(ctx, 'menu_explore_titulo'))}">${esc(tx(ctx, 'menu_explore'))} ${icone('externo')}</a></li>`;
 }
 
 // Logos oficiais do turismo de Alegrete, as mesmas do alegrete.org: Visit

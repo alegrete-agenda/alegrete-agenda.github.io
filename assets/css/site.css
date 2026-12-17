@@ -365,6 +365,19 @@ p {
   background: linear-gradient(90deg, #a82921, #ed9b1a 50%, #446830);
 }
 
+/* Atalho para o alegrete.org: contorno azul-marinho, discreto ao lado do
+   botão vermelho de divulgar. */
+.menu .menu__externo {
+  color: var(--titulo);
+  box-shadow: inset 0 0 0 1.5px var(--titulo);
+}
+
+.menu .menu__externo .ico {
+  margin: 0 0 0 0.1rem;
+  width: 0.95em;
+  height: 0.95em;
+}
+
 .menu .menu__destaque {
   background: var(--vermelho);
   color: #fff;
@@ -381,7 +394,9 @@ p {
   display: none;
 }
 
-@media (min-width: 56em) {
+/* Menu e idiomas na mesma linha do logo só a partir de 73em: com o atalho
+   para o alegrete.org, a linha inteira pede cerca de 1.140 px em português. */
+@media (min-width: 73em) {
   .marca {
     flex: none;
   }
