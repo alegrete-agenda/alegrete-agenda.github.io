@@ -17,7 +17,7 @@ import {
   periodoPorExtenso, isoLocal, diferencaDias,
 } from './datas.mjs';
 import { diaNaLista, ultimoDia, lugarCompleto, municipioDoEvento } from './eventos.mjs';
-import { icone, marca } from './icones.mjs';
+import { icone } from './icones.mjs';
 import { linkGoogle } from './ics.mjs';
 import { IDIOMAS, PREFIXO, CODIGO, LOCALE_OG, t, calendarioDe, textosCliente } from './i18n.mjs';
 
@@ -150,7 +150,7 @@ ${pagina.cabecaExtra || ''}</head>
 <a class="pular" href="#conteudo">${esc(tx(ctx, 'pular'))}</a>
 <header class="topo">
   <div class="faixa topo__barra">
-    <a class="marca" href="${home}">${marca()}<span class="marca__nome">Agenda <strong>${esc(site.cidade)}</strong></span></a>
+    <a class="marca" href="${home}">${logoVisit(raiz)}<span class="marca__nome">Agenda</span></a>
     <nav class="menu" aria-label="${esc(tx(ctx, 'menu_principal'))}">
       <ul>
         <li><a href="${home}"${atual('inicio')}>${esc(tx(ctx, 'menu_proximos'))}</a></li>
@@ -171,6 +171,15 @@ ${rodape(ctx)}
 `;
 }
 
+// Logos oficiais do turismo de Alegrete, as mesmas do alegrete.org: Visit
+// Alegrete no cabeçalho (versão clara no tema escuro) e Alegrete Baita Chão
+// no rodapé. Largura e altura no tamanho exibido, para o logo não estourar se
+// o CSS atrasar.
+function logoVisit(raiz) {
+  const pasta = `${raiz}assets/img/marca/`;
+  return `<picture><source srcset="${pasta}visit-alegrete-clara.png" media="(prefers-color-scheme: dark)"><img class="marca__logo" src="${pasta}visit-alegrete.png" alt="Visit Alegrete" width="113" height="42"></picture>`;
+}
+
 function rodape(ctx) {
   const { site, inicio, hoje, idioma } = ctx;
   const turismo = site.portal_turismo
@@ -179,7 +188,8 @@ function rodape(ctx) {
   return `<footer class="rodape">
   <div class="faixa rodape__grade">
     <div class="rodape__marca">
-      <p class="rodape__nome">${marca('rodape__simbolo')}<span>Agenda <strong>${esc(site.cidade)}</strong></span></p>
+      <img class="rodape__logo" src="${ctx.raiz}assets/img/marca/alegrete-baita-chao-branca.png" alt="Alegrete Baita Chão: Um Baita Destino" width="200" height="82" loading="lazy">
+      <p class="rodape__nome">Agenda <strong>${esc(site.cidade)}</strong></p>
       <p>${esc(tx(ctx, 'rodape_texto'))}</p>
     </div>
     <nav aria-label="${esc(tx(ctx, 'rodape_navegue'))}">

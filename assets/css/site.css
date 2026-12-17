@@ -238,26 +238,38 @@ p {
   margin-right: 0.75rem;
 }
 
-.marca__simbolo {
-  width: 2.25rem;
-  height: 2.25rem;
+.marca picture {
   flex: none;
-  margin-right: 0.6rem;
-  border-radius: 0.6rem;
-  box-shadow: 0 0 0 1px rgba(20, 37, 74, 0.12);
 }
 
+/* Logo Visit Alegrete, a mesma do cabeçalho do alegrete.org. */
+.marca__logo {
+  width: auto;
+  height: 2.4rem;
+}
+
+/* "Agenda" ao lado da logo, separado por um filete, como um subtítulo. */
 .marca__nome {
+  margin-left: 0.7rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--vermelho);
   font-family: var(--fonte-titulo);
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--titulo);
   white-space: nowrap;
 }
 
-.marca__nome strong {
-  color: var(--vermelho);
-  font-weight: 700;
+@media (min-width: 56em) {
+  .marca__logo {
+    height: 2.75rem;
+  }
+
+  .marca__nome {
+    font-size: 1.3rem;
+  }
 }
 
 .idiomas {
@@ -398,12 +410,8 @@ p {
     background: rgba(8, 26, 46, 0.92);
   }
 
-  .marca__nome strong {
-    color: var(--ouro);
-  }
-
-  .marca__simbolo {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  .marca__nome {
+    border-left-color: var(--ouro);
   }
 
   .idiomas__item[aria-current="true"],
@@ -1875,23 +1883,22 @@ p {
   }
 }
 
+/* Logo Alegrete Baita Chão em branco, como no rodapé do alegrete.org. */
+.rodape__logo {
+  width: 12.5rem;
+  max-width: 72%;
+  margin-bottom: 1rem;
+}
+
 .rodape__nome {
-  display: flex;
-  align-items: center;
   font-family: var(--fonte-titulo);
   font-size: 1.25rem;
   color: #fff;
+  margin: 0 0 0.4rem;
 }
 
 .rodape__nome strong {
   color: var(--ouro);
-}
-
-.rodape__simbolo {
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-right: 0.6rem;
-  border-radius: 0.6rem;
 }
 
 .rodape__titulo {

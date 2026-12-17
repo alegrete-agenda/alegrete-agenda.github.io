@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0b2d4f"/><circle cx="24" cy="25" r="9" fill="#f4b94e"/><path d="M0 30c8-5 16-6 24-3s16 2 24-2v23H0z" fill="#446830"/><path d="M0 37c9-3 17-3 25 0s15 2 23-1v12H0z" fill="#5d8649"/><path d="M6 42c6-1.6 12-1.4 18 .2s12 1.5 18-.4" fill="none" stroke="#8bb6c2" stroke-width="2" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#14254a"/>
+  <!-- multicolor brand dots -->
+  <circle cx="16" cy="17" r="4" fill="#d8442f"/>
+  <circle cx="28" cy="15" r="4" fill="#efb13a"/>
+  <circle cx="40" cy="17" r="4" fill="#2f8f5b"/>
+  <circle cx="50" cy="22" r="4" fill="#14a395"/>
+  <!-- location pin -->
+  <path d="M32 26 c-7 0 -12 5 -12 12 c0 9 12 20 12 20 c0 0 12 -11 12 -20 c0 -7 -5 -12 -12 -12 z" fill="#2f7dc4"/>
+  <circle cx="32" cy="38" r="5" fill="#fbf8f1"/>
+</svg>
