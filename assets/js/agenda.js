@@ -1048,44 +1048,68 @@
     g.fill();
   }
 
-  /** Fundo na identidade do site: noite azul-marinho, sol dourado e as coxilhas do pampa. */
-  function fundoStory(g) {
+  /** Pasta dos logos oficiais, deduzida do endereço do próprio agenda.js (vale para a raiz, es/, en/ e eventos/). */
+  function pastaMarca() {
+    const script = document.querySelector('script[src*="assets/js/agenda.js"]');
+    return script ? script.src.replace(/assets\/js\/agenda\.js.*$/, 'assets/img/marca/') : 'assets/img/marca/';
+  }
+
+  /** Logos do cabeçalho e do rodapé, como no alegrete.org; sem eles o desenho segue só com texto. */
+  function carregarLogos() {
+    const pasta = pastaMarca();
+    return Promise.all([carregarImagem(pasta + 'visit-alegrete-clara.png'), carregarImagem(pasta + 'alegrete-baita-chao-branca.png')]).then(function (imgs) {
+      return { topo: imgs[0], rodape: imgs[1] };
+    });
+  }
+
+  /** Onda da base, como na imagem de compartilhamento do site: faixa azul e, por baixo, o papel. */
+  function ondaStory(g, cor, y, sobe, desce) {
+    g.fillStyle = cor;
+    g.beginPath();
+    g.moveTo(0, y);
+    g.bezierCurveTo(320, y - sobe, 720, y + desce, 1080, y - sobe);
+    g.lineTo(1080, STORY.altura);
+    g.lineTo(0, STORY.altura);
+    g.fill();
+  }
+
+  /** Fundo na identidade do alegrete.org: azul-marinho com brilho suave, pontos da paleta e onda na base. */
+  function fundoStory(g, logos) {
     const gradiente = g.createLinearGradient(0, 0, 0, STORY.altura);
     gradiente.addColorStop(0, COR.navy);
     gradiente.addColorStop(1, COR.noite);
     g.fillStyle = gradiente;
     g.fillRect(0, 0, STORY.largura, STORY.altura);
-    circulo(g, 960, 120, 230, 'rgba(244, 185, 78, 0.12)');
-    circulo(g, 960, 120, 120, COR.ouro);
-    g.fillStyle = '#446830';
-    g.beginPath();
-    g.moveTo(0, 1760);
-    g.bezierCurveTo(300, 1690, 640, 1800, 1080, 1715);
-    g.lineTo(1080, 1920);
-    g.lineTo(0, 1920);
-    g.fill();
-    g.fillStyle = '#5d8649';
-    g.beginPath();
-    g.moveTo(0, 1835);
-    g.bezierCurveTo(360, 1790, 720, 1875, 1080, 1810);
-    g.lineTo(1080, 1920);
-    g.lineTo(0, 1920);
-    g.fill();
-    g.textAlign = 'left';
-    g.textBaseline = 'alphabetic';
-    g.fillStyle = COR.ouro;
-    g.font = fonte(800, 38, false);
-    g.fillText(('Agenda ' + DADOS.cidade).toUpperCase(), STORY.margem, 150);
+    const brilho = g.createRadialGradient(900, 260, 0, 900, 260, 560);
+    brilho.addColorStop(0, 'rgba(244, 185, 78, 0.16)');
+    brilho.addColorStop(1, 'rgba(244, 185, 78, 0)');
+    g.fillStyle = brilho;
+    g.fillRect(0, 0, STORY.largura, STORY.altura);
+    ['#a82921', COR.ouro, '#446830', '#6f9bb0', '#8e5b30'].forEach(function (cor, i) {
+      circulo(g, 822 + i * 42, 136, 12, cor);
+    });
+    ondaStory(g, '#1d3f6b', 1790, 40, 50);
+    ondaStory(g, COR.papel, 1850, 30, 40);
+    if (logos.topo) g.drawImage(logos.topo, STORY.margem, 82, 296, 110);
+    else {
+      g.textAlign = 'left';
+      g.fillStyle = COR.ouro;
+      g.font = fonte(800, 38, false);
+      g.fillText(('Agenda ' + DADOS.cidade).toUpperCase(), STORY.margem, 150);
+    }
   }
 
-  function rodapeStory(g) {
+  function rodapeStory(g, logos) {
     g.textAlign = 'left';
+    g.fillStyle = COR.ouro;
+    g.fillRect(STORY.margem, 1556, 70, 4);
     g.fillStyle = COR.claro;
     g.font = fonte(400, 36, false);
-    g.fillText(T.storyRodape, STORY.margem, 1600);
+    g.fillText(T.storyRodape, STORY.margem, 1620);
     g.fillStyle = '#fff';
-    g.font = fonte(700, 56, false);
-    g.fillText(hostDoSite(), STORY.margem, 1668);
+    g.font = fonte(700, 52, false);
+    g.fillText(hostDoSite(), STORY.margem, 1686);
+    if (logos.rodape) g.drawImage(logos.rodape, 750, 1570, 240, 98);
   }
 
   /** Foto cortada para cobrir o retângulo (como object-fit: cover). */
@@ -1103,8 +1127,8 @@
   function desenharEvento(g, ev, img) {
     const largura = STORY.largura - 2 * STORY.margem;
     const x = STORY.margem;
-    let y = img ? 870 : 640;
-    if (img) imagemCobrindo(g, img, { x: x, y: 210, largura: largura, altura: 600 });
+    let y = img ? 900 : 640;
+    if (img) imagemCobrindo(g, img, { x: x, y: 250, largura: largura, altura: 580 });
     circulo(g, x + 14, y - 13, 14, ev.c || COR.ouro);
     g.fillStyle = COR.claro;
     g.font = fonte(700, 34, false);
@@ -1148,7 +1172,7 @@
     const largura = STORY.largura - 2 * STORY.margem;
     g.fillStyle = '#fff';
     g.font = fonte(700, 92, true);
-    let y = escrever(g, linhasTexto(g, tituloMinha(), largura, 2), STORY.margem, 300, 104) + 20;
+    let y = escrever(g, linhasTexto(g, tituloMinha(), largura, 2), STORY.margem, 330, 104) + 10;
     const cabem = lista.length > 5 ? 4 : lista.length;
     lista.slice(0, cabem).forEach(function (ev) {
       y = itemSelecao(g, ev, y, largura);
@@ -1176,15 +1200,15 @@
     });
   }
 
-  function desenharStory(lista, unico, img) {
+  function desenharStory(lista, unico, img, logos) {
     const canvas = document.createElement('canvas');
     canvas.width = STORY.largura;
     canvas.height = STORY.altura;
     const g = canvas.getContext('2d');
-    fundoStory(g);
+    fundoStory(g, logos);
     if (unico) desenharEvento(g, lista[0], img);
     else desenharSelecao(g, lista);
-    rodapeStory(g);
+    rodapeStory(g, logos);
     return paraBlob(canvas);
   }
 
@@ -1214,17 +1238,20 @@
     avisar(T.storyGerando, false);
     const nome = 'agenda-' + (unico ? lista[0].id : 'minha-selecao') + '.png';
     let img = null;
+    let logos = { topo: null, rodape: null };
     carregarFontes()
-      .then(function () {
+      .then(carregarLogos)
+      .then(function (carregados) {
+        logos = carregados;
         return carregarImagem(unico ? lista[0].img : null);
       })
       .then(function (carregada) {
         img = carregada;
-        return desenharStory(lista, unico, img);
+        return desenharStory(lista, unico, img, logos);
       })
       .catch(function (erro) {
-        // Imagem de outra origem (prévia local) "suja" o canvas: refaz sem a foto.
-        if (img) return desenharStory(lista, unico, null);
+        // Imagem de outra origem (prévia local) "suja" o canvas: refaz sem a foto e sem os logos.
+        if (img || logos.topo || logos.rodape) return desenharStory(lista, unico, null, { topo: null, rodape: null });
         throw erro;
       })
       .then(function (blob) {
