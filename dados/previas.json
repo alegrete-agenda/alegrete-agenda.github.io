@@ -58,60 +58,6 @@
         "imagem_largura": 640,
         "imagem_altura": 640
       }
-    },
-    {
-      "token": "8e74237b6de2489251d0b13878289d81",
-      "numero": 12,
-      "revisao": "12-mxt0045a",
-      "whatsapp": "5555991456442",
-      "evento": {
-        "titulo": "Natal dos Amigos",
-        "categoria": "musica",
-        "data_inicio": "2026-12-20",
-        "hora_inicio": "12:00",
-        "data_fim": null,
-        "hora_fim": null,
-        "local": {
-          "nome": "Villa Gastronomia (Salão da AABB)",
-          "endereco": null,
-          "bairro": null,
-          "mapa": null
-        },
-        "resumo": "Roda de samba de Natal com Daniel Rodrigues e convidados no Villa Gastronomia, no Salão da AABB, neste domingo ao meio-dia.",
-        "descricao": "O Natal dos Amigos reúne a turma para celebrar o fim de ano ao som de uma roda de samba com Daniel Rodrigues e convidados.\n\nO encontro acontece no Villa Gastronomia, no Salão da AABB, e é aberto ao público. Há cobrança de couvert artístico.",
-        "gratuito": false,
-        "preco": "Couvert R$ 10",
-        "organizador": "Villa Gastronomia",
-        "contato": {},
-        "link": null,
-        "link_rotulo": null,
-        "imagem_alt": "Cartaz do Natal dos Amigos: Daniel Rodrigues, de óculos escuros e camiseta azul, toca violão sorrindo, sobre fundo de salão com decoração de Natal, galhos de pinheiro e estrelas douradas.",
-        "situacao": "confirmado",
-        "observacao": "Aberto ao público.",
-        "traducoes": {
-          "es": {
-            "titulo": "Natal dos Amigos (Navidad de los Amigos)",
-            "resumo": "Ronda de samba navideña con Daniel Rodrigues e invitados en Villa Gastronomia, en el Salão da AABB, este domingo al mediodía.",
-            "descricao": "El Natal dos Amigos reúne a los amigos para celebrar el fin de año al ritmo de una ronda de samba con Daniel Rodrigues e invitados.\n\nEl encuentro se realiza en Villa Gastronomia, en el Salão da AABB, y está abierto al público. Se cobra cubierto artístico.",
-            "preco": "Cubierto R$ 10",
-            "observacao": "Abierto al público.",
-            "imagem_alt": "Afiche del Natal dos Amigos: Daniel Rodrigues, con lentes oscuros y remera azul, toca la guitarra sonriendo, sobre un fondo de salón con decoración navideña, ramas de pino y estrellas doradas."
-          },
-          "en": {
-            "titulo": "Friends' Christmas (Natal dos Amigos)",
-            "resumo": "Christmas samba circle with Daniel Rodrigues and guests at Villa Gastronomia, in the Salão da AABB, this Sunday at noon.",
-            "descricao": "Natal dos Amigos brings friends together to celebrate the end of the year with a samba circle featuring Daniel Rodrigues and guests.\n\nThe gathering takes place at Villa Gastronomia, in the Salão da AABB, and is open to the public. There is a music cover charge.",
-            "preco": "Cover charge R$ 10",
-            "observacao": "Open to the public.",
-            "imagem_alt": "Poster for Natal dos Amigos: Daniel Rodrigues, wearing sunglasses and a blue T-shirt, smiles while playing guitar against a hall background with Christmas decorations, pine branches and golden stars."
-          }
-        },
-        "destaque": false,
-        "id": "natal-dos-amigos-2026-12-20",
-        "imagem": "img/eventos/previa-8e74237b6de2489251d0b13878289d81",
-        "imagem_largura": 676,
-        "imagem_altura": 1200
-      }
     }
   ]
 }

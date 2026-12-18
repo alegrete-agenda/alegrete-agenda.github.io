@@ -72,6 +72,20 @@ URL:https://agenda.alegrete.org/es/eventos/i-rodeio-de-vaca-mecanica-2026-1
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:natal-dos-amigos-2026-12-20@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261220T150000Z
+DURATION:PT2H
+SUMMARY:Natal dos Amigos (Navidad de los Amigos)
+LOCATION:Villa Gastronomia (Salão da AABB)\, Alegrete - RS
+DESCRIPTION:Ronda de samba navideña con Daniel Rodrigues e invitados en Vi
+ lla Gastronomia\, en el Salão da AABB\, este domingo al mediodía.\nValor
+ : Cubierto R$ 10\nMais informações: https://agenda.alegrete.org/es/event
+ os/natal-dos-amigos-2026-12-20/
+URL:https://agenda.alegrete.org/es/eventos/natal-dos-amigos-2026-12-20/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:mateada-gauderia-2026-12-20@agenda.alegrete.org
 DTSTAMP:20261218T000000Z
 DTSTART:20261220T170000Z
