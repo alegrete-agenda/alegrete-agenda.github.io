@@ -1174,8 +1174,8 @@
         "bairro": null,
         "mapa": null
       },
-      "resumo": "A Escola de Samba Unidos dos Canudos recebe Wander Pires no Clube Caixeiral, nesta sexta-feira, às 21h.",
-      "descricao": "A Escola de Samba Unidos dos Canudos, a verde e branco de Alegrete, promove uma noite de samba com a presença de Wander Pires.\n\nO encontro acontece no Clube Caixeiral.",
+      "resumo": "A Escola de Samba Unidos dos Canudos recebe Wander Pires no Clube Caixeiral, nesta sexta-feira, às 21h, com a coroação das rainhas de bateria.",
+      "descricao": "A Escola de Samba Unidos dos Canudos, a verde e branco de Alegrete, promove uma noite de samba com a presença de Wander Pires.\n\nA noite também marca a coroação das rainhas de bateria da escola.\n\nO encontro acontece no Clube Caixeiral.",
       "gratuito": null,
       "preco": null,
       "organizador": "Escola de Samba Unidos dos Canudos",
@@ -1187,16 +1187,16 @@
       "observacao": null,
       "traducoes": {
         "es": {
-          "titulo": "Wander Pires en la Verde y Blanca (Wander Pires na Verde e Branco)",
-          "resumo": "La Escuela de Samba Unidos dos Canudos recibe a Wander Pires en el Clube Caixeiral, este viernes, a las 21 h.",
-          "descricao": "La Escuela de Samba Unidos dos Canudos, la verde y blanca de Alegrete, organiza una noche de samba con la presencia de Wander Pires.\n\nEl encuentro se realiza en el Clube Caixeiral.",
-          "imagem_alt": "Afiche de Wander Pires en la Verde y Blanca: el cantante, con anteojos amarillos, canta al micrófono junto a dos pasistas con coronas de pedrería verde y dorada, sobre fondo blanco con líneas verdes y el emblema de Unidos dos Canudos."
+          "titulo": "Wander Pires en la Verde e Branco",
+          "resumo": "La Escuela de Samba Unidos dos Canudos recibe a Wander Pires en el Clube Caixeiral, este viernes, a las 21 h, con la coronación de las reinas de batería.",
+          "descricao": "La Escuela de Samba Unidos dos Canudos, la verde y blanca de Alegrete, organiza una noche de samba con la presencia de Wander Pires.\n\nLa noche también incluye la coronación de las reinas de batería de la escuela.\n\nEl encuentro se realiza en el Clube Caixeiral.",
+          "imagem_alt": "Afiche de Wander Pires en la Verde e Branco: el cantante, con lentes amarillos, canta al micrófono junto a dos pasistas con coronas de pedrería verde y dorada, sobre fondo blanco con líneas verdes y el emblema de Unidos dos Canudos."
         },
         "en": {
-          "titulo": "Wander Pires at the Green and White (Wander Pires na Verde e Branco)",
-          "resumo": "The Unidos dos Canudos Samba School welcomes Wander Pires at Clube Caixeiral this Friday at 9 pm.",
-          "descricao": "The Unidos dos Canudos Samba School, the green and white school of Alegrete, hosts a samba night featuring Wander Pires.\n\nThe event takes place at Clube Caixeiral.",
-          "imagem_alt": "Poster for Wander Pires at the Green and White: the singer, wearing yellow sunglasses, sings into a microphone next to two samba dancers in green and gold jeweled crowns, on a white background with green lines and the Unidos dos Canudos emblem."
+          "titulo": "Wander Pires at the Verde e Branco",
+          "resumo": "The Unidos dos Canudos Samba School welcomes Wander Pires at Clube Caixeiral this Friday at 9 p.m., with the crowning of the drum section queens.",
+          "descricao": "The Unidos dos Canudos Samba School, the green and white school of Alegrete, hosts a samba night featuring Wander Pires.\n\nThe night also includes the crowning of the school's drum section queens.\n\nThe event takes place at Clube Caixeiral.",
+          "imagem_alt": "Poster for Wander Pires at the Verde e Branco: the singer, wearing yellow glasses, sings into a microphone next to two samba dancers with green and gold jeweled crowns, on a white background with green lines and the Unidos dos Canudos emblem."
         }
       },
       "imagem": "img/eventos/wander-pires-na-verde-e-branco-2026-12-18",
@@ -1204,7 +1204,7 @@
       "id": "wander-pires-na-verde-e-branco-2026-12-18",
       "codigo": 13,
       "publicado_em": "2026-12-18T13:21:11.958Z",
-      "atualizado_em": "2026-12-18T13:21:11.958Z",
+      "atualizado_em": "2026-12-18T13:30:31.079Z",
       "imagem_largura": 962,
       "imagem_altura": 1200
     }
