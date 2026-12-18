@@ -86,6 +86,21 @@ URL:https://agenda.alegrete.org/eventos/mateada-gauderia-2026-12-20/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:tardezinha-da-fisio-urcamp-2026-12-20@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261220T213000Z
+DURATION:PT2H
+SUMMARY:Tardezinha da Fisio URCAMP
+LOCATION:Venâncio\, Em frente ao Villa\, Alegrete - RS
+DESCRIPTION:Tardezinha de samba da Fisio URCAMP\, com o Grupo Samba Chique 
+ e participação da Bateria do Zé. Samba\, amigos e boa energia!\nMais in
+ formações: https://agenda.alegrete.org/eventos/tardezinha-da-fisio-urcam
+ p-2026-12-20/
+URL:https://agenda.alegrete.org/eventos/tardezinha-da-fisio-urcamp-2026-12-
+ 20/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:noite-da-superlua-na-luz-do-pampa-2026-12-23@agenda.alegrete.org
 DTSTAMP:20261218T000000Z
 DTSTART:20261223T210000Z

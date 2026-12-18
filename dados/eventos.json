@@ -1011,6 +1011,53 @@
       "atualizado_em": "2026-12-16T18:18:56.540Z",
       "imagem_largura": 960,
       "imagem_altura": 1200
+    },
+    {
+      "titulo": "Tardezinha da Fisio URCAMP",
+      "categoria": "musica",
+      "data_inicio": "2026-12-20",
+      "hora_inicio": "18:30",
+      "data_fim": null,
+      "hora_fim": null,
+      "local": {
+        "nome": "Venâncio",
+        "endereco": "Em frente ao Villa",
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Tardezinha de samba da Fisio URCAMP, com o Grupo Samba Chique e participação da Bateria do Zé. Samba, amigos e boa energia!",
+      "descricao": "A Tardezinha da Fisio URCAMP convida para uma tarde de samba, amigos e boa energia. Venha comemorar com a gente.\n\nA atração é o Grupo Samba Chique, com participação da Bateria do Zé, do G.R.C.E.S. Nós os Ritmistas.",
+      "gratuito": null,
+      "preco": null,
+      "organizador": null,
+      "contato": {},
+      "link": null,
+      "link_rotulo": null,
+      "imagem_alt": "Cartaz da Tardezinha da Fisio URCAMP: três músicos de camisa preta e óculos escuros, com violão, pandeiro e tantã, diante de um pôr do sol entre palmeiras, com a data, o local e o horário no rodapé.",
+      "situacao": "confirmado",
+      "observacao": null,
+      "traducoes": {
+        "es": {
+          "titulo": "Tardecita de la Fisio URCAMP (Tardezinha da Fisio)",
+          "resumo": "Tardecita de samba de la Fisio URCAMP, con el Grupo Samba Chique y la participación de la Bateria do Zé. ¡Samba, amigos y buena energía!",
+          "descricao": "La Tardezinha da Fisio URCAMP te invita a una tarde de samba, amigos y buena energía. Vení a festejar con nosotros.\n\nLa atracción es el Grupo Samba Chique, con la participación de la Bateria do Zé, del G.R.C.E.S. Nós os Ritmistas.",
+          "imagem_alt": "Afiche de la Tardezinha da Fisio URCAMP: tres músicos con camisa negra y lentes de sol, con guitarra, pandero y tantán, frente a un atardecer entre palmeras, con la fecha, el lugar y el horario al pie."
+        },
+        "en": {
+          "titulo": "Physio URCAMP Afternoon (Tardezinha da Fisio)",
+          "resumo": "A samba afternoon by Physio URCAMP, with Grupo Samba Chique and a special appearance by Bateria do Zé. Samba, friends and good vibes!",
+          "descricao": "Tardezinha da Fisio URCAMP invites you to an afternoon of samba, friends and good vibes. Come celebrate with us.\n\nThe main act is Grupo Samba Chique, with a special appearance by Bateria do Zé, from G.R.C.E.S. Nós os Ritmistas.",
+          "imagem_alt": "Poster for Tardezinha da Fisio URCAMP: three musicians in black shirts and sunglasses, with a guitar, a tambourine and a drum, in front of a sunset among palm trees, with the date, place and time at the bottom."
+        }
+      },
+      "imagem": "img/eventos/tardezinha-da-fisio-urcamp-2026-12-20",
+      "destaque": false,
+      "id": "tardezinha-da-fisio-urcamp-2026-12-20",
+      "codigo": 10,
+      "publicado_em": "2026-12-18T13:00:22.059Z",
+      "atualizado_em": "2026-12-18T13:00:22.059Z",
+      "imagem_largura": 800,
+      "imagem_altura": 1200
     }
   ]
 }

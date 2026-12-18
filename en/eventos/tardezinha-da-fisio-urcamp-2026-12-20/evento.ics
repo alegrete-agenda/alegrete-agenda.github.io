@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Physio URCAMP Afternoon (Tardezinha da Fisio)
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:tardezinha-da-fisio-urcamp-2026-12-20@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261220T213000Z
+DURATION:PT2H
+SUMMARY:Physio URCAMP Afternoon (Tardezinha da Fisio)
+LOCATION:Venâncio\, Em frente ao Villa\, Alegrete - RS
+DESCRIPTION:A samba afternoon by Physio URCAMP\, with Grupo Samba Chique an
+ d a special appearance by Bateria do Zé. Samba\, friends and good vibes!\
+ nMais informações: https://agenda.alegrete.org/en/eventos/tardezinha-da-
+ fisio-urcamp-2026-12-20/
+URL:https://agenda.alegrete.org/en/eventos/tardezinha-da-fisio-urcamp-2026-
+ 12-20/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
