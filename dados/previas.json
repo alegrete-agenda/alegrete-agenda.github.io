@@ -373,59 +373,6 @@
         "imagem_largura": 960,
         "imagem_altura": 1200
       }
-    },
-    {
-      "token": "a79a1ba84264cb786fd0423cdc9ff453",
-      "numero": 24,
-      "revisao": "24-mxt3yeil",
-      "whatsapp": "5555991456442",
-      "evento": {
-        "titulo": "Mateada Gaudéria",
-        "categoria": "tradicionalismo",
-        "data_inicio": "2026-12-20",
-        "hora_inicio": "14:00",
-        "data_fim": null,
-        "hora_fim": null,
-        "local": {
-          "nome": "Parque Porto dos Aguateiros",
-          "endereco": null,
-          "bairro": null,
-          "mapa": null
-        },
-        "resumo": "Mateada Gaudéria no Parque Porto dos Aguateiros, com shows, distribuição de brindes e a chegada do Papai Noel. Traga a família!",
-        "descricao": "A Mateada Gaudéria convida a comunidade para celebrar a tradição gaúcha com alegria, num encontro de Natal ao redor do chimarrão.\n\nA programação tem shows, distribuição de brindes e a chegada do Papai Noel. Traga sua família e venha prestigiar.\n\nO evento tem patrocínio da Erva Mate Tomelero.",
-        "gratuito": null,
-        "preco": null,
-        "organizador": null,
-        "contato": {},
-        "link": null,
-        "link_rotulo": null,
-        "imagem_alt": "Cartaz da Mateada Gaudéria: Papai Noel com chapéu e lenço vermelho de gaúcho segura uma cuia de chimarrão, ao lado de crianças pilchadas e presentes de Natal num parque, com a data, o local e o horário em placas de madeira.",
-        "situacao": "confirmado",
-        "observacao": null,
-        "traducoes": {
-          "es": {
-            "titulo": "Mateada Gaucha (Mateada Gaudéria)",
-            "resumo": "Mateada Gaudéria en el Parque Porto dos Aguateiros, con shows, entrega de regalos y la llegada de Papá Noel. ¡Vení con tu familia!",
-            "descricao": "La Mateada Gaudéria invita a la comunidad a celebrar la tradición gaucha con alegría, en un encuentro navideño alrededor del mate.\n\nLa programación incluye shows, entrega de regalos y la llegada de Papá Noel. Traé a tu familia y vení a disfrutar.\n\nEl evento cuenta con el patrocinio de Erva Mate Tomelero.",
-            "imagem_alt": "Afiche de la Mateada Gaudéria: Papá Noel con sombrero y pañuelo rojo de gaucho sostiene un mate, junto a niños con ropa gaucha y regalos de Navidad en un parque, con la fecha, el lugar y el horario en carteles de madera."
-          },
-          "en": {
-            "titulo": "Gaucho Mate Gathering (Mateada Gaudéria)",
-            "resumo": "Mateada Gaudéria at Parque Porto dos Aguateiros, with live shows, gift giveaways and the arrival of Santa Claus. Bring the family!",
-            "descricao": "The Mateada Gaudéria invites the community to celebrate gaucho tradition with joy, at a Christmas gathering around chimarrão (mate tea).\n\nThe program includes live shows, gift giveaways and the arrival of Santa Claus. Bring your family and come join us.\n\nThe event is sponsored by Erva Mate Tomelero.",
-            "imagem_alt": "Poster for the Mateada Gaudéria: Santa Claus wearing a gaucho hat and red scarf holds a mate gourd, next to children in traditional gaucho clothing and Christmas presents in a park, with the date, venue and time on wooden signs."
-          }
-        },
-        "destaque": false,
-        "id": "mateada-gauderia-2026-12-20",
-        "codigo": 8,
-        "publicado_em": "2026-12-16T18:14:43.222Z",
-        "atualizado_em": "2026-12-16T18:14:43.222Z",
-        "imagem_largura": 714,
-        "imagem_altura": 857,
-        "imagem": "img/eventos/previa-a79a1ba84264cb786fd0423cdc9ff453"
-      }
     }
   ]
 }
