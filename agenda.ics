@@ -72,6 +72,21 @@ URL:https://agenda.alegrete.org/eventos/2-encontro-de-caiaqueiros-de-manoel
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:treinao-solidario-18-anos-da-beatriz-2026-12-19@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261219T223000Z
+DURATION:PT2H
+SUMMARY:Treinão Solidário 18 anos da Beatriz
+LOCATION:Centro Cultural\, Alegrete - RS
+DESCRIPTION:Treinão solidário para celebrar os 18 anos da Beatriz\, com c
+ orrida e caminhada no Centro Cultural e arrecadação de leite para o Resi
+ dencial Terapêutico.\nMais informações: https://agenda.alegrete.org/eve
+ ntos/treinao-solidario-18-anos-da-beatriz-2026-12-19/
+URL:https://agenda.alegrete.org/eventos/treinao-solidario-18-anos-da-beatri
+ z-2026-12-19/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:lancamento-enredo-da-mica-carnaval-2027-2026-12-19@agenda.alegrete.org
 DTSTAMP:20261218T000000Z
 DTSTART:20261220T003000Z

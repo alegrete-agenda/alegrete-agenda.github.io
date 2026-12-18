@@ -161,58 +161,6 @@
         "destaque": false,
         "id": "treinao-solidario-18-anos-da-beatriz-2026-12-19"
       }
-    },
-    {
-      "token": "64a46c010b5951319b03a1c12c15b681",
-      "numero": 18,
-      "revisao": "18-mxt1kydh",
-      "whatsapp": "5555991456442",
-      "evento": {
-        "titulo": "Treinão Solidário 18 anos da Beatriz",
-        "categoria": "esporte",
-        "data_inicio": "2026-12-19",
-        "hora_inicio": "19:30",
-        "data_fim": null,
-        "hora_fim": null,
-        "local": {
-          "nome": "Centro Cultural",
-          "endereco": null,
-          "bairro": null,
-          "mapa": null
-        },
-        "resumo": "Treinão solidário para celebrar os 18 anos da Beatriz, com corrida e caminhada no Centro Cultural e arrecadação de leite para o Residencial Terapêutico.",
-        "descricao": "O Treinão Solidário celebra os 18 anos da Beatriz, uma vida que inspira. A proposta é reunir a comunidade para correr, caminhar, celebrar e fazer parte dessa causa.\n\nDurante o treinão, será feita a arrecadação de leite para o Residencial Terapêutico. Quem puder, leve a sua doação.",
-        "gratuito": null,
-        "preco": null,
-        "organizador": null,
-        "contato": {},
-        "link": null,
-        "link_rotulo": null,
-        "imagem_alt": "Cartaz do Treinão Solidário 18 anos da Beatriz: uma corredora de regata laranja aplaude uma jovem sentada numa cadeira de rodas adaptada para corrida, ao lado de uma caixa de leite e das informações do evento sobre fundo azul e amarelo.",
-        "situacao": "confirmado",
-        "observacao": "Arrecadação de leite para o Residencial Terapêutico.",
-        "traducoes": {
-          "es": {
-            "titulo": "Entrenamiento Solidario (Treinão Solidário) por los 18 años de Beatriz",
-            "resumo": "Entrenamiento solidario para celebrar los 18 años de Beatriz, con carrera y caminata en el Centro Cultural y colecta de leche para el Residencial Terapêutico.",
-            "descricao": "El Entrenamiento Solidario celebra los 18 años de Beatriz, una vida que inspira. La propuesta es reunir a la comunidad para correr, caminar, celebrar y ser parte de esta causa.\n\nDurante el entrenamiento se hará una colecta de leche para el Residencial Terapêutico. Si podés, llevá tu donación.",
-            "observacao": "Colecta de leche para el Residencial Terapêutico.",
-            "imagem_alt": "Afiche del Entrenamiento Solidario por los 18 años de Beatriz: una corredora con musculosa naranja aplaude a una joven sentada en una silla de ruedas adaptada para correr, junto a un cartón de leche y la información del evento sobre fondo azul y amarillo."
-          },
-          "en": {
-            "titulo": "Charity Run (Treinão Solidário) for Beatriz's 18th Birthday",
-            "resumo": "A charity run to celebrate Beatriz's 18th birthday, with running and walking at the Centro Cultural and a milk drive for the Residencial Terapêutico.",
-            "descricao": "The Charity Run celebrates Beatriz's 18th birthday, a life that inspires. The idea is to bring the community together to run, walk, celebrate and be part of this cause.\n\nDuring the run, milk will be collected for the Residencial Terapêutico. If you can, bring your donation.",
-            "observacao": "Milk drive for the Residencial Terapêutico.",
-            "imagem_alt": "Poster for the Charity Run for Beatriz's 18th birthday: a runner in an orange tank top applauds a young woman sitting in a wheelchair adapted for running, next to a milk carton and the event details on a blue and yellow background."
-          }
-        },
-        "destaque": false,
-        "id": "treinao-solidario-18-anos-da-beatriz-2026-12-19",
-        "imagem": "img/eventos/previa-64a46c010b5951319b03a1c12c15b681",
-        "imagem_largura": 1108,
-        "imagem_altura": 1200
-      }
     }
   ]
 }
