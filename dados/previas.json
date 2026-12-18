@@ -60,57 +60,6 @@
       }
     },
     {
-      "token": "1aaef029cca99a667b963e38baecd47d",
-      "numero": 16,
-      "revisao": "16-mxt1abiy",
-      "whatsapp": "5555991456442",
-      "evento": {
-        "titulo": "Treinão Solidário 18 anos da Beatriz",
-        "categoria": "esporte",
-        "data_inicio": "2026-12-19",
-        "hora_inicio": "19:30",
-        "data_fim": null,
-        "hora_fim": null,
-        "local": {
-          "nome": "Centro Cultural",
-          "endereco": null,
-          "bairro": null,
-          "mapa": null
-        },
-        "resumo": "Treinão Solidário para celebrar os 18 anos da Beatriz: venha correr ou caminhar e ajude a arrecadar leite para o Residencial Terapêutico.",
-        "descricao": "No dia 19 de dezembro, a Beatriz completa 18 anos de vida, uma história marcada por desafios, superação, coragem e muito amor. Para celebrar a data, o Treinão Solidário convida a comunidade a correr, caminhar, celebrar e fazer parte dessa causa.\n\nDurante o treinão, será feita a arrecadação de leite para o Residencial Terapêutico. Participe e leve a sua doação.",
-        "gratuito": null,
-        "preco": null,
-        "organizador": null,
-        "contato": {
-          "instagram": "@carine_e_beatriz"
-        },
-        "link": null,
-        "link_rotulo": null,
-        "imagem_alt": "Ilustração gerada por IA: grupo de corredores e caminhantes anônimos numa praça ao entardecer, alguns carregando caixas de leite para doação, sob a luz dourada do pôr do sol.",
-        "situacao": "confirmado",
-        "observacao": "Arrecadação de leite para o Residencial Terapêutico. Leve sua doação.",
-        "traducoes": {
-          "es": {
-            "titulo": "Entrenamiento Solidario por los 18 años de Beatriz (Treinão Solidário)",
-            "resumo": "Entrenamiento solidario para celebrar los 18 años de Beatriz: vení a correr o caminar y ayudá a juntar leche para el Residencial Terapêutico.",
-            "descricao": "El 19 de diciembre, Beatriz cumple 18 años de vida, una historia marcada por desafíos, superación, coraje y mucho amor. Para celebrar la fecha, el Treinão Solidário invita a la comunidad a correr, caminar, celebrar y sumarse a esta causa.\n\nDurante el entrenamiento se recolectará leche para el Residencial Terapêutico. Participá y llevá tu donación.",
-            "observacao": "Recolección de leche para el Residencial Terapêutico. Llevá tu donación.",
-            "imagem_alt": "Ilustración generada por IA: grupo de corredores y caminantes anónimos en una plaza al atardecer, algunos con cajas de leche para donar, bajo la luz dorada de la puesta del sol."
-          },
-          "en": {
-            "titulo": "Charity Run for Beatriz's 18th Birthday (Treinão Solidário)",
-            "resumo": "A charity run to celebrate Beatriz's 18th birthday: come run or walk and help collect milk for the Residencial Terapêutico.",
-            "descricao": "On December 19, Beatriz turns 18, a life story marked by challenges, resilience, courage and a lot of love. To celebrate, the Treinão Solidário invites the community to run, walk, celebrate and be part of this cause.\n\nDuring the run, milk will be collected for the Residencial Terapêutico. Join in and bring your donation.",
-            "observacao": "Milk collection for the Residencial Terapêutico. Bring your donation.",
-            "imagem_alt": "AI-generated illustration: a group of anonymous runners and walkers in a town square at dusk, some carrying milk cartons to donate, under the golden light of sunset."
-          }
-        },
-        "destaque": false,
-        "id": "treinao-solidario-18-anos-da-beatriz-2026-12-19"
-      }
-    },
-    {
       "token": "9130bbfb860c9bb6a58002c06a7e3de0",
       "numero": 17,
       "revisao": "17-mxt1i9sy",
@@ -160,6 +109,57 @@
         "imagem": "img/eventos/previa-9130bbfb860c9bb6a58002c06a7e3de0",
         "imagem_largura": 1098,
         "imagem_altura": 1200
+      }
+    },
+    {
+      "token": "1aaef029cca99a667b963e38baecd47d",
+      "numero": 16,
+      "revisao": "16-mxt1ix5y",
+      "whatsapp": "5555991456442",
+      "evento": {
+        "titulo": "Treinão Solidário 18 anos da Beatriz",
+        "categoria": "esporte",
+        "data_inicio": "2026-12-19",
+        "hora_inicio": "19:30",
+        "data_fim": null,
+        "hora_fim": null,
+        "local": {
+          "nome": "Centro Cultural",
+          "endereco": null,
+          "bairro": null,
+          "mapa": null
+        },
+        "resumo": "Treinão Solidário para celebrar os 18 anos da Beatriz: venha correr ou caminhar e ajude a arrecadar leite para o Residencial Terapêutico.",
+        "descricao": "No dia 19 de dezembro, a Beatriz completa 18 anos de vida, uma história marcada por desafios, superação, coragem e muito amor. Para celebrar a data, o Treinão Solidário convida a comunidade a correr, caminhar, celebrar e fazer parte dessa causa.\n\nDurante o treinão, será feita a arrecadação de leite para o Residencial Terapêutico. Participe e leve a sua doação.",
+        "gratuito": null,
+        "preco": null,
+        "organizador": null,
+        "contato": {
+          "instagram": "@carine_e_beatriz"
+        },
+        "link": null,
+        "link_rotulo": null,
+        "imagem_alt": "Ilustração gerada por IA: grupo de corredores e caminhantes anônimos numa praça ao entardecer, alguns carregando caixas de leite para doação, sob a luz dourada do pôr do sol.",
+        "situacao": "confirmado",
+        "observacao": "Arrecadação de leite para o Residencial Terapêutico. Leve sua doação.",
+        "traducoes": {
+          "es": {
+            "titulo": "Entrenamiento Solidario por los 18 años de Beatriz (Treinão Solidário)",
+            "resumo": "Entrenamiento solidario para celebrar los 18 años de Beatriz: vení a correr o caminar y ayudá a juntar leche para el Residencial Terapêutico.",
+            "descricao": "El 19 de diciembre, Beatriz cumple 18 años de vida, una historia marcada por desafíos, superación, coraje y mucho amor. Para celebrar la fecha, el Treinão Solidário invita a la comunidad a correr, caminar, celebrar y sumarse a esta causa.\n\nDurante el entrenamiento se recolectará leche para el Residencial Terapêutico. Participá y llevá tu donación.",
+            "observacao": "Recolección de leche para el Residencial Terapêutico. Llevá tu donación.",
+            "imagem_alt": "Ilustración generada por IA: grupo de corredores y caminantes anónimos en una plaza al atardecer, algunos con cajas de leche para donar, bajo la luz dorada de la puesta del sol."
+          },
+          "en": {
+            "titulo": "Charity Run for Beatriz's 18th Birthday (Treinão Solidário)",
+            "resumo": "A charity run to celebrate Beatriz's 18th birthday: come run or walk and help collect milk for the Residencial Terapêutico.",
+            "descricao": "On December 19, Beatriz turns 18, a life story marked by challenges, resilience, courage and a lot of love. To celebrate, the Treinão Solidário invites the community to run, walk, celebrate and be part of this cause.\n\nDuring the run, milk will be collected for the Residencial Terapêutico. Join in and bring your donation.",
+            "observacao": "Milk collection for the Residencial Terapêutico. Bring your donation.",
+            "imagem_alt": "AI-generated illustration: a group of anonymous runners and walkers in a town square at dusk, some carrying milk cartons to donate, under the golden light of sunset."
+          }
+        },
+        "destaque": false,
+        "id": "treinao-solidario-18-anos-da-beatriz-2026-12-19"
       }
     }
   ]
