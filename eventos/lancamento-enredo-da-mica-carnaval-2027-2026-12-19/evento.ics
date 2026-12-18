@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lançamento Enredo da Mica - Carnaval 2027
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:lancamento-enredo-da-mica-carnaval-2027-2026-12-19@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261220T003000Z
+DURATION:PT2H
+SUMMARY:Lançamento Enredo da Mica - Carnaval 2027
+LOCATION:Quadra da MICA\, Alegrete - RS
+DESCRIPTION:A MICA lança o enredo do Carnaval 2027 neste sábado\, com Gus
+ tavinho Oliveira\, pagodeira com Samba Chique\, Bateria Explosão Azul e c
+ oroação da Rainha do Enredo.\nValor: Mesa para 4 pessoas: R$ 100\,00\; i
+ ngresso antecipado: R$ 10\,00\nMais informações: https://agenda.alegrete
+ .org/eventos/lancamento-enredo-da-mica-carnaval-2027-2026-12-19/
+URL:https://agenda.alegrete.org/eventos/lancamento-enredo-da-mica-carnaval-
+ 2027-2026-12-19/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

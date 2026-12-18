@@ -56,6 +56,22 @@ URL:https://agenda.alegrete.org/en/eventos/2-encontro-de-caiaqueiros-de-man
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:lancamento-enredo-da-mica-carnaval-2027-2026-12-19@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261220T003000Z
+DURATION:PT2H
+SUMMARY:Mica Carnival Theme Launch (Lançamento Enredo) - Carnival 2027
+LOCATION:Quadra da MICA\, Alegrete - RS
+DESCRIPTION:MICA launches its 2027 Carnival theme this Saturday\, with Gust
+ avinho Oliveira\, pagode with Samba Chique\, Bateria Explosão Azul and th
+ e crowning of the Theme Queen.\nValor: Table for 4 people: R$ 100.00\; adv
+ ance ticket: R$ 10.00\nMais informações: https://agenda.alegrete.org/en/
+ eventos/lancamento-enredo-da-mica-carnaval-2027-2026-12-19/
+URL:https://agenda.alegrete.org/en/eventos/lancamento-enredo-da-mica-carnav
+ al-2027-2026-12-19/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:i-rodeio-de-vaca-mecanica-2026-12-19@agenda.alegrete.org
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261219

@@ -1109,6 +1109,57 @@
       "atualizado_em": "2026-12-18T13:05:27.916Z",
       "imagem_largura": 676,
       "imagem_altura": 1200
+    },
+    {
+      "titulo": "Lançamento Enredo da Mica - Carnaval 2027",
+      "categoria": "cultura",
+      "data_inicio": "2026-12-19",
+      "hora_inicio": "21:30",
+      "data_fim": null,
+      "hora_fim": null,
+      "local": {
+        "nome": "Quadra da MICA",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "A MICA lança o enredo do Carnaval 2027 neste sábado, com Gustavinho Oliveira, pagodeira com Samba Chique, Bateria Explosão Azul e coroação da Rainha do Enredo.",
+      "descricao": "A Escola de Samba Mocidade Independente da Cidade Alta (MICA) apresenta o enredo do Carnaval 2027 numa noite especial na sua quadra. O lançamento foi transferido para este sábado.\n\nA programação tem show de Gustavinho Oliveira, direto do Rio de Janeiro, pagodeira com Samba Chique, apresentação da Bateria Explosão Azul e dos segmentos da escola, além da coroação da Rainha do Enredo.\n\nChame a família, reúna os amigos e venha viver essa noite com a MICA.",
+      "gratuito": false,
+      "preco": "Mesa para 4 pessoas: R$ 100,00; ingresso antecipado: R$ 10,00",
+      "organizador": "Escola de Samba Mocidade Independente da Cidade Alta (MICA)",
+      "contato": {},
+      "link": null,
+      "link_rotulo": null,
+      "imagem_alt": "Cartaz do Lançamento do Enredo Carnaval 2027 da MICA: uma mão segura um incensário com brasas e fumaça azul, entre uma planta espada-de-são-jorge e um tambor, com o emblema da escola no alto e a faixa amarela avisando a transferência para sábado, 19 de dezembro.",
+      "situacao": "confirmado",
+      "observacao": "Data transferida para sábado, 19 de dezembro de 2026.",
+      "traducoes": {
+        "es": {
+          "titulo": "Lanzamiento Enredo de la Mica - Carnaval 2027",
+          "resumo": "La MICA lanza el enredo del Carnaval 2027 este sábado, con Gustavinho Oliveira, pagode con Samba Chique, Bateria Explosão Azul y coronación de la Reina del Enredo.",
+          "descricao": "La Escola de Samba Mocidade Independente da Cidade Alta (MICA) presenta el enredo del Carnaval 2027 en una noche especial en su quadra. El lanzamiento fue trasladado a este sábado.\n\nLa programación incluye show de Gustavinho Oliveira, directo desde Río de Janeiro, pagode con Samba Chique, presentación de la Bateria Explosão Azul y de los segmentos de la escuela, además de la coronación de la Reina del Enredo.\n\nInvitá a la familia, juntá a los amigos y vení a vivir esta noche con la MICA.",
+          "preco": "Mesa para 4 personas: R$ 100,00; entrada anticipada: R$ 10,00",
+          "observacao": "Fecha trasladada al sábado 19 de diciembre de 2026.",
+          "imagem_alt": "Afiche del Lanzamiento del Enredo Carnaval 2027 de la MICA: una mano sostiene un incensario con brasas y humo azul, entre una planta lengua de suegra y un tambor, con el emblema de la escuela arriba y la franja amarilla que avisa el traslado al sábado 19 de diciembre."
+        },
+        "en": {
+          "titulo": "Mica Carnival Theme Launch (Lançamento Enredo) - Carnival 2027",
+          "resumo": "MICA launches its 2027 Carnival theme this Saturday, with Gustavinho Oliveira, pagode with Samba Chique, Bateria Explosão Azul and the crowning of the Theme Queen.",
+          "descricao": "The samba school Escola de Samba Mocidade Independente da Cidade Alta (MICA) presents its 2027 Carnival theme on a special night at its samba hall. The launch has been moved to this Saturday.\n\nThe program includes a show by Gustavinho Oliveira, straight from Rio de Janeiro, pagode with Samba Chique, performances by Bateria Explosão Azul and the school's sections, and the crowning of the Theme Queen.\n\nBring your family and friends and come enjoy this night with MICA.",
+          "preco": "Table for 4 people: R$ 100.00; advance ticket: R$ 10.00",
+          "observacao": "Date moved to Saturday, December 19, 2026.",
+          "imagem_alt": "Poster for MICA's 2027 Carnival Theme Launch: a hand holds an incense burner with embers and blue smoke, between a snake plant and a drum, with the school's emblem at the top and a yellow banner announcing the move to Saturday, December 19."
+        }
+      },
+      "imagem": "img/eventos/lancamento-enredo-da-mica-carnaval-2027-2026-12-19",
+      "destaque": false,
+      "id": "lancamento-enredo-da-mica-carnaval-2027-2026-12-19",
+      "codigo": 12,
+      "publicado_em": "2026-12-18T13:13:02.747Z",
+      "atualizado_em": "2026-12-18T13:13:02.747Z",
+      "imagem_largura": 960,
+      "imagem_altura": 1200
     }
   ]
 }
