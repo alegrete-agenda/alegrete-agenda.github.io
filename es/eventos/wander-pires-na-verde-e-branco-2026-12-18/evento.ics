@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Wander Pires en la Verde y Blanca (Wander Pires na Verde e Bra
+ nco)
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:wander-pires-na-verde-e-branco-2026-12-18@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261219T000000Z
+DURATION:PT2H
+SUMMARY:Wander Pires en la Verde y Blanca (Wander Pires na Verde e Branco)
+LOCATION:Clube Caixeiral\, Alegrete - RS
+DESCRIPTION:La Escuela de Samba Unidos dos Canudos recibe a Wander Pires en
+  el Clube Caixeiral\, este viernes\, a las 21 h.\nMais informações: http
+ s://agenda.alegrete.org/es/eventos/wander-pires-na-verde-e-branco-2026-12-
+ 18/
+URL:https://agenda.alegrete.org/es/eventos/wander-pires-na-verde-e-branco-2
+ 026-12-18/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

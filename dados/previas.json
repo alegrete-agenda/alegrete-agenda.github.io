@@ -58,56 +58,6 @@
         "imagem_largura": 640,
         "imagem_altura": 640
       }
-    },
-    {
-      "token": "96f79cfe463be56fb797294e732a1e69",
-      "numero": 14,
-      "revisao": "14-mxt0maza",
-      "whatsapp": "5555991456442",
-      "evento": {
-        "titulo": "Wander Pires na Verde e Branco",
-        "categoria": "musica",
-        "data_inicio": "2026-12-18",
-        "hora_inicio": "21:00",
-        "data_fim": null,
-        "hora_fim": null,
-        "local": {
-          "nome": "Clube Caixeiral",
-          "endereco": null,
-          "bairro": null,
-          "mapa": null
-        },
-        "resumo": "A Escola de Samba Unidos dos Canudos recebe Wander Pires no Clube Caixeiral, nesta sexta-feira, às 21h.",
-        "descricao": "A Escola de Samba Unidos dos Canudos, a verde e branco de Alegrete, promove uma noite de samba com a presença de Wander Pires.\n\nO encontro acontece no Clube Caixeiral.",
-        "gratuito": null,
-        "preco": null,
-        "organizador": "Escola de Samba Unidos dos Canudos",
-        "contato": {},
-        "link": null,
-        "link_rotulo": null,
-        "imagem_alt": "Cartaz de Wander Pires na Verde e Branco: o cantor de óculos amarelos canta ao microfone, ao lado de duas passistas com coroas de pedrarias verde e dourada, sobre fundo branco com linhas verdes e o emblema da Unidos dos Canudos.",
-        "situacao": "confirmado",
-        "observacao": null,
-        "traducoes": {
-          "es": {
-            "titulo": "Wander Pires en la Verde y Blanca (Wander Pires na Verde e Branco)",
-            "resumo": "La Escuela de Samba Unidos dos Canudos recibe a Wander Pires en el Clube Caixeiral, este viernes, a las 21 h.",
-            "descricao": "La Escuela de Samba Unidos dos Canudos, la verde y blanca de Alegrete, organiza una noche de samba con la presencia de Wander Pires.\n\nEl encuentro se realiza en el Clube Caixeiral.",
-            "imagem_alt": "Afiche de Wander Pires en la Verde y Blanca: el cantante, con anteojos amarillos, canta al micrófono junto a dos pasistas con coronas de pedrería verde y dorada, sobre fondo blanco con líneas verdes y el emblema de Unidos dos Canudos."
-          },
-          "en": {
-            "titulo": "Wander Pires at the Green and White (Wander Pires na Verde e Branco)",
-            "resumo": "The Unidos dos Canudos Samba School welcomes Wander Pires at Clube Caixeiral this Friday at 9 pm.",
-            "descricao": "The Unidos dos Canudos Samba School, the green and white school of Alegrete, hosts a samba night featuring Wander Pires.\n\nThe event takes place at Clube Caixeiral.",
-            "imagem_alt": "Poster for Wander Pires at the Green and White: the singer, wearing yellow sunglasses, sings into a microphone next to two samba dancers in green and gold jeweled crowns, on a white background with green lines and the Unidos dos Canudos emblem."
-          }
-        },
-        "destaque": false,
-        "id": "wander-pires-na-verde-e-branco-2026-12-18",
-        "imagem": "img/eventos/previa-96f79cfe463be56fb797294e732a1e69",
-        "imagem_largura": 962,
-        "imagem_altura": 1200
-      }
     }
   ]
 }

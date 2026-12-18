@@ -40,6 +40,20 @@ URL:https://agenda.alegrete.org/eventos/1-festival-canto-regional-da-fronte
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:wander-pires-na-verde-e-branco-2026-12-18@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261219T000000Z
+DURATION:PT2H
+SUMMARY:Wander Pires na Verde e Branco
+LOCATION:Clube Caixeiral\, Alegrete - RS
+DESCRIPTION:A Escola de Samba Unidos dos Canudos recebe Wander Pires no Clu
+ be Caixeiral\, nesta sexta-feira\, às 21h.\nMais informações: https://a
+ genda.alegrete.org/eventos/wander-pires-na-verde-e-branco-2026-12-18/
+URL:https://agenda.alegrete.org/eventos/wander-pires-na-verde-e-branco-2026
+ -12-18/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
  g
 DTSTAMP:20261218T000000Z

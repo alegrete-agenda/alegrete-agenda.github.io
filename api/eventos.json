@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-18T13:13:04.054Z",
+  "gerado_em": "2026-12-18T13:21:13.420Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -379,6 +379,43 @@
       },
       "url": "https://agenda.alegrete.org/eventos/1-festival-canto-regional-da-fronteira-oeste-2026-12-18/",
       "imagem": "https://agenda.alegrete.org/img/eventos/1-festival-canto-regional-da-fronteira-oeste-2026-12-18.jpg"
+    },
+    {
+      "id": "wander-pires-na-verde-e-branco-2026-12-18",
+      "titulo": "Wander Pires na Verde e Branco",
+      "categoria": "musica",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-18",
+      "hora_inicio": "21:00",
+      "data_fim": null,
+      "hora_fim": null,
+      "local": {
+        "nome": "Clube Caixeiral",
+        "endereco": null,
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "A Escola de Samba Unidos dos Canudos recebe Wander Pires no Clube Caixeiral, nesta sexta-feira, às 21h.",
+      "gratuito": null,
+      "preco": null,
+      "organizador": "Escola de Samba Unidos dos Canudos",
+      "link": null,
+      "traducoes": {
+        "es": {
+          "titulo": "Wander Pires en la Verde y Blanca (Wander Pires na Verde e Branco)",
+          "resumo": "La Escuela de Samba Unidos dos Canudos recibe a Wander Pires en el Clube Caixeiral, este viernes, a las 21 h.",
+          "descricao": "La Escuela de Samba Unidos dos Canudos, la verde y blanca de Alegrete, organiza una noche de samba con la presencia de Wander Pires.\n\nEl encuentro se realiza en el Clube Caixeiral.",
+          "imagem_alt": "Afiche de Wander Pires en la Verde y Blanca: el cantante, con anteojos amarillos, canta al micrófono junto a dos pasistas con coronas de pedrería verde y dorada, sobre fondo blanco con líneas verdes y el emblema de Unidos dos Canudos."
+        },
+        "en": {
+          "titulo": "Wander Pires at the Green and White (Wander Pires na Verde e Branco)",
+          "resumo": "The Unidos dos Canudos Samba School welcomes Wander Pires at Clube Caixeiral this Friday at 9 pm.",
+          "descricao": "The Unidos dos Canudos Samba School, the green and white school of Alegrete, hosts a samba night featuring Wander Pires.\n\nThe event takes place at Clube Caixeiral.",
+          "imagem_alt": "Poster for Wander Pires at the Green and White: the singer, wearing yellow sunglasses, sings into a microphone next to two samba dancers in green and gold jeweled crowns, on a white background with green lines and the Unidos dos Canudos emblem."
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/wander-pires-na-verde-e-branco-2026-12-18/",
+      "imagem": "https://agenda.alegrete.org/img/eventos/wander-pires-na-verde-e-branco-2026-12-18.jpg"
     },
     {
       "id": "2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18",
