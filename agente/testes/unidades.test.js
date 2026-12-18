@@ -30,6 +30,17 @@ test('comandos: formatos aceitos, com acentos, negrito e motivos preservados', (
   assert.equal(analisarComando('aprovar'), null);
 });
 
+test('comandos: alterar evento com cortesia, sinônimos e sem instrução', () => {
+  assert.deepEqual(analisarComando('Quero alterar evento 14'), { acao: 'alterar_evento', numero: 14, instrucao: null });
+  assert.deepEqual(analisarComando('quero alterar o evento 14.'), { acao: 'alterar_evento', numero: 14, instrucao: null });
+  assert.deepEqual(analisarComando('Gostaria de mudar o evento nº 14'), { acao: 'alterar_evento', numero: 14, instrucao: null });
+  assert.deepEqual(analisarComando('Por favor, corrigir evento #14: horário às 21h'), { acao: 'alterar_evento', numero: 14, instrucao: 'horário às 21h' });
+  assert.deepEqual(analisarComando('editar evento 14 local: Praça Getúlio Vargas'), { acao: 'alterar_evento', numero: 14, instrucao: 'local: Praça Getúlio Vargas' });
+  assert.deepEqual(analisarComando('alterar evento 7 novo local: Praça Nova'), { acao: 'alterar_evento', numero: 7, instrucao: 'novo local: Praça Nova' });
+  assert.equal(analisarComando('quero aprovar 12').acao, 'aprovar');
+  assert.equal(analisarComando('quero alterar o horário do rodeio'), null);
+});
+
 test('números: aceita o número com e sem o nono dígito', () => {
   assert.ok(mesmoNumero('5555999991234', '555599991234'));
   assert.ok(mesmoNumero('(55) 99999-1234', '5555999991234'));

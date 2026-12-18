@@ -347,6 +347,58 @@ test('alterar evento: as traduções vêm da edição nova, nunca as antigas', a
   assert.ok(!('traducoes' in ev), 'edição sem tradução não deixa a tradução antiga (desatualizada) no site');
 });
 
+test('quero alterar evento N: pergunta o que mudar e a resposta seguinte vira a instrução', async () => {
+  const alvo = mod.site.lerEventos().find((x) => x.titulo === RODEIO.titulo);
+  mod.wa.enviadas.length = 0;
+  mod.wa.emit('mensagem', mensagem({ chat: OPERADOR, autor: OPERADOR, texto: `Quero alterar evento ${alvo.codigo}` }));
+  await esperarFila();
+  assert.equal(mod.wa.enviadas.length, 1);
+  assert.equal(mod.wa.enviadas[0].destino, OPERADOR);
+  assert.match(mod.wa.enviadas[0].texto, new RegExp(`O que você quer mudar no evento ${alvo.codigo} \\("${RODEIO.titulo}`));
+  fs.writeFileSync(path.join(respostas, 'edicao.json'), JSON.stringify({
+    evento: { ...RODEIO, resumo: 'Provas campeiras e baile de encerramento.', traducoes: null }, explicacao: 'Resumo com o baile.',
+  }));
+  mod.wa.emit('mensagem', mensagem({ chat: OPERADOR, autor: OPERADOR, texto: 'acrescente o baile de encerramento no resumo' }));
+  await esperarFila();
+  assert.equal(mod.site.lerEventos().find((x) => x.id === alvo.id).resumo, 'Provas campeiras e baile de encerramento.');
+  assert.ok(mod.wa.enviadas.some((m) => /alterado por/.test(m.texto)));
+});
+
+test('quero alterar evento N no grupo da Agenda: pergunta no grupo e aceita a resposta de lá', async () => {
+  const alvo = mod.site.lerEventos().find((x) => x.titulo === RODEIO.titulo);
+  mod.wa.enviadas.length = 0;
+  const antes = mod.armazem.dados.pedidos.length;
+  mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: OPERADOR, autorNome: 'Operadora', texto: `quero alterar o evento ${alvo.codigo}` }));
+  await esperarFila();
+  assert.equal(mod.wa.enviadas.length, 1);
+  assert.equal(mod.wa.enviadas[0].destino, GRUPO);
+  assert.match(mod.wa.enviadas[0].texto, /O que você quer mudar/);
+  fs.writeFileSync(path.join(respostas, 'edicao.json'), JSON.stringify({
+    evento: { ...RODEIO, resumo: 'Provas campeiras, baile e churrasco.', traducoes: null }, explicacao: 'Resumo com o churrasco.',
+  }));
+  mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: OPERADOR, autorNome: 'Operadora', texto: 'inclua o churrasco no resumo' }));
+  await esperarFila();
+  assert.equal(mod.site.lerEventos().find((x) => x.id === alvo.id).resumo, 'Provas campeiras, baile e churrasco.');
+  assert.equal(mod.armazem.dados.pedidos.length, antes, 'comando de operador no grupo não vira pedido');
+  // Sem espera aberta, a conversa do operador no grupo segue o caminho normal.
+  mod.wa.enviadas.length = 0;
+  mod.wa.emit('mensagem', mensagem({ chat: GRUPO, grupo: true, autor: OPERADOR, autorNome: 'Operadora', texto: 'bom dia, pessoal' }));
+  await esperarFila();
+  assert.equal(mod.wa.enviadas.length, 0);
+});
+
+test('quero alterar evento N e depois "deixa": nada muda', async () => {
+  const alvo = mod.site.lerEventos().find((x) => x.titulo === RODEIO.titulo);
+  const resumo = alvo.resumo;
+  mod.wa.enviadas.length = 0;
+  mod.wa.emit('mensagem', mensagem({ chat: OPERADOR, autor: OPERADOR, texto: `alterar evento ${alvo.codigo}` }));
+  await esperarFila();
+  mod.wa.emit('mensagem', mensagem({ chat: OPERADOR, autor: OPERADOR, texto: 'Deixa' }));
+  await esperarFila();
+  assert.match(mod.wa.enviadas.at(-1).texto, /ficou como estava/);
+  assert.equal(mod.site.lerEventos().find((x) => x.id === alvo.id).resumo, resumo);
+});
+
 test('tradução com algo de formato de credencial bloqueia o pedido inteiro', async () => {
   fs.writeFileSync(path.join(respostas, 'analise.json'), JSON.stringify({
     tipo: 'novo_evento',

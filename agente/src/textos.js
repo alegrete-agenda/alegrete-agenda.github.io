@@ -110,7 +110,7 @@ Pedidos que chegam do grupo:
 
 Eventos já publicados (o código aparece em *eventos*):
 • *eventos*: lista os próximos eventos
-• *alterar evento 7 novo local: Praça Nova*
+• *alterar evento 7 novo local: Praça Nova* (ou só *quero alterar evento 7*, e eu pergunto o que mudar)
 • *adiar evento 7 motivo* · *cancelar evento 7 motivo*
 • *destacar evento 7* (liga ou desliga o destaque na página inicial)
 • *remover evento 7*: tira do site
@@ -119,5 +119,6 @@ Site:
 • *site* seguido do pedido (ex.: *site mudar o texto da página Divulgue*): prepara a mudança e mostra o resultado; depois *confirmar site 3* ou *descartar site 3*
 • *status*: situação do sistema
 
+Os comandos valem aqui e também no grupo da Agenda; as respostas com listas e detalhes chegam aqui, na conversa direta.
 Também dá para escrever do seu jeito, por exemplo: "pode publicar o 12" ou "o rodeio foi adiado para o dia 20".
 Você também pode mandar um evento aqui mesmo (texto, áudio, cartaz, PDF ou link): ele entra como pedido e passa pela aprovação.`;

@@ -120,6 +120,13 @@ export class Agente {
       const g = this.grupo(msg.chat);
       if (!g) return;
       msg.grupoNome = g.nome;
+      // Operador também pode mandar comandos no grupo ("Quero alterar evento 14").
+      const opGrupo = this.operadorDe(msg.autor);
+      if (opGrupo && !msg.anexo && this.operadorComandos && this.operadorComandos.ehComando(msg.texto, opGrupo, msg.chat)) {
+        msg.operador = opGrupo.nome;
+        this.filaPedidos.adicionar(() => this.operadorComandos.executar(opGrupo, msg));
+        return;
+      }
       // Áudio no grupo é conversa: descartado em silêncio, sem análise.
       if (msg.tipo === 'audio') {
         log.info(`áudio de ${msg.autorNome || msg.autor} no grupo descartado (conversa)`);
@@ -134,7 +141,7 @@ export class Agente {
     const op = this.operadorDe(msg.autor);
     if (op) {
       msg.operador = op.nome;
-      if (!msg.anexo && this.operadorComandos && this.operadorComandos.ehComando(msg.texto)) {
+      if (!msg.anexo && this.operadorComandos && this.operadorComandos.ehComando(msg.texto, op, msg.chat)) {
         this.filaPedidos.adicionar(() => this.operadorComandos.executar(op, msg));
         return;
       }

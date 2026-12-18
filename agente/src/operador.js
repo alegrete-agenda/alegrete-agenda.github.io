@@ -22,6 +22,8 @@ export function simplificar(texto) {
     .trim();
 }
 
+const ESPERA_ALTERACAO_MS = 15 * 60 * 1000;
+
 const PADROES = [
   [/^(?:aprovar|aprova|aprovado|publicar|publica|ok)\s+#?(\d+)\s*$/i, (m) => ({ acao: 'aprovar', numero: +m[1] })],
   [/^(?:rejeitar|rejeita|recusar|recusa)\s+#?(\d+)\s*(.*)$/is, (m) => ({ acao: 'rejeitar', numero: +m[1], motivo: m[2].trim() || null })],
@@ -29,7 +31,7 @@ const PADROES = [
   [/^ver\s+#?(\d+)\s*$/i, (m) => ({ acao: 'ver', numero: +m[1] })],
   [/^pendentes?\s*$/i, () => ({ acao: 'pendentes' })],
   [/^(?:eventos|proximos|lista)\s*$/i, () => ({ acao: 'eventos' })],
-  [/^alterar\s+evento\s+#?(\d+)\s+(.+)$/is, (m) => ({ acao: 'alterar_evento', numero: +m[1], instrucao: m[2].trim() })],
+  [/^(?:alterar|altera|mudar|muda|editar|edita|corrigir|corrige|atualizar|atualiza)\s+(?:(?:os\s+)?dados\s+)?(?:o\s+|do\s+)?evento\s+(?:n[oº°.]*\s*)?#?(\d+)\s*[:,.-]?\s*(.*)$/is, (m) => ({ acao: 'alterar_evento', numero: +m[1], instrucao: m[2].trim() || null })],
   [/^cancelar\s+evento\s+#?(\d+)\s*(.*)$/is, (m) => ({ acao: 'cancelar_evento', numero: +m[1], motivo: m[2].trim() || null })],
   [/^adiar\s+evento\s+#?(\d+)\s*(.*)$/is, (m) => ({ acao: 'adiar_evento', numero: +m[1], motivo: m[2].trim() || null })],
   [/^destacar\s+evento\s+#?(\d+)\s*$/i, (m) => ({ acao: 'destacar_evento', numero: +m[1] })],
@@ -41,8 +43,11 @@ const PADROES = [
   [/^(?:ajuda|menu|comandos|help|\?)\s*$/i, () => ({ acao: 'ajuda' })],
 ];
 
+// Cortesias no começo ("Quero alterar evento 14", "por favor, aprovar 12").
+const PREFIXO = /^(?:(?:eu\s+)?(?:quero|queria|gostaria\s+de|preciso|precisamos|vou|vamos|pode|podes|poderia|favor|por\s+favor)[\s,:]+)+/i;
+
 export function analisarComando(texto) {
-  const t = simplificar(texto);
+  const t = simplificar(texto).replace(PREFIXO, '');
   for (const [re, montar] of PADROES) {
     const m = re.exec(t);
     if (m) {
@@ -61,6 +66,20 @@ export function analisarComando(texto) {
 export class ComandosOperador {
   constructor(agente) {
     this.agente = agente;
+    // "Quero alterar evento 14" sem dizer o quê: a próxima mensagem do mesmo
+    // operador, no mesmo chat (conversa direta ou grupo), é a instrução.
+    this.aguardando = new Map();
+  }
+
+  chaveEspera(op, chat) {
+    return `${chat || op.whatsapp}|${op.whatsapp}`;
+  }
+
+  esperaDe(op, chat) {
+    const chave = this.chaveEspera(op, chat);
+    const e = this.aguardando.get(chave);
+    if (e && e.ate < Date.now()) this.aguardando.delete(chave);
+    return e && e.ate >= Date.now() ? e : null;
   }
 
   get site() {
@@ -71,8 +90,10 @@ export class ComandosOperador {
     return this.agente.armazem;
   }
 
-  ehComando(texto) {
-    return Boolean(analisarComando(texto));
+  /** Comando no formato combinado, ou resposta a "o que você quer mudar?". */
+  ehComando(texto, op = null, chat = null) {
+    if (analisarComando(texto)) return true;
+    return Boolean(op && String(texto || '').trim() && this.esperaDe(op, chat));
   }
 
   responder(op, texto) {
@@ -81,7 +102,16 @@ export class ComandosOperador {
 
   async executar(op, msg) {
     const comando = analisarComando(msg.texto);
-    if (comando) return this.rodar(op, comando);
+    const espera = this.esperaDe(op, msg.chat);
+    this.aguardando.delete(this.chaveEspera(op, msg.chat));
+    if (comando) return this.rodar(op, comando, false, msg);
+    if (espera) {
+      const instrucao = String(msg.texto || '').replace(/[*_~]/g, '').trim();
+      if (/^(?:deixa|deixa pra la|esquece|desisto|nada|cancela|cancelar|nao)\.?$/i.test(simplificar(instrucao))) {
+        return this.responder(op, `Tudo bem, o evento ${espera.codigo} ficou como estava.`);
+      }
+      return this.rodar(op, { acao: 'alterar_evento', numero: espera.codigo, instrucao }, false, msg);
+    }
     return this.executarLivre(op, [msg]);
   }
 
@@ -99,13 +129,13 @@ export class ComandosOperador {
         pasta: novaPasta(`operador-${Date.now()}`),
       });
       log.info(`operador ${op.nome}: "${texto.slice(0, 80)}" => ${comando.acao}`);
-      return this.rodar(op, comando, true);
+      return this.rodar(op, comando, true, msgs[0]);
     } catch (e) {
       return this.responder(op, `Não consegui entender agora (${e.message}). Tente um comando direto, por exemplo *aprovar 12*, ou mande *ajuda*.`);
     }
   }
 
-  async rodar(op, c, interpretado = false) {
+  async rodar(op, c, interpretado = false, msg = null) {
     const acoes = {
       aprovar: () => this.aprovar(op, c.numero),
       rejeitar: () => this.rejeitar(op, c.numero, c.motivo),
@@ -113,7 +143,7 @@ export class ComandosOperador {
       ver: () => this.ver(op, c.numero),
       pendentes: () => this.pendentes(op),
       eventos: () => this.eventos(op),
-      alterar_evento: () => this.alterarEvento(op, c.numero, c.instrucao),
+      alterar_evento: () => this.alterarEvento(op, c.numero, c.instrucao, msg),
       cancelar_evento: () => this.situacao(op, c.numero, 'cancelado', c.motivo),
       adiar_evento: () => this.situacao(op, c.numero, 'adiado', c.motivo),
       destacar_evento: () => this.destacar(op, c.numero),
@@ -229,7 +259,8 @@ export class ComandosOperador {
     return this.responder(op, [`*Próximos eventos (${lista.length})*`, ...linhas, '', 'O número em negrito é o código do evento.'].join('\n'));
   }
 
-  async alterarEvento(op, codigo, instrucao) {
+  async alterarEvento(op, codigo, instrucao, msg = null) {
+    if (!instrucao) return this.perguntarAlteracao(op, codigo, msg);
     const r = await this.agente.mudarEvento(codigo, async (alvo, lista) => {
       const e = await editarEvento({ evento: alvo, instrucao, categorias: this.site.categorias(), pasta: novaPasta(`alterar-${codigo}`) });
       if (contemSegredo(e)) throw new Error('a alteração continha algo com formato de credencial e foi descartada');
@@ -239,6 +270,17 @@ export class ComandosOperador {
       return { lista: lista.map((x) => (x.id === alvo.id ? novo : x)), evento: novo, explicacao: e.explicacao };
     }, `Altera evento ${codigo} (pedido de ${op.nome}): ${instrucao.slice(0, 60)}`);
     await this.agente.avisarOperadores(`✏️ Evento ${codigo} alterado por ${op.nome}: ${r.explicacao}\n${this.agente.urlEvento(r.evento.id)}`);
+  }
+
+  /** Pergunta o que mudar, no mesmo chat do pedido (conversa direta ou grupo). */
+  async perguntarAlteracao(op, codigo, msg) {
+    const alvo = this.site.lerEventos().map(normalizar).find((x) => x.codigo === Number(codigo));
+    if (!alvo) return this.responder(op, `Não há evento com o código ${codigo}. Veja a lista com *eventos*.`);
+    const chat = (msg && msg.chat) || op.whatsapp;
+    this.aguardando.set(this.chaveEspera(op, chat), { codigo: alvo.codigo, ate: Date.now() + ESPERA_ALTERACAO_MS });
+    const texto = `✏️ O que você quer mudar no evento ${alvo.codigo} ("${alvo.titulo}", ${dataCurta(alvo.data_inicio)})?\nResponda com a mudança, por exemplo: *novo horário 20h* ou *novo local: Praça Nova*. Para desistir, mande *deixa*.`;
+    const citar = msg && msg.chave ? { chave: msg.chave, texto: String(msg.texto || '').slice(0, 120) } : undefined;
+    return this.agente.enviar(chat, texto, citar ? { citar } : {});
   }
 
   async situacao(op, codigo, situacao, motivo) {
