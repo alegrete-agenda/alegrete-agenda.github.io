@@ -71,6 +71,21 @@ URL:https://agenda.alegrete.org/en/eventos/2-encontro-de-caiaqueiros-de-man
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:brique-da-praca-edicao-especial-de-natal-2026-12-19@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261219T120000Z
+DTEND:20261220T000000Z
+SUMMARY:Brique da Praça Christmas Special Edition
+LOCATION:Praça Getúlio Vargas\, Praça Getúlio Vargas\, Alegrete/RS
+DESCRIPTION:Christmas special edition of the Brique da Praça market at Pra
+ ça Getúlio Vargas\, with crafts\, thrift stalls\, food\, culture and muc
+ h more\, from 9 am to 9 pm.\nMais informações: https://agenda.alegrete.o
+ rg/en/eventos/brique-da-praca-edicao-especial-de-natal-2026-12-19/
+URL:https://agenda.alegrete.org/en/eventos/brique-da-praca-edicao-especial-
+ de-natal-2026-12-19/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:treinao-solidario-18-anos-da-beatriz-2026-12-19@agenda.alegrete.org
 DTSTAMP:20261218T000000Z
 DTSTART:20261219T223000Z

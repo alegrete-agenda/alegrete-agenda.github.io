@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-18T13:47:50.894Z",
+  "gerado_em": "2026-12-18T14:32:31.185Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -459,6 +459,43 @@
       },
       "url": "https://agenda.alegrete.org/eventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18/",
       "imagem": "https://agenda.alegrete.org/img/eventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18.jpg"
+    },
+    {
+      "id": "brique-da-praca-edicao-especial-de-natal-2026-12-19",
+      "titulo": "Brique da Praça Edição Especial de Natal",
+      "categoria": "feiras",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-19",
+      "hora_inicio": "09:00",
+      "data_fim": null,
+      "hora_fim": "21:00",
+      "local": {
+        "nome": "Praça Getúlio Vargas",
+        "endereco": "Praça Getúlio Vargas, Alegrete/RS",
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Edição especial de Natal do Brique da Praça, na Praça Getúlio Vargas, com artesanato, brechós, alimentos, cultura e muito mais, das 9h às 21h.",
+      "gratuito": null,
+      "preco": null,
+      "organizador": "Secretaria Municipal de Desenvolvimento Econômico e Turismo (Prefeitura de Alegrete)",
+      "link": null,
+      "traducoes": {
+        "es": {
+          "titulo": "Brique da Praça, edición especial de Navidad",
+          "resumo": "Edición especial de Navidad del Brique da Praça, en la Praça Getúlio Vargas, con artesanías, ferias americanas, comida, cultura y mucho más, de 9 a 21 h.",
+          "descricao": "El Brique da Praça tiene una edición especial de Navidad en la Praça Getúlio Vargas.\n\nEl público encontrará artesanías, ferias americanas, comida, cultura y mucho más, durante todo el día. Vení a disfrutar y a acompañar.\n\nLa organización es de la Secretaría Municipal de Desarrollo Económico y Turismo, junto con el Artesanato do Baita Chão y la Casa do Empreendedor de Alegrete.",
+          "imagem_alt": "Afiche del Brique da Praça, edición especial: carteles de madera con gorro de Papá Noel, la fecha, el horario y el lugar, junto al arco de la Praça Getúlio Vargas iluminado de noche, rodeado de adornos y luces de Navidad."
+        },
+        "en": {
+          "titulo": "Brique da Praça Christmas Special Edition",
+          "resumo": "Christmas special edition of the Brique da Praça market at Praça Getúlio Vargas, with crafts, thrift stalls, food, culture and much more, from 9 am to 9 pm.",
+          "descricao": "The Brique da Praça market holds a special Christmas edition at Praça Getúlio Vargas.\n\nVisitors will find crafts, thrift stalls, food, culture and much more throughout the day. Come and enjoy it.\n\nIt is organized by the Municipal Department of Economic Development and Tourism, with Artesanato do Baita Chão and Casa do Empreendedor de Alegrete.",
+          "imagem_alt": "Poster for the Brique da Praça Special Edition: wooden signs with a Santa hat, the date, time and place, next to the arch of Praça Getúlio Vargas lit up at night, surrounded by Christmas decorations and lights."
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/brique-da-praca-edicao-especial-de-natal-2026-12-19/",
+      "imagem": "https://agenda.alegrete.org/img/eventos/brique-da-praca-edicao-especial-de-natal-2026-12-19.jpg"
     },
     {
       "id": "treinao-solidario-18-anos-da-beatriz-2026-12-19",

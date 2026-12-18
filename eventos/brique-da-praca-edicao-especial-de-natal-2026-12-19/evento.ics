@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Brique da Praça Edição Especial de Natal
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:brique-da-praca-edicao-especial-de-natal-2026-12-19@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261219T120000Z
+DTEND:20261220T000000Z
+SUMMARY:Brique da Praça Edição Especial de Natal
+LOCATION:Praça Getúlio Vargas\, Praça Getúlio Vargas\, Alegrete/RS
+DESCRIPTION:Edição especial de Natal do Brique da Praça\, na Praça Get
+ úlio Vargas\, com artesanato\, brechós\, alimentos\, cultura e muito mai
+ s\, das 9h às 21h.\nMais informações: https://agenda.alegrete.org/event
+ os/brique-da-praca-edicao-especial-de-natal-2026-12-19/
+URL:https://agenda.alegrete.org/eventos/brique-da-praca-edicao-especial-de-
+ natal-2026-12-19/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
