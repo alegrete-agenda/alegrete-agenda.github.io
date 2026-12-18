@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-18T15:00:53.418Z",
+  "gerado_em": "2026-12-18T15:14:27.160Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -814,6 +814,45 @@
       },
       "url": "https://agenda.alegrete.org/eventos/i-love-alegrete-edicao-natal-2026-12-24/",
       "imagem": "https://agenda.alegrete.org/img/eventos/i-love-alegrete-edicao-natal-2026-12-24.jpg"
+    },
+    {
+      "id": "laf-x-margaridense-pela-copa-fronteira-2026-12-27",
+      "titulo": "LAF x Margaridense pela Copa Fronteira",
+      "categoria": "esporte",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-27",
+      "hora_inicio": "17:00",
+      "data_fim": null,
+      "hora_fim": null,
+      "local": {
+        "nome": "Estádio Municipal Farroupilha",
+        "endereco": "Alegrete/RS",
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Dia de jogo pela Copa Fronteira: LAF enfrenta o Grêmio Esportivo Margaridense no Estádio Municipal Farroupilha, no domingo, às 17h.",
+      "gratuito": null,
+      "preco": null,
+      "organizador": null,
+      "link": null,
+      "traducoes": {
+        "es": {
+          "titulo": "LAF vs. Margaridense por la Copa Fronteira",
+          "resumo": "Día de partido por la Copa Fronteira: LAF enfrenta al Grêmio Esportivo Margaridense en el Estádio Municipal Farroupilha, el domingo, a las 17 h.",
+          "descricao": "La Copa Fronteira tiene día de partido en Alegrete: LAF recibe al Grêmio Esportivo Margaridense (GEM) en el Estádio Municipal Farroupilha.\n\nQuien no pueda ir al estadio puede seguir el partido por la transmisión en vivo, con imágenes, en el YouTube de TV Joga Mais+.",
+          "observacao": "Transmisión en vivo, con imágenes, en el YouTube de TV Joga Mais+.",
+          "imagem_alt": "Afiche Día de Partido de la Copa Fronteira: jugadores con camiseta verde y roja, uno de ellos con la camiseta 10 llevando la pelota, entre los escudos de LAF y del Grêmio Esportivo Margaridense, con la fecha, la hora y el lugar al pie."
+        },
+        "en": {
+          "titulo": "LAF vs. Margaridense in the Copa Fronteira",
+          "resumo": "Match day in the Copa Fronteira: LAF takes on Grêmio Esportivo Margaridense at Estádio Municipal Farroupilha on Sunday at 5 p.m.",
+          "descricao": "The Copa Fronteira has a match day in Alegrete: LAF hosts Grêmio Esportivo Margaridense (GEM) at Estádio Municipal Farroupilha.\n\nIf you can't make it to the stadium, you can watch the match live, with video, on the TV Joga Mais+ YouTube channel.",
+          "observacao": "Live broadcast, with video, on the TV Joga Mais+ YouTube channel.",
+          "imagem_alt": "Match Day poster for the Copa Fronteira: players in green and red shirts, one wearing number 10 dribbling the ball, between the crests of LAF and Grêmio Esportivo Margaridense, with the date, time and venue at the bottom."
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/laf-x-margaridense-pela-copa-fronteira-2026-12-27/",
+      "imagem": "https://agenda.alegrete.org/img/eventos/laf-x-margaridense-pela-copa-fronteira-2026-12-27.jpg"
     }
   ]
 }

@@ -207,4 +207,19 @@ URL:https://agenda.alegrete.org/en/eventos/i-love-alegrete-edicao-natal-202
  6-12-24/
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+UID:laf-x-margaridense-pela-copa-fronteira-2026-12-27@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261227T200000Z
+DURATION:PT2H
+SUMMARY:LAF vs. Margaridense in the Copa Fronteira
+LOCATION:Estádio Municipal Farroupilha\, Alegrete/RS
+DESCRIPTION:Match day in the Copa Fronteira: LAF takes on Grêmio Esportivo
+  Margaridense at Estádio Municipal Farroupilha on Sunday at 5 p.m.\nMais 
+ informações: https://agenda.alegrete.org/en/eventos/laf-x-margaridense-p
+ ela-copa-fronteira-2026-12-27/
+URL:https://agenda.alegrete.org/en/eventos/laf-x-margaridense-pela-copa-fro
+ nteira-2026-12-27/
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR
