@@ -117,6 +117,21 @@ URL:https://agenda.alegrete.org/eventos/treinao-solidario-18-anos-da-beatri
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:treinao-solidario-18-anos-da-beatriz-2026-12-19-3@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261219T223000Z
+DURATION:PT2H
+SUMMARY:Treinão Solidário 18 anos da Beatriz
+LOCATION:Centro Cultural\, Alegrete - RS
+DESCRIPTION:Treinão Solidário em comemoração aos 18 anos da Beatriz\, n
+ este sábado\, às 19h30\, no Centro Cultural\, com arrecadação de leite
+  para o Residencial Terapêutico.\nMais informações: https://agenda.aleg
+ rete.org/eventos/treinao-solidario-18-anos-da-beatriz-2026-12-19-3/
+URL:https://agenda.alegrete.org/eventos/treinao-solidario-18-anos-da-beatri
+ z-2026-12-19-3/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:lancamento-enredo-da-mica-carnaval-2027-2026-12-19@agenda.alegrete.org
 DTSTAMP:20261218T000000Z
 DTSTART:20261220T003000Z
