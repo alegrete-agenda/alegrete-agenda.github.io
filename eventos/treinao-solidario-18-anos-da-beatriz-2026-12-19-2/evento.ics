@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Treinão Solidário 18 anos da Beatriz
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:treinao-solidario-18-anos-da-beatriz-2026-12-19-2@agenda.alegrete.org
+DTSTAMP:20261218T000000Z
+DTSTART:20261219T223000Z
+DURATION:PT2H
+SUMMARY:Treinão Solidário 18 anos da Beatriz
+LOCATION:Centro Cultural\, Alegrete - RS
+DESCRIPTION:Treinão Solidário para celebrar os 18 anos da Beatriz: venha 
+ correr ou caminhar e ajude a arrecadar leite para o Residencial Terapêuti
+ co.\nMais informações: https://agenda.alegrete.org/eventos/treinao-solid
+ ario-18-anos-da-beatriz-2026-12-19-2/
+URL:https://agenda.alegrete.org/eventos/treinao-solidario-18-anos-da-beatri
+ z-2026-12-19-2/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
