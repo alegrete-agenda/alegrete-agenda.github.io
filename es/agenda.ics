@@ -8,7 +8,7 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
 UID:casa-do-papai-noel-2026-12-09@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261209T220000Z
 DTEND:20261223T010000Z
 SUMMARY:Casa de Papá Noel
@@ -25,7 +25,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:1-festival-canto-regional-da-fronteira-oeste-2026-12-18@agenda.alegrete
  .org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261218T230000Z
 DTEND:20261220T025900Z
 SUMMARY:1º Festival Canto Regional da Fronteira-Oeste
@@ -40,24 +40,9 @@ URL:https://agenda.alegrete.org/es/eventos/1-festival-canto-regional-da-fro
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:wander-pires-na-verde-e-branco-2026-12-18@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
-DTSTART:20261219T000000Z
-DURATION:PT2H
-SUMMARY:Wander Pires en la Verde e Branco
-LOCATION:Clube Caixeiral\, Alegrete - RS
-DESCRIPTION:La Escuela de Samba Unidos dos Canudos recibe a Wander Pires en
-  el Clube Caixeiral\, este viernes\, a las 21 h\, con la coronación de la
- s reinas de batería.\nMais informações: https://agenda.alegrete.org/es/
- eventos/wander-pires-na-verde-e-branco-2026-12-18/
-URL:https://agenda.alegrete.org/es/eventos/wander-pires-na-verde-e-branco-2
- 026-12-18/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
  g
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261220
 SUMMARY:2º Encuentro de Kayakistas de Manoel Viana
@@ -73,7 +58,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:brique-da-praca-edicao-especial-de-natal-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261219T120000Z
 DTEND:20261220T000000Z
 SUMMARY:Brique da Praça\, edición especial de Navidad
@@ -88,7 +73,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:treinao-solidario-18-anos-da-beatriz-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261219T223000Z
 DURATION:PT2H
 SUMMARY:Entrenamiento Solidario (Treinão Solidário) por los 18 años de B
@@ -104,7 +89,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:lancamento-enredo-da-mica-carnaval-2027-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261220T003000Z
 DURATION:PT2H
 SUMMARY:Lanzamiento Enredo de la Mica - Carnaval 2027
@@ -120,7 +105,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:i-rodeio-de-vaca-mecanica-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261221
 SUMMARY:I Rodeo de Vaca Mecánica
@@ -135,7 +120,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:natal-dos-amigos-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261220T150000Z
 DURATION:PT2H
 SUMMARY:Natal dos Amigos (Navidad de los Amigos)
@@ -149,7 +134,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mateada-gauderia-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261220T170000Z
 DURATION:PT2H
 SUMMARY:Mateada Gaucha (Mateada Gaudéria)
@@ -163,7 +148,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:tardezinha-da-fisio-urcamp-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261220T213000Z
 DURATION:PT2H
 SUMMARY:Tardecita de la Fisio URCAMP (Tardezinha da Fisio)
@@ -178,7 +163,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:noite-da-superlua-na-luz-do-pampa-2026-12-23@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261223T210000Z
 DTEND:20261224T003000Z
 SUMMARY:Noche de la Superluna en Luz do Pampa
@@ -195,7 +180,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:i-love-alegrete-edicao-natal-2026-12-24@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261225T023000Z
 DTEND:20261225T100000Z
 SUMMARY:I Love Alegrete Edición Navidad
@@ -212,7 +197,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:laf-x-margaridense-pela-copa-fronteira-2026-12-27@agenda.alegrete.org
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART:20261227T200000Z
 DURATION:PT2H
 SUMMARY:LAF vs. Margaridense por la Copa Fronteira
