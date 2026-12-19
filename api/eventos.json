@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-19T02:55:44.704Z",
+  "gerado_em": "2026-12-19T02:56:40.501Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -535,45 +535,6 @@
       },
       "url": "https://agenda.alegrete.org/eventos/treinao-solidario-18-anos-da-beatriz-2026-12-19/",
       "imagem": "https://agenda.alegrete.org/img/eventos/treinao-solidario-18-anos-da-beatriz-2026-12-19.jpg"
-    },
-    {
-      "id": "treinao-solidario-18-anos-da-beatriz-2026-12-19-2",
-      "titulo": "Treinão Solidário 18 anos da Beatriz",
-      "categoria": "esporte",
-      "situacao": "confirmado",
-      "data_inicio": "2026-12-19",
-      "hora_inicio": "19:30",
-      "data_fim": null,
-      "hora_fim": null,
-      "local": {
-        "nome": "Centro Cultural",
-        "endereco": null,
-        "bairro": null,
-        "mapa": null
-      },
-      "resumo": "Treinão Solidário para celebrar os 18 anos da Beatriz: venha correr ou caminhar e ajude a arrecadar leite para o Residencial Terapêutico.",
-      "gratuito": null,
-      "preco": null,
-      "organizador": null,
-      "link": null,
-      "traducoes": {
-        "es": {
-          "titulo": "Entrenamiento Solidario por los 18 años de Beatriz (Treinão Solidário)",
-          "resumo": "Entrenamiento solidario para celebrar los 18 años de Beatriz: vení a correr o caminar y ayudá a juntar leche para el Residencial Terapêutico.",
-          "descricao": "El 19 de diciembre, Beatriz cumple 18 años de vida, una historia marcada por desafíos, superación, coraje y mucho amor. Para celebrar la fecha, el Treinão Solidário invita a la comunidad a correr, caminar, celebrar y sumarse a esta causa.\n\nDurante el entrenamiento se recolectará leche para el Residencial Terapêutico. Participá y llevá tu donación.",
-          "observacao": "Recolección de leche para el Residencial Terapêutico. Llevá tu donación.",
-          "imagem_alt": "Ilustración generada por IA: grupo de corredores y caminantes anónimos en una plaza al atardecer, algunos con cajas de leche para donar, bajo la luz dorada de la puesta del sol."
-        },
-        "en": {
-          "titulo": "Charity Run for Beatriz's 18th Birthday (Treinão Solidário)",
-          "resumo": "A charity run to celebrate Beatriz's 18th birthday: come run or walk and help collect milk for the Residencial Terapêutico.",
-          "descricao": "On December 19, Beatriz turns 18, a life story marked by challenges, resilience, courage and a lot of love. To celebrate, the Treinão Solidário invites the community to run, walk, celebrate and be part of this cause.\n\nDuring the run, milk will be collected for the Residencial Terapêutico. Join in and bring your donation.",
-          "observacao": "Milk collection for the Residencial Terapêutico. Bring your donation.",
-          "imagem_alt": "AI-generated illustration: a group of anonymous runners and walkers in a town square at dusk, some carrying milk cartons to donate, under the golden light of sunset."
-        }
-      },
-      "url": "https://agenda.alegrete.org/eventos/treinao-solidario-18-anos-da-beatriz-2026-12-19-2/",
-      "imagem": null
     },
     {
       "id": "lancamento-enredo-da-mica-carnaval-2027-2026-12-19",
