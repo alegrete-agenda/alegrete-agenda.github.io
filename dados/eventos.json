@@ -938,19 +938,19 @@
       "link": null,
       "link_rotulo": null,
       "imagem_alt": "Ilustração gerada por IA: famílias com roupas gaúchas tomando chimarrão num parque à beira do rio, com crianças brincando perto de presentes de Natal sob a luz dourada da tarde.",
-      "situacao": "cancelado",
+      "situacao": "confirmado",
       "observacao": null,
       "traducoes": {
         "es": {
-          "titulo": "Mateada Gaudéria",
-          "resumo": "Mateada Gaudéria en el Parque Porto dos Aguateiros, con shows, entrega de regalos y la llegada de Papá Noel. ¡Traé a tu familia!",
-          "descricao": "La Mateada Gaudéria invita a la comunidad a celebrar con alegría la tradición gaúcha, en un encuentro navideño en torno al mate.\n\nEl programa incluye shows, entrega de regalos y la llegada de Papá Noel. Traé a tu familia y vení a acompañarnos.\n\nEl evento cuenta con el patrocinio de Erva Mate Tomelero.",
+          "titulo": "Mateada Gaucha (Mateada Gaudéria)",
+          "resumo": "Mateada Gaudéria en el Parque Porto dos Aguateiros, con shows, entrega de regalos y la llegada de Papá Noel. ¡Vení con tu familia!",
+          "descricao": "La Mateada Gaudéria invita a la comunidad a celebrar con alegría la tradición gaúcha, en un encuentro de Navidad alrededor del mate.\n\nEl programa incluye shows, entrega de regalos y la llegada de Papá Noel. Traé a tu familia y vení a disfrutar.\n\nEl evento cuenta con el patrocinio de Erva Mate Tomelero.",
           "imagem_alt": "Ilustración generada por IA: familias con ropa gaúcha tomando mate en un parque a orillas del río, con niños jugando cerca de regalos de Navidad bajo la luz dorada de la tarde."
         },
         "en": {
-          "titulo": "Mateada Gaudéria (gaucho mate gathering)",
+          "titulo": "Gaucho Mate Gathering (Mateada Gaudéria)",
           "resumo": "Mateada Gaudéria at Parque Porto dos Aguateiros, with live shows, gift giveaways and the arrival of Santa Claus. Bring the family!",
-          "descricao": "The Mateada Gaudéria invites the community to joyfully celebrate gaucho tradition at a Christmas gathering around chimarrão (mate tea).\n\nThe program includes live shows, gift giveaways and the arrival of Santa Claus. Bring your family and come join us.\n\nThe event is sponsored by Erva Mate Tomelero.",
+          "descricao": "The Mateada Gaudéria invites the community to celebrate gaucho tradition with joy, at a Christmas gathering around chimarrão (mate tea).\n\nThe program includes live shows, gift giveaways and the arrival of Santa Claus. Bring your family and come along.\n\nThe event is sponsored by Erva Mate Tomelero.",
           "imagem_alt": "AI-generated illustration: families in gaucho clothing drinking mate in a riverside park, with children playing near Christmas presents in the golden afternoon light."
         }
       },
@@ -959,7 +959,7 @@
       "id": "mateada-gauderia-2026-12-20",
       "codigo": 8,
       "publicado_em": "2026-12-16T18:14:43.222Z",
-      "atualizado_em": "2026-12-19T02:51:28.832Z",
+      "atualizado_em": "2026-12-19T02:51:32.184Z",
       "imagem_largura": 960,
       "imagem_altura": 1200
     },
