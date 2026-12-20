@@ -81,6 +81,24 @@ URL:https://agenda.alegrete.org/es/eventos/tardezinha-da-fisio-urcamp-2026-
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:programa-de-natal-da-congregacao-luterana-sao-joao-2026-12-20@agenda.al
+ egrete.org
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T230000Z
+DURATION:PT2H
+SUMMARY:Programa de Navidad de la Congregação Luterana São João
+LOCATION:Congregação Evangélica Luterana São João\, Avenida Tiarajú\,
+  2686\, Alegrete - RS
+DESCRIPTION:Una noche de celebración\, música y alabanza al Salvador\, co
+ n teatro y música de Navidad en la Congregação Evangélica Luterana Sã
+ o João. Toda la familia está invitada.\nMais informações: https://agen
+ da.alegrete.org/es/eventos/programa-de-natal-da-congregacao-luterana-sao-j
+ oao-2026-12-20/
+URL:https://agenda.alegrete.org/es/eventos/programa-de-natal-da-congregacao
+ -luterana-sao-joao-2026-12-20/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:noite-da-superlua-na-luz-do-pampa-2026-12-23@agenda.alegrete.org
 DTSTAMP:20261220T000000Z
 DTSTART:20261223T210000Z

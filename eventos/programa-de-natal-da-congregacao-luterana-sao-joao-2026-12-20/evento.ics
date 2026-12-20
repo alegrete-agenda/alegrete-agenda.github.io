@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Alegrete//Calendário de eventos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Programa de Natal da Congregação Luterana São João
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:programa-de-natal-da-congregacao-luterana-sao-joao-2026-12-20@agenda.al
+ egrete.org
+DTSTAMP:20261220T000000Z
+DTSTART:20261220T230000Z
+DURATION:PT2H
+SUMMARY:Programa de Natal da Congregação Luterana São João
+LOCATION:Congregação Evangélica Luterana São João\, Avenida Tiarajú\,
+  2686\, Alegrete - RS
+DESCRIPTION:Uma noite de celebração\, música e louvor ao Salvador\, com 
+ teatro e música de Natal na Congregação Evangélica Luterana São João
+ . A família toda é convidada.\nMais informações: https://agenda.alegre
+ te.org/eventos/programa-de-natal-da-congregacao-luterana-sao-joao-2026-12-
+ 20/
+URL:https://agenda.alegrete.org/eventos/programa-de-natal-da-congregacao-lu
+ terana-sao-joao-2026-12-20/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

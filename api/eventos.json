@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-20T03:04:22.168Z",
+  "gerado_em": "2026-12-20T18:29:41.828Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -693,6 +693,43 @@
       },
       "url": "https://agenda.alegrete.org/eventos/tardezinha-da-fisio-urcamp-2026-12-20/",
       "imagem": "https://agenda.alegrete.org/img/eventos/tardezinha-da-fisio-urcamp-2026-12-20.jpg"
+    },
+    {
+      "id": "programa-de-natal-da-congregacao-luterana-sao-joao-2026-12-20",
+      "titulo": "Programa de Natal da Congregação Luterana São João",
+      "categoria": "religioso",
+      "situacao": "confirmado",
+      "data_inicio": "2026-12-20",
+      "hora_inicio": "20:00",
+      "data_fim": null,
+      "hora_fim": null,
+      "local": {
+        "nome": "Congregação Evangélica Luterana São João",
+        "endereco": "Avenida Tiarajú, 2686",
+        "bairro": null,
+        "mapa": null
+      },
+      "resumo": "Uma noite de celebração, música e louvor ao Salvador, com teatro e música de Natal na Congregação Evangélica Luterana São João. A família toda é convidada.",
+      "gratuito": null,
+      "preco": null,
+      "organizador": "Congregação Evangélica Luterana São João",
+      "link": null,
+      "traducoes": {
+        "es": {
+          "titulo": "Programa de Navidad de la Congregação Luterana São João",
+          "resumo": "Una noche de celebración, música y alabanza al Salvador, con teatro y música de Navidad en la Congregação Evangélica Luterana São João. Toda la familia está invitada.",
+          "descricao": "La Congregação Evangélica Luterana São João, de Alegrete, presenta su Programa de Navidad: una noche de celebración, música y alabanza al Salvador.\n\nLa programación reúne presentaciones de teatro y música de Navidad. Usted y su familia están invitados.",
+          "imagem_alt": "Afiche del Programa de Navidad de la Congregação Evangélica Luterana São João: la iglesia adornada con luces de colores al anochecer, un versículo de Isaías 7.14, un pesebre con paja y la fecha, 20 de diciembre, a las 20 h, en una franja roja."
+        },
+        "en": {
+          "titulo": "Christmas Program at Congregação Luterana São João",
+          "resumo": "An evening of celebration, music and praise to the Savior, with Christmas theater and music at Congregação Evangélica Luterana São João. The whole family is invited.",
+          "descricao": "Congregação Evangélica Luterana São João, in Alegrete, presents its Christmas Program: an evening of celebration, music and praise to the Savior.\n\nThe program brings together Christmas theater and music performances. You and your family are invited.",
+          "imagem_alt": "Poster for the Christmas Program at Congregação Evangélica Luterana São João: the church decorated with colorful lights at dusk, a verse from Isaiah 7:14, a manger with straw and the date, December 20, at 8 p.m., on a red banner."
+        }
+      },
+      "url": "https://agenda.alegrete.org/eventos/programa-de-natal-da-congregacao-luterana-sao-joao-2026-12-20/",
+      "imagem": "https://agenda.alegrete.org/img/eventos/programa-de-natal-da-congregacao-luterana-sao-joao-2026-12-20.jpg"
     },
     {
       "id": "noite-da-superlua-na-luz-do-pampa-2026-12-23",
