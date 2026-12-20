@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-19T02:56:40.501Z",
+  "gerado_em": "2026-12-20T03:04:22.168Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
     {
@@ -38,43 +38,6 @@
       },
       "url": "https://agenda.alegrete.org/eventos/semana-nacional-do-transito-2026-09-18/",
       "imagem": "https://agenda.alegrete.org/img/eventos/semana-nacional-do-transito-2026-09-18.jpg"
-    },
-    {
-      "id": "semana-farroupilha-2026-09-20",
-      "titulo": "Semana Farroupilha",
-      "categoria": "tradicionalismo",
-      "situacao": "confirmado",
-      "data_inicio": "2026-09-20",
-      "hora_inicio": "07:00",
-      "data_fim": null,
-      "hora_fim": null,
-      "local": {
-        "nome": "Centro de Alegrete",
-        "endereco": null,
-        "bairro": null,
-        "mapa": null
-      },
-      "resumo": "Encerramento da Semana Farroupilha com o tradicional Desfile de Cavaleiros, realizado desde 1954 e considerado um dos maiores do Brasil.",
-      "gratuito": true,
-      "preco": null,
-      "organizador": null,
-      "link": "https://eventos-alegrete.glide.page/dl/programacao",
-      "traducoes": {
-        "es": {
-          "titulo": "Semana Farroupilha",
-          "resumo": "Cierre de la Semana Farroupilha con el tradicional Desfile de Jinetes, realizado desde 1954 y uno de los mayores de Brasil.",
-          "imagem_alt": "Ilustración generada por IA: desfile de jinetes gauchos con poncho y sombrero, con banderas verde, roja y amarilla y público en las veredas",
-          "link_rotulo": "Agenda oficial"
-        },
-        "en": {
-          "titulo": "Farroupilha Week",
-          "resumo": "Closing of Farroupilha Week with the traditional Horsemen's Parade, held since 1954 and one of Brazil's largest.",
-          "imagem_alt": "AI-generated illustration: parade of gaucho riders in ponchos and hats, with green, red and yellow flags and crowds on the sidewalks",
-          "link_rotulo": "Official calendar"
-        }
-      },
-      "url": "https://agenda.alegrete.org/eventos/semana-farroupilha-2026-09-20/",
-      "imagem": "https://agenda.alegrete.org/img/eventos/semana-farroupilha-2026-09-20.jpg"
     },
     {
       "id": "mes-do-empreendedorismo-2026-11-02",

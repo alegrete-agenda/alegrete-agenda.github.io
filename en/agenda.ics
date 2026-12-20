@@ -8,7 +8,7 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
 UID:casa-do-papai-noel-2026-12-09@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261209T220000Z
 DTEND:20261223T010000Z
 SUMMARY:Santa's House (Casa do Papai Noel)
@@ -22,88 +22,8 @@ URL:https://agenda.alegrete.org/en/eventos/casa-do-papai-noel-2026-12-09/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:1-festival-canto-regional-da-fronteira-oeste-2026-12-18@agenda.alegrete
- .org
-DTSTAMP:20261219T000000Z
-DTSTART:20261218T230000Z
-DTEND:20261220T025900Z
-SUMMARY:1st Canto Regional da Fronteira-Oeste Festival
-LOCATION:CTG Farroupilha\, Alegrete - RS
-DESCRIPTION:Two nights of native gaucho music\, poetry\, literature and pho
- tography at CTG Farroupilha\, with shows\, an exhibition and the festival 
- final. Free admission.\nValor: Free admission\nMais informações: https:/
- /agenda.alegrete.org/en/eventos/1-festival-canto-regional-da-fronteira-oes
- te-2026-12-18/
-URL:https://agenda.alegrete.org/en/eventos/1-festival-canto-regional-da-fro
- nteira-oeste-2026-12-18/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
- g
-DTSTAMP:20261219T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261220
-SUMMARY:2nd Manoel Viana Kayakers Meetup
-LOCATION:Praia e Camping Rainha do Sol\, Manoel Viana/RS
-DESCRIPTION:Kayakers meetup with a 20 km paddle down the Ibicuí River\, fr
- ee camping\, a show and a prize draw. Free registration until Dec 13.\nVal
- or: Free registration\; free camping for participants\nMais informações:
-  https://agenda.alegrete.org/en/eventos/2-encontro-de-caiaqueiros-de-manoe
- l-viana-2026-12-18/
-URL:https://agenda.alegrete.org/en/eventos/2-encontro-de-caiaqueiros-de-man
- oel-viana-2026-12-18/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:brique-da-praca-edicao-especial-de-natal-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
-DTSTART:20261219T120000Z
-DTEND:20261220T000000Z
-SUMMARY:Brique da Praça Christmas Special Edition
-LOCATION:Praça Getúlio Vargas\, Praça Getúlio Vargas\, Alegrete/RS
-DESCRIPTION:Christmas special edition of the Brique da Praça market at Pra
- ça Getúlio Vargas\, with crafts\, thrift stalls\, food\, culture and muc
- h more\, from 9 am to 9 pm.\nMais informações: https://agenda.alegrete.o
- rg/en/eventos/brique-da-praca-edicao-especial-de-natal-2026-12-19/
-URL:https://agenda.alegrete.org/en/eventos/brique-da-praca-edicao-especial-
- de-natal-2026-12-19/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:treinao-solidario-18-anos-da-beatriz-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
-DTSTART:20261219T223000Z
-DURATION:PT2H
-SUMMARY:Charity Run (Treinão Solidário) for Beatriz's 18th Birthday
-LOCATION:Centro Cultural\, Alegrete - RS
-DESCRIPTION:A charity run to celebrate Beatriz's 18th birthday\, with runni
- ng and walking at the Centro Cultural and a milk drive for the Residencial
-  Terapêutico.\nMais informações: https://agenda.alegrete.org/en/eventos
- /treinao-solidario-18-anos-da-beatriz-2026-12-19/
-URL:https://agenda.alegrete.org/en/eventos/treinao-solidario-18-anos-da-bea
- triz-2026-12-19/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:lancamento-enredo-da-mica-carnaval-2027-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
-DTSTART:20261220T003000Z
-DURATION:PT2H
-SUMMARY:Mica Carnival Theme Launch (Lançamento Enredo) - Carnival 2027
-LOCATION:Quadra da MICA\, Alegrete - RS
-DESCRIPTION:MICA launches its 2027 Carnival theme this Saturday\, with Gust
- avinho Oliveira\, pagode with Samba Chique\, Bateria Explosão Azul and th
- e crowning of the Theme Queen.\nValor: Table for 4 people: R$ 100.00\; adv
- ance ticket: R$ 10.00\nMais informações: https://agenda.alegrete.org/en/
- eventos/lancamento-enredo-da-mica-carnaval-2027-2026-12-19/
-URL:https://agenda.alegrete.org/en/eventos/lancamento-enredo-da-mica-carnav
- al-2027-2026-12-19/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:i-rodeio-de-vaca-mecanica-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261221
 SUMMARY:1st Mechanical Cow Rodeo (I Rodeio de Vaca Mecânica)
@@ -118,7 +38,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:natal-dos-amigos-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261220T150000Z
 DURATION:PT2H
 SUMMARY:Friends' Christmas (Natal dos Amigos)
@@ -132,7 +52,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mateada-gauderia-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261220T170000Z
 DURATION:PT2H
 SUMMARY:Gaucho Mate Gathering (Mateada Gaudéria)
@@ -146,7 +66,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:tardezinha-da-fisio-urcamp-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261220T213000Z
 DURATION:PT2H
 SUMMARY:Physio URCAMP Afternoon (Tardezinha da Fisio)
@@ -161,7 +81,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:noite-da-superlua-na-luz-do-pampa-2026-12-23@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261223T210000Z
 DTEND:20261224T003000Z
 SUMMARY:Supermoon Night at Luz do Pampa
@@ -177,7 +97,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:i-love-alegrete-edicao-natal-2026-12-24@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261225T023000Z
 DTEND:20261225T100000Z
 SUMMARY:I Love Alegrete Christmas Edition
@@ -194,7 +114,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:laf-x-margaridense-pela-copa-fronteira-2026-12-27@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261227T200000Z
 DURATION:PT2H
 SUMMARY:LAF vs. Margaridense in the Copa Fronteira

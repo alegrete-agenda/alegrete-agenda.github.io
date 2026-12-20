@@ -8,7 +8,7 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
 UID:casa-do-papai-noel-2026-12-09@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261209T220000Z
 DTEND:20261223T010000Z
 SUMMARY:Casa de Papá Noel
@@ -23,89 +23,8 @@ URL:https://agenda.alegrete.org/es/eventos/casa-do-papai-noel-2026-12-09/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:1-festival-canto-regional-da-fronteira-oeste-2026-12-18@agenda.alegrete
- .org
-DTSTAMP:20261219T000000Z
-DTSTART:20261218T230000Z
-DTEND:20261220T025900Z
-SUMMARY:1º Festival Canto Regional da Fronteira-Oeste
-LOCATION:CTG Farroupilha\, Alegrete - RS
-DESCRIPTION:Dos noches de música nativista\, poesía\, literatura y fotogr
- afía en el CTG Farroupilha\, con shows\, exposición y la final del festi
- val. Entrada libre y gratuita.\nValor: Entrada gratuita\nMais informaçõe
- s: https://agenda.alegrete.org/es/eventos/1-festival-canto-regional-da-fro
- nteira-oeste-2026-12-18/
-URL:https://agenda.alegrete.org/es/eventos/1-festival-canto-regional-da-fro
- nteira-oeste-2026-12-18/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18@agenda.alegrete.or
- g
-DTSTAMP:20261219T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261220
-SUMMARY:2º Encuentro de Kayakistas de Manoel Viana
-LOCATION:Praia e Camping Rainha do Sol\, Manoel Viana/RS
-DESCRIPTION:Encuentro de kayakistas con descenso de unos 20 km por el río 
- Ibicuí\, camping gratuito\, show y sorteo de premios. Inscripciones gratu
- itas hasta el 13/12.\nValor: Inscripciones gratuitas\; camping gratuito pa
- ra los participantes\nMais informações: https://agenda.alegrete.org/es/e
- ventos/2-encontro-de-caiaqueiros-de-manoel-viana-2026-12-18/
-URL:https://agenda.alegrete.org/es/eventos/2-encontro-de-caiaqueiros-de-man
- oel-viana-2026-12-18/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:brique-da-praca-edicao-especial-de-natal-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
-DTSTART:20261219T120000Z
-DTEND:20261220T000000Z
-SUMMARY:Brique da Praça\, edición especial de Navidad
-LOCATION:Praça Getúlio Vargas\, Praça Getúlio Vargas\, Alegrete/RS
-DESCRIPTION:Edición especial de Navidad del Brique da Praça\, en la Praç
- a Getúlio Vargas\, con artesanías\, ferias americanas\, comida\, cultura
-  y mucho más\, de 9 a 21 h.\nMais informações: https://agenda.alegrete.
- org/es/eventos/brique-da-praca-edicao-especial-de-natal-2026-12-19/
-URL:https://agenda.alegrete.org/es/eventos/brique-da-praca-edicao-especial-
- de-natal-2026-12-19/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:treinao-solidario-18-anos-da-beatriz-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
-DTSTART:20261219T223000Z
-DURATION:PT2H
-SUMMARY:Entrenamiento Solidario (Treinão Solidário) por los 18 años de B
- eatriz
-LOCATION:Centro Cultural\, Alegrete - RS
-DESCRIPTION:Entrenamiento solidario para celebrar los 18 años de Beatriz\,
-  con carrera y caminata en el Centro Cultural y colecta de leche para el R
- esidencial Terapêutico.\nMais informações: https://agenda.alegrete.org/
- es/eventos/treinao-solidario-18-anos-da-beatriz-2026-12-19/
-URL:https://agenda.alegrete.org/es/eventos/treinao-solidario-18-anos-da-bea
- triz-2026-12-19/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:lancamento-enredo-da-mica-carnaval-2027-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
-DTSTART:20261220T003000Z
-DURATION:PT2H
-SUMMARY:Lanzamiento Enredo de la Mica - Carnaval 2027
-LOCATION:Quadra da MICA\, Alegrete - RS
-DESCRIPTION:La MICA lanza el enredo del Carnaval 2027 este sábado\, con Gu
- stavinho Oliveira\, pagode con Samba Chique\, Bateria Explosão Azul y cor
- onación de la Reina del Enredo.\nValor: Mesa para 4 personas: R$ 100\,00\
- ; entrada anticipada: R$ 10\,00\nMais informações: https://agenda.alegre
- te.org/es/eventos/lancamento-enredo-da-mica-carnaval-2027-2026-12-19/
-URL:https://agenda.alegrete.org/es/eventos/lancamento-enredo-da-mica-carnav
- al-2027-2026-12-19/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:i-rodeio-de-vaca-mecanica-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261221
 SUMMARY:I Rodeo de Vaca Mecánica
@@ -120,7 +39,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:natal-dos-amigos-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261220T150000Z
 DURATION:PT2H
 SUMMARY:Natal dos Amigos (Navidad de los Amigos)
@@ -134,7 +53,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mateada-gauderia-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261220T170000Z
 DURATION:PT2H
 SUMMARY:Mateada Gaucha (Mateada Gaudéria)
@@ -148,7 +67,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:tardezinha-da-fisio-urcamp-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261220T213000Z
 DURATION:PT2H
 SUMMARY:Tardecita de la Fisio URCAMP (Tardezinha da Fisio)
@@ -163,7 +82,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:noite-da-superlua-na-luz-do-pampa-2026-12-23@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261223T210000Z
 DTEND:20261224T003000Z
 SUMMARY:Noche de la Superluna en Luz do Pampa
@@ -180,7 +99,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:i-love-alegrete-edicao-natal-2026-12-24@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261225T023000Z
 DTEND:20261225T100000Z
 SUMMARY:I Love Alegrete Edición Navidad
@@ -197,7 +116,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:laf-x-margaridense-pela-copa-fronteira-2026-12-27@agenda.alegrete.org
-DTSTAMP:20261219T000000Z
+DTSTAMP:20261220T000000Z
 DTSTART:20261227T200000Z
 DURATION:PT2H
 SUMMARY:LAF vs. Margaridense por la Copa Fronteira
