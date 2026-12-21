@@ -8,7 +8,7 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
 UID:casa-do-papai-noel-2026-12-09@agenda.alegrete.org
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261209T220000Z
 DTEND:20261223T010000Z
 SUMMARY:Santa's House (Casa do Papai Noel)
@@ -22,84 +22,8 @@ URL:https://agenda.alegrete.org/en/eventos/casa-do-papai-noel-2026-12-09/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:i-rodeio-de-vaca-mecanica-2026-12-19@agenda.alegrete.org
-DTSTAMP:20261220T000000Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261221
-SUMMARY:1st Mechanical Cow Rodeo (I Rodeio de Vaca Mecânica)
-LOCATION:CT Santa Maria\, Alegrete - RS
-DESCRIPTION:CT Santa Maria hosts the 1st Mechanical Cow Rodeo\, with trio\,
-  pair and individual duel roping events and over R$ 7.000\,00 in prizes.\n
- Mais informações: https://agenda.alegrete.org/en/eventos/i-rodeio-de-vac
- a-mecanica-2026-12-19/
-URL:https://agenda.alegrete.org/en/eventos/i-rodeio-de-vaca-mecanica-2026-1
- 2-19/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:natal-dos-amigos-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261220T000000Z
-DTSTART:20261220T150000Z
-DURATION:PT2H
-SUMMARY:Friends' Christmas (Natal dos Amigos)
-LOCATION:Villa Gastronomia (Salão da AABB)\, Alegrete - RS
-DESCRIPTION:Christmas samba circle with Daniel Rodrigues and guests at Vill
- a Gastronomia\, in the Salão da AABB\, this Sunday at noon.\nValor: Cover
-  charge R$ 10\nMais informações: https://agenda.alegrete.org/en/eventos/
- natal-dos-amigos-2026-12-20/
-URL:https://agenda.alegrete.org/en/eventos/natal-dos-amigos-2026-12-20/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:mateada-gauderia-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261220T000000Z
-DTSTART:20261220T170000Z
-DURATION:PT2H
-SUMMARY:Gaucho Mate Gathering (Mateada Gaudéria)
-LOCATION:Parque Porto dos Aguateiros\, Alegrete - RS
-DESCRIPTION:Mateada Gaudéria at Parque Porto dos Aguateiros\, with live sh
- ows\, gift giveaways and the arrival of Santa Claus. Bring the family!\nMa
- is informações: https://agenda.alegrete.org/en/eventos/mateada-gauderia-
- 2026-12-20/
-URL:https://agenda.alegrete.org/en/eventos/mateada-gauderia-2026-12-20/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:tardezinha-da-fisio-urcamp-2026-12-20@agenda.alegrete.org
-DTSTAMP:20261220T000000Z
-DTSTART:20261220T213000Z
-DURATION:PT2H
-SUMMARY:Physio URCAMP Afternoon (Tardezinha da Fisio)
-LOCATION:Venâncio\, Em frente ao Villa\, Alegrete - RS
-DESCRIPTION:A samba afternoon by Physio URCAMP\, with Grupo Samba Chique an
- d a special appearance by Bateria do Zé. Samba\, friends and good vibes!\
- nMais informações: https://agenda.alegrete.org/en/eventos/tardezinha-da-
- fisio-urcamp-2026-12-20/
-URL:https://agenda.alegrete.org/en/eventos/tardezinha-da-fisio-urcamp-2026-
- 12-20/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:programa-de-natal-da-congregacao-luterana-sao-joao-2026-12-20@agenda.al
- egrete.org
-DTSTAMP:20261220T000000Z
-DTSTART:20261220T230000Z
-DURATION:PT2H
-SUMMARY:Christmas Program at Congregação Luterana São João
-LOCATION:Congregação Evangélica Luterana São João\, Avenida Tiarajú\,
-  2686\, Alegrete - RS
-DESCRIPTION:An evening of celebration\, music and praise to the Savior\, wi
- th Christmas theater and music at Congregação Evangélica Luterana São 
- João. The whole family is invited.\nMais informações: https://agenda.al
- egrete.org/en/eventos/programa-de-natal-da-congregacao-luterana-sao-joao-2
- 026-12-20/
-URL:https://agenda.alegrete.org/en/eventos/programa-de-natal-da-congregacao
- -luterana-sao-joao-2026-12-20/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:noite-da-superlua-na-luz-do-pampa-2026-12-23@agenda.alegrete.org
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261223T210000Z
 DTEND:20261224T003000Z
 SUMMARY:Supermoon Night at Luz do Pampa
@@ -115,7 +39,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:i-love-alegrete-edicao-natal-2026-12-24@agenda.alegrete.org
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261225T023000Z
 DTEND:20261225T100000Z
 SUMMARY:I Love Alegrete Christmas Edition
@@ -132,7 +56,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:laf-x-margaridense-pela-copa-fronteira-2026-12-27@agenda.alegrete.org
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261227T200000Z
 DURATION:PT2H
 SUMMARY:LAF vs. Margaridense in the Copa Fronteira
