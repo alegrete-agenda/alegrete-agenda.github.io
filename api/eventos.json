@@ -1,44 +1,7 @@
 {
-  "gerado_em": "2026-12-20T18:29:41.828Z",
+  "gerado_em": "2026-12-25T03:01:20.216Z",
   "fonte": "https://agenda.alegrete.org",
   "eventos": [
-    {
-      "id": "semana-nacional-do-transito-2026-09-18",
-      "titulo": "Semana Nacional do Trânsito",
-      "categoria": "comunidade",
-      "situacao": "confirmado",
-      "data_inicio": "2026-09-18",
-      "hora_inicio": "08:00",
-      "data_fim": "2026-09-25",
-      "hora_fim": null,
-      "local": {
-        "nome": "Alegrete (vários locais)",
-        "endereco": null,
-        "bairro": null,
-        "mapa": null
-      },
-      "resumo": "Blitze educativas, palestras, atividades comunitárias e mobilizações.",
-      "gratuito": true,
-      "preco": null,
-      "organizador": null,
-      "link": "https://eventos-alegrete.glide.page/dl/programacao",
-      "traducoes": {
-        "es": {
-          "titulo": "Semana Nacional del Tránsito",
-          "resumo": "Operativos educativos, charlas, actividades comunitarias y movilizaciones.",
-          "imagem_alt": "Ilustración generada por IA: niños cruzan por la senda peatonal guiados por un agente de tránsito, con conos y ciclistas con casco",
-          "link_rotulo": "Agenda oficial"
-        },
-        "en": {
-          "titulo": "National Traffic Safety Week",
-          "resumo": "Educational checkpoints, talks, community activities and mobilizations.",
-          "imagem_alt": "AI-generated illustration: children use a zebra crossing guided by a traffic officer, with cones and cyclists wearing helmets",
-          "link_rotulo": "Official calendar"
-        }
-      },
-      "url": "https://agenda.alegrete.org/eventos/semana-nacional-do-transito-2026-09-18/",
-      "imagem": "https://agenda.alegrete.org/img/eventos/semana-nacional-do-transito-2026-09-18.jpg"
-    },
     {
       "id": "mes-do-empreendedorismo-2026-11-02",
       "titulo": "Mês do Empreendedorismo",
