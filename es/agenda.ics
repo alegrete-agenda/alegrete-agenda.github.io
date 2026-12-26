@@ -7,25 +7,8 @@ X-WR-CALNAME:Agenda Alegrete
 X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
-UID:i-love-alegrete-edicao-natal-2026-12-24@agenda.alegrete.org
-DTSTAMP:20261225T000000Z
-DTSTART:20261225T023000Z
-DTEND:20261225T100000Z
-SUMMARY:I Love Alegrete Edición Navidad
-LOCATION:Salão de Festas Rancho Novo\, R. Décio Pedroso Serpa\, 250\, Med
- ianeira\, Alegrete - RS
-DESCRIPTION:Fiesta de Navidad de I Love Alegrete en el Salão Rancho Novo\,
-  con DJ Mayko Ibarra y Baia Lardi\, desde la noche del 24 hasta la mañana
-  del 25 de diciembre.\nValor: Entradas a la venta en Sympla\, en hasta 12 
- cuotas\nMais informações: https://agenda.alegrete.org/es/eventos/i-love-
- alegrete-edicao-natal-2026-12-24/
-URL:https://agenda.alegrete.org/es/eventos/i-love-alegrete-edicao-natal-202
- 6-12-24/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:laf-x-margaridense-pela-copa-fronteira-2026-12-27@agenda.alegrete.org
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART:20261227T200000Z
 DURATION:PT2H
 SUMMARY:LAF vs. Margaridense por la Copa Fronteira
